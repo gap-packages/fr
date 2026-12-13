@@ -6,9 +6,6 @@ AutoDoc(rec(
         TitlePage := false,
         includes := [ "chapters.xml" ],
         bib := "frbib.xml",
-        entities := rec(
-            see := "<Alt Only=\"LaTeX\">$\\to$</Alt><Alt Not=\"LaTeX\">--&tgt;</Alt>",
-        ),
     ),
     gapdoc := rec(
         files := [ "PackageInfo.g" ],
