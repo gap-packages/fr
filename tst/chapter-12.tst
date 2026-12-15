@@ -43,16 +43,16 @@ gap> j := JenningsLieAlgebra(Rationals,surfacegp);
 gap> Zero(Zero(j));
 <zero Lie element>
 
-# computing with nonzero elements over the rationals needs NQ
-#@if IsPackageLoaded("nq")
-gap> List([1..4],i->Dimension(Grading(j).hom_components(i)));
-[ 4, 5, 16, 45 ]
-gap> B := Basis(Grading(j).hom_components(1));;
-gap> B[1]*B[2];
-<homogeneous degree-2 Lie element>
-gap> B[1]*B[2]+B[3]*B[4];
-<zero Lie element>
-#@fi
+# computing with nonzero elements over the rationals needs NQ;
+# GAP before 4.11 does not support #@if
+gap> checkJennings := function()
+>   local B;
+>   B := Basis(Grading(j).hom_components(1));
+>   return List([1..4],i->Dimension(Grading(j).hom_components(i))) = [4,5,16,45]
+>     and Degree(B[1]*B[2]) = 2 and Degree(B[1]*B[2]+B[3]*B[4]) = infinity;
+> end;;
+gap> not IsBoundGlobal("NqEpimorphismNilpotentQuotient") or checkJennings();
+true
 gap> 
 gap> STOP_TEST( "chapter-12.tst", 3*10^8 );
 
