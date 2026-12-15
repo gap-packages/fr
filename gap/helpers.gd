@@ -781,7 +781,7 @@ DeclareOperation("ValueDirichletSeries", [IsDirichletSeries,IsRingElement]);
 ## </ManSection>
 ## <#/GAPDoc>
 DeclareRepresentation("IsLieFpElementRep",
-        IsPositionalObjectRep and IsAttributeStoringRep,[]);
+        IsPositionalObjectRep,[]);
 DeclareCategory("IsFpLieAlgebra",IsLieAlgebra);
 
 DeclareHandlingByNiceBasis("IsLieFpElementSpace",
