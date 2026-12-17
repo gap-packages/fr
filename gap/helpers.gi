@@ -1709,13 +1709,11 @@ InstallMethod(EQ, "(FR) for FP Lie algebra elements",
         function(X,Y)
     local n;
     for n in Union(BoundPositions(X![2]),BoundPositions(Y![2])) do
-        if not IsBound(X![2][n]) and not ForAll(Y![2][n],IsZero) then
-            return false;
-        fi;
-        if not IsBound(Y![2][n]) and not ForAll(X![2][n],IsZero) then
-            return false;
-        fi;
-        if X![2][n]<>Y![2][n] then
+        if not IsBound(X![2][n]) then
+            if not ForAll(Y![2][n],IsZero) then return false; fi;
+        elif not IsBound(Y![2][n]) then
+            if not ForAll(X![2][n],IsZero) then return false; fi;
+        elif X![2][n]<>Y![2][n] then
             return false;
         fi;
     od;
@@ -1726,16 +1724,13 @@ InstallMethod(LT, "(FR) for FP Lie algebra elements",
         IsIdenticalObj,
         [IsLieObject and IsLieFpElementRep,IsLieObject and IsLieFpElementRep],
         function(X,Y)
-    local n;
+    local n, x, y;
     for n in Union(BoundPositions(X![2]),BoundPositions(Y![2])) do
-        if not IsBound(X![2][n]) and not ForAll(Y![2][n],IsZero) then
-            return Y![2][n]>0;
-        fi;
-        if not IsBound(Y![2][n]) and not ForAll(X![2][n],IsZero) then
-            return X![2][n]<0;
-        fi;
-        if X![2][n]<>Y![2][n] then
-            return X![2][n]<Y![2][n];
+        # a missing component is zero
+        if IsBound(X![2][n]) then x := X![2][n]; else x := 0*Y![2][n]; fi;
+        if IsBound(Y![2][n]) then y := Y![2][n]; else y := 0*X![2][n]; fi;
+        if x<>y then
+            return x<y;
         fi;
     od;
     return false;
