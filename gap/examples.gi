@@ -965,7 +965,7 @@ BindGlobal("GUPTASIDKIFRDATA@", function(G,p,depth,fullgroup)
     if fullgroup then
         return rec(F:=F,
                    image:=GUPTASIDKIGROUPIMAGE@(G,F,Ggens,Fgens,Sgens,p),
-                   preimage:=LPGROUPPREIMAGE@(Ggens,Fgens,Sgens,depth,p),
+                   preimage:=LPGROUPPREIMAGE@(Fgens,Sgens,Ggens,depth,p),
                    reduce:=w->w);
     else
         return rec(F:=F);
@@ -1129,7 +1129,7 @@ InstallGlobalFunction(FabrykowskiGuptaGroups, function(p)
         fi;
         return rec(F:=F,
                    image:=LPGROUPIMAGE@(G,F,Ggens,Fgens,Sgens,p),
-                   preimage:=LPGROUPPREIMAGE@(Ggens,Fgens,Sgens,depth,p),
+                   preimage:=LPGROUPPREIMAGE@(Fgens,Sgens,Ggens,depth,p),
                    reduce:=w->w);
     end);
     return G;
@@ -1201,7 +1201,7 @@ InstallGlobalFunction(HanoiGroup, function(k)
             fi;
             return rec(F:=F,
                    image:=LPGROUPIMAGE@(G,F,Ggens,Fgens,Sgens,3),
-                   preimage:=LPGROUPPREIMAGE@(Ggens,Fgens,Sgens,depth,3),
+                   preimage:=LPGROUPPREIMAGE@(Fgens,Sgens,Ggens,depth,3),
                    reduce:=w->w);
         end);
     fi;
