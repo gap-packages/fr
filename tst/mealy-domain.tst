@@ -39,5 +39,10 @@ gap> Display(n);
  c | c,11   c,12  
 ---+------+------+
 
+# Correspondence of a Mealy machine converted to integer format
+gap> g := Group((1,2));;
+gap> Correspondence(AsIntMealyMachine(MealyMachine(g,g,\*,\*)));
+[ 1, 2 ]
+
 #
 gap> STOP_TEST("mealy-domain.tst");

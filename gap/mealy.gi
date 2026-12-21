@@ -946,6 +946,7 @@ BindGlobal("DOMAINTOPERMTRANS@", function(X)
     else
         i := Objectify(NewType(FRMFamily([1..Length(a)]),
                      IsMealyMachine and IsMealyMachineIntRep),i);
+        SetCorrespondence(i,[1..Length(s)]);
     fi;
     return i;
 end);
