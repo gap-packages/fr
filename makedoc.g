@@ -18,8 +18,9 @@ AutoDoc(rec(
   be defined in &GAP; via their recursion. Various algorithms are
   implemented to manipulate these groups and their elements.
   <P/>
-  For comments or questions on <Package>FR</Package> please contact
-  the author; this package is still under development.
+  For comments or questions on <Package>FR</Package> please use the
+  issue tracker at <URL>https://github.com/gap-packages/fr/issues</URL>;
+  this package is still under development.
   <P/>
   The package homepage is <URL>https://gap-packages.github.io/fr/</URL>.
 """,
