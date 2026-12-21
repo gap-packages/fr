@@ -162,7 +162,7 @@ InstallGlobalFunction(WordGrowth, function(arg)
           group, options, optionnames;
     
     optionnames := ["track","limit","draw","point","ball","sphere","balls",
-                    "spheres","spheresizes","ballsizes","act","tile"];
+                    "spheres","spheresizes","ballsizes","act","tile","indet"];
     if Length(arg)=2 then
         group := arg[1];
         options := arg[2];
