@@ -563,8 +563,11 @@ DeclareAttribute("AssociativeObject",IsObject);
 ## gap> B := AsAlgebraElement(A);
 ## <Rationals^2|(1)*x.1>
 ## gap> C := AsVectorElement(B);
+## <Linear element on alphabet Rationals^2 with 2-dimensional stateset>
 ## gap> A=B; B=C;
+## #I  \=: converting first argument to algebra element
 ## true
+## #I  \=: converting second argument to algebra element
 ## true
 ## ]]></Example>
 ##   </Description>
@@ -583,6 +586,7 @@ DeclareAttribute("AssociativeObject",IsObject);
 ## gap> AsAlgebraElement(A)=AsAlgebraElement(Rationals,I4Monoid.1);
 ## true
 ## gap> A=AsAlgebraElement(A);
+## #I  \=: converting first argument to algebra element
 ## true
 ## ]]></Example>
 ##   </Description>

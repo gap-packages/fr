@@ -151,9 +151,9 @@ considered in <Cite Key="MR1902367"/> and <Cite Key="MR2176547"/>.
 and <M>b</M>, satisfying the specified recursions.
 <Example><![CDATA[
 gap> B := FRGroup("a=<1,b>(1,2)","b=<1,a>",IsFRMealyElement);
-<self-similar group over [ 1 .. 2 ] with 2 generators>
+<state-closed group over [ 1 .. 2 ] with 2 generators>
 gap> AssignGeneratorVariables(B);
-#I  Assigned the global variables [ a, b ]
+#I  Assigned the global variables [ "a", "b" ]
 ]]></Example>
 We have just created the group <M>B=\langle a,b\rangle</M>.
 
@@ -161,12 +161,13 @@ We have just created the group <M>B=\langle a,b\rangle</M>.
 compute the decompositions of the generators:
 <Example><![CDATA[
 gap> DecompositionOfFRElement(a); DecompositionOfFRElement(b);
-[ [ <2|identity ...>, <2|b> ], [ 2, 1 ] ]
-[ [ <2|identity ...>, <2|a> ], [ 1, 2 ] ]
+[ [ <2|identity ...|1>, <2|b|3> ], [ 2, 1 ] ]
+[ [ <2|identity ...|1>, <2|a|3> ], [ 1, 2 ] ]
 ]]></Example>
 Elements are described as words in the generators; they are printed as
-<C><![CDATA[<2|a>]]></C>, where the <M>2</M> reminds of the degree of
-the tree on which <M>a</M> acts.
+<C><![CDATA[<2|a|3>]]></C>, where the <M>2</M> reminds of the degree of
+the tree on which <M>a</M> acts, and the <M>3</M> is the number of states
+of <M>a</M>.
 
 <P/> The optional argument <Ref Filt="IsFRElement"/> tells
 <Package>FR</Package> to store elements in this way. This
@@ -206,8 +207,8 @@ are converted to <E>Mealy representation</E>,
 gap> Bm := Image(IsomorphismMealyGroup(B));
 <recursive group over [ 1 .. 2 ] with 2 generators>
 gap> a := Bm.1; b := Bm.2;
-<Mealy element on alphabet [ 1, 2 ] with 3 states>
-<Mealy element on alphabet [ 1, 2 ] with 3 states>
+<Mealy element on alphabet [ 1 .. 2 ] with 3 states>
+<Mealy element on alphabet [ 1 .. 2 ] with 3 states>
 ]]></Example>
 This could have been done automatically by specifying
 <C>IsMealyElement</C> as last argument in the call to <C>FRGroup</C>.
@@ -235,9 +236,9 @@ that, it suffices to check <M>[a,b] \times 1\in B'</M> and
 <Ref Oper="VertexElement"/>:
 <Example><![CDATA[
 gap> c := Comm(a,b);
-<Mealy element on alphabet [ 1, 2 ] with 9 states>
+<Mealy element on alphabet [ 1 .. 2 ] with 9 states>
 gap> K := NormalClosure(Bm,Group(c));
-<self-similar group over [ 1 .. 2 ] with 3 generators>
+<recursive, bounded group over [ 1 .. 2 ] with 3 generators>
 gap> VertexElement(1,c) in K; VertexElement(2,c) in K;
 true
 true
@@ -262,7 +263,8 @@ Since the group <M>B</M> is bounded, it is contracting. We compute
 its nucleus:
 <Example><![CDATA[
 gap> NucleusOfFRSemigroup(B);
-[ <2|identity ...>, <2|b>, <2|b^-1>, <2|a>, <2|a^-1>, <2|b^-1*a>, <2|a^-1*b> ]
+[ <2|identity ...|1>, <2|b|3>, <2|b^-1|3>, <2|a|3>, <2|a^-1|3>,
+  <2|b^-1*a|3>, <2|a^-1*b|3> ]
 ]]></Example>
 
 We then compute the Mealy machine with stateset this nucleus, and draw
@@ -271,7 +273,7 @@ it graphically (this requires the external programs
 
 <Example><![CDATA[
 gap> N := NucleusMachine(B);
-<Mealy machine on alphabet [ 1, 2 ] with 7 states>
+<Mealy machine on alphabet [ 1 .. 2 ] with 7 states>
 gap> Draw(N);
 ]]></Example>
 
@@ -282,8 +284,8 @@ construct a smaller Mealy machine with states only <M>a</M> and
 
 <Example><![CDATA[
 gap> Draw(DualMachine(N)^3);
-gap> M := AsMealyMachine(FRMachine(a))[1];
-<Mealy machine on alphabet [ 1, 2 ] with 3 states>
+gap> M := AsMealyMachine(UnderlyingFRMachine(a));
+<Mealy machine on alphabet [ 1 .. 2 ] with 3 states>
 gap> Draw(DualMachine(M)^4);
 ]]></Example>
 
@@ -762,6 +764,7 @@ Bacher:
 <Example><![CDATA[
 gap> AssignGeneratorVariables(FRAlgebra(Rationals,
 >    "P=[[P,P],[P,0]]","L=[[L,0],[L,L]]","D=[[D,0],[0,-D]]"));
+#I  Assigned the global variables [ "P", "L", "D" ]
 gap> L*D*TransposedFRElement(L)=P;
 true
 ]]></Example>
@@ -780,6 +783,7 @@ self-similar element, namely
 gap> AssignGeneratorVariables(FRAlgebra(GaussianRationals,
 >    "V1=[[V1,V2],[V2,E(4)*V1]]",
 >    "V2=[[V1,-E(4)*V1+(1+E(4))*V2],[-E(4)*V1+(1+E(4))*V2,-V1]]"));
+#I  Assigned the global variables [ "V1", "V2" ]
 gap> Activity(V1,3)=
 >    List([0..7],s->List([0..7],t->E(4)^PadicValuation(Binomial(s+t,s),2)));
 true
@@ -794,6 +798,7 @@ gap> AssignGeneratorVariables(FRAlgebra(GaussianRationals,
 >    "D1=[[D1,0],[0,D2]]",
 >    "D2=[[D3,0],[0,2*D1-D2+2*D3]]:-1+E(4)",
 >    "D3=[[D3,0],[0,-D2]]:-1+E(4)"));
+#I  Assigned the global variables [ "L1", "L2", "L3", "L4", "D1", "D2", "D3" ]
 gap> L1*D1*TransposedFRElement(L1)=V1;
 true
 ]]></Example>
@@ -858,6 +863,7 @@ rewritten):
 gap> AssignGeneratorVariables(FRAlgebra(Rationals,
 >    "a=[[a,0],[c,d]]","b=[[-1/3*a,2*b],[1/3*c,d]]",
 >    "c=[[a,2*b],[c,d]]","d=[[a,0],[1/3*c,d]]"));
+#I  Assigned the global variables [ "a", "b", "c", "d" ]
 gap> g := Group(List([a,b,c,d], x->Activity(x,3)));
 <matrix group with 4 generators>
 gap> ShortGroupRelations(g,10);

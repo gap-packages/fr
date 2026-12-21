@@ -78,20 +78,20 @@ DeclareAttribute("AlphabetOfFRSemigroup", IsFRSemigroup);
 ##     finite-state.
 ## <Example><![CDATA[
 ## gap> FRGroup("a=(1,2)","b=(1,2,3,4,5)"); Size(last);
-## <self-similar group over [ 1 .. 5 ] with 2 generators>
+## <state-closed group over [ 1 .. 5 ] with 2 generators>
 ## 120
 ## gap> Dinfinity := FRGroup("a=(1,2)","b=<a,b>");
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <state-closed group over [ 1 .. 2 ] with 2 generators>
 ## gap> AssignGeneratorVariables(Dinfinity);
-## #I  Assigned the global variables [ a, b ]
+## #I  Assigned the global variables [ "a", "b" ]
 ## gap> Order(a); Order(b); Order(a*b);
 ## 2
 ## 2
 ## infinity
 ## gap> Cinfinity := FRGroup("t=<,t>[2,1]");
-## <self-similar group over [ 1 .. 2 ] with 1 generator>
+## <state-closed group over [ 1 .. 2 ] with 1 generator>
 ## gap> tau := FRElement([[[b,1],[1]]],[()],[1]);
-## <2|f3>
+## <2|f1>
 ## gap> IsSubgroup(Dinfinity,Cinfinity);
 ## false
 ## gap> IsSubgroup(Dinfinity^tau,Cinfinity);
@@ -101,7 +101,7 @@ DeclareAttribute("AlphabetOfFRSemigroup", IsFRSemigroup);
 ## ]]></Example>
 ## <Example><![CDATA[
 ## gap> i4 := FRMonoid("s=(1,2)","f=<s,f>[1,1]");
-## <self-similar monoid over [ 1 .. 2 ] with 2 generators>
+## <state-closed monoid over [ 1 .. 2 ] with 2 generators>
 ## gap> f := GeneratorsOfMonoid(i4){[1,2]};;
 ## gap> for i in [1..10] do Add(f,f[i]*f[i+1]); od;
 ## gap> f[1]^2=One(i4);
@@ -115,7 +115,7 @@ DeclareAttribute("AlphabetOfFRSemigroup", IsFRSemigroup);
 ## ]]></Example>
 ## <Example><![CDATA[
 ## gap> i2 := FRSemigroup("f0=<f0,f0>(1,2)","f1=<f1,f0>[2,2]");
-## <self-similar semigroup over [ 1 .. 2 ] with 2 generators>
+## <state-closed semigroup over [ 1 .. 2 ] with 2 generators>
 ## gap> AssignGeneratorVariables(i2);
 ## #I  Assigned the global variables [ "f0", "f1" ]
 ## gap> IsOne(f0^2);
@@ -146,7 +146,7 @@ DeclareAttribute("AlphabetOfFRSemigroup", IsFRSemigroup);
 ## <Example><![CDATA[
 ## gap> m := NewGroupFRMachine("a=(1,2)(3,4)(5,6)","b=<a,b,a,b,,b>",
 ## >                      "c=<a,c,,c,a,c>","d=<,d,a,d,a,d>");
-## <FR machine with alphabet [ 1, 2, 3, 4, 5, 6 ] on Group( [ a, b, c, d ] )>
+## <FR machine with alphabet [ 1 .. 6 ] on Group( [ a, b, c, d ] )>
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -199,9 +199,9 @@ DeclareGlobalFunction("NewGroupFRMachine");
 ## gap> f := GroupHomomorphismByImages(Group(G.1^2),G,[G.1^2],[G.1]);
 ## [ f1^2 ] -> [ f1 ]
 ## gap> H := FRGroupByVirtualEndomorphism(f);
-## <self-similar group over [ 1 .. 2 ] with 1 generator>
+## <recursive group over [ 1 .. 2 ] with 1 generator>
 ## gap> Display(H.1);
-##     |     1      2
+##  G  |     1      2
 ## ----+--------+------+
 ##  x1 | <id>,2   x1,1
 ## ----+--------+------+
@@ -210,13 +210,13 @@ DeclareGlobalFunction("NewGroupFRMachine");
 ## [ f1 ] -> [ <2|x1> ]
 ## gap> H := FRGroupByVirtualEndomorphism(f,[G.1^0,G.1^3]);;
 ## gap> Display(H.1);
-##     |      1        2
+##  G  |      1        2
 ## ----+---------+--------+
 ##  x1 | x1^-1,2   x1^2,1
 ## ----+---------+--------+
 ## Initial state: x1
 ## gap> H := FRGroupByVirtualEndomorphism(f:MealyElement);
-## <self-similar group over [ 1 .. 2 ] with 1 generator>
+## <recursive group over [ 1 .. 2 ] with 1 generator>
 ## gap> Display(H.1);
 ##    |  1     2
 ## ---+-----+-----+
@@ -250,16 +250,20 @@ DeclareOperation("FRGroupByVirtualEndomorphism",[IsGroupHomomorphism,IsList]);
 ##     <P/> The first argument <A>m</A> may also be an FR machine.
 ## <Example><![CDATA[
 ## gap> A := SCGroup(MealyMachine([[2,1],[2,2]],[(1,2),()]));
-## <self-similar group over [ 1 .. 2 ] with 1 generator>
+## <state-closed group over [ 1 .. 2 ] with 1 generator>
 ## gap> f := VirtualEndomorphism(A,1);
-## MappingByFunction( <self-similar group over [ 1 .. 2 ] with
-## 1 generator>, <self-similar group over [ 1 .. 2 ] with
-## 1 generator>, function( g ) ... end )
+## MappingByFunction( <recursive group over [ 1 .. 2 ] with 1 generator>,
+##   <state-closed group over [ 1 .. 2 ] with 1 generator>, function( g ) ...
+##   end )
 ## gap> ((A.1)^2)^f=A.1;
 ## true
 ## gap> B := FRGroupByVirtualEndomorphism(f);
-## <self-similar group over [ 1 .. 2 ] with 1 generator>
+## <recursive group over [ 1 .. 2 ] with 1 generator>
 ## gap> A=B;
+## #I  \=: converting second argument to FR element
+## #I  \=: converting first argument to FR element
+## #I  \=: converting first argument to FR element
+## #I  \=: converting second argument to FR element
 ## true
 ## ]]></Example>
 ##   </Description>
@@ -339,7 +343,7 @@ BindGlobal("SEARCH@", rec(depth := 6, volume := 5000));
 ##     <C>g</C>.
 ## <Example><![CDATA[
 ## gap> b := MealyMachine([[3,2],[3,1],[3,3]],[(1,2),(),()]);; g := SCGroupNC(b);
-## <self-similar group over [ 1 .. 2 ] with 3 generators>
+## <state-closed group over [ 1 .. 2 ] with 3 generators>
 ## gap> Size(g);
 ## infinity
 ## gap> IsOne(Comm(g.2,g.2^g.1));
@@ -347,11 +351,11 @@ BindGlobal("SEARCH@", rec(depth := 6, volume := 5000));
 ## ]]></Example>
 ## <Example><![CDATA[
 ## gap> i4machine := MealyMachine([[3,3],[1,2],[3,3]],[(1,2),[1,1],()]);
-## <Mealy machine on alphabet [ 1, 2 ] with 3 states>
+## <Mealy machine on alphabet [ 1 .. 2 ] with 3 states>
 ## gap> IsInvertible(i4machine);
 ## false
 ## gap> i4 := SCMonoidNC(i4machine);
-## <self-similar monoid over [ 1 .. 2 ] with 3 generators>
+## <state-closed monoid over [ 1 .. 2 ] with 3 generators>
 ## gap> f := GeneratorsOfMonoid(i4){[1,2]};;
 ## gap> for i in [1..10] do Add(f,f[i]*f[i+1]); od;
 ## gap> f[1]^2=One(i4);
@@ -365,9 +369,9 @@ BindGlobal("SEARCH@", rec(depth := 6, volume := 5000));
 ## ]]></Example>
 ## <Example><![CDATA[
 ## gap> i2machine := MealyMachine([[1,1],[2,1]],[(1,2),[2,2]]);
-## <Mealy machine on alphabet [ 1, 2 ] with 2 states>
+## <Mealy machine on alphabet [ 1 .. 2 ] with 2 states>
 ## gap> i2 := SCSemigroupNC(i2machine);
-## <self-similar semigroup over [ 1 .. 2 ] with 2 generators>
+## <state-closed semigroup over [ 1 .. 2 ] with 2 generators>
 ## gap> f0 := GeneratorsOfSemigroup(i2)[1];; f1 := GeneratorsOfSemigroup(i2)[2];;
 ## gap> IsOne(f0^2);
 ## true
@@ -456,7 +460,7 @@ DeclareAttribute("Correspondence", IsFRSemigroup);
 ## gap> IsSubgroup(g,GrigorchukGroup);
 ## false
 ## gap> Random(g);
-## <Mealy element on alphabet [ 1, 2, 3 ] with 2 states, initial state 1>
+## <Mealy element on alphabet [ 1 .. 3 ] with 2 states>
 ## gap> Size(FullSCGroup([1,2],3));
 ## 128
 ## gap> g := FullSCMonoid([1..2]);
@@ -506,7 +510,7 @@ DeclareProperty("HasFullSCData", IsFRSemigroup);
 ##     <C>TransformationMonoid(g,1)</C> or <C>TransformationSemigroup(g,1)</C>.
 ## <Example><![CDATA[
 ## gap> TopVertexTransformations(GrigorchukGroup);
-## Group([ (), (1,2) ])
+## Group([ (1,2), (), (), () ])
 ## gap> IsTransitive(last,AlphabetOfFRSemigroup(GrigorchukGroup));
 ## true
 ## gap> TopVertexTransformations(FullSCMonoid([1..3]));
@@ -531,11 +535,11 @@ DeclareProperty("HasFullSCData", IsFRSemigroup);
 ##     <C>FullSCSemigroup(AlphabetOfFRSemigroup(g),P)</C>.
 ## <Example><![CDATA[
 ## gap> VertexTransformations(GuptaSidkiGroup);
-## Group([ (), (1,2,3), (1,3,2) ])
+## Group([ (1,2,3), (), (), (1,2,3), (1,3,2), () ])
 ## gap> TopVertexTransformations(Group(GuptaSidkiGroup.2));
 ## Group(())
 ## gap> VertexTransformations(Group(GuptaSidkiGroup.2));
-## Group([ (), (1,2,3), (1,3,2) ])
+## Group([ (), (1,2,3), (1,3,2), () ])
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -569,7 +573,7 @@ DeclareAttribute("VertexTransformations", IsFRSemigroup);
 ##     this permutation group.
 ## <Example><![CDATA[
 ## gap> g := FRGroup("a=(1,2)","b=<a,>"); Size(g);
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <state-closed group over [ 1 .. 2 ] with 2 generators>
 ## 8
 ## gap> PermGroup(g,2);
 ## Group([ (1,3)(2,4), (1,2) ])
@@ -578,12 +582,13 @@ DeclareAttribute("VertexTransformations", IsFRSemigroup);
 ## gap> List([1..6],i->LogInt(Size(PermGroup(GrigorchukGroup,i)),2));
 ## [ 1, 3, 7, 12, 22, 42 ]
 ## gap> g := FRGroup("t=<,t>(1,2)"); Size(g);
-## <self-similar group over [ 1 .. 2 ] with 1 generator>
+## <state-closed group over [ 1 .. 2 ] with 1 generator>
 ## infinity
 ## gap> pi := EpimorphismPermGroup(g,5);
-## MappingByFunction( <self-similar group over [ 1 .. 2 ] with 1 generator,
-## of size infinity>, Group([ (1,17,9,25,5,21,13,29,3,19,11,27,7,23,15,31,
-## 2,18,10,26,6,22,14,30,4,20,12,28,8,24,16,32) ]), function( w ) ... end )
+## MappingByFunction( <state-closed, recurrent, level-transitive, bounded
+##   group over [ 1 .. 2 ] with 1 generator, of size infinity>, Group(
+## [ (1,17,9,25,5,21,13,29,3,19,11,27,7,23,15,31,2,18,10,26,6,22,14,30,4,20,
+##    12,28,8,24,16,32) ]), function( w ) ... end )
 ## gap> Order(g.1);
 ## infinity
 ## gap> Order(g.1^pi);
@@ -606,23 +611,21 @@ DeclareAttribute("VertexTransformations", IsFRSemigroup);
 ##     this pc group.
 ## <Example><![CDATA[
 ## gap> g := PcGroup(GrigorchukGroup,7); time;
-## <pc group with 5 generators>
+## <pc group of size 4835703278458516698824704 with 82 generators>
 ## 3370
 ## gap> NormalClosure(g,Group(g.3)); time;
-## <pc group with 79 generators>
+## <pc group of size 151115727451828646838272 with 77 generators>
 ## 240
 ## gap> g := PermGroup(GrigorchukGroup,7); time;
-## <permutation group with 5 generators>
+## <permutation group with 4 generators>
 ## 3
 ## gap> NormalClosure(g,Group(g.3)); time;
 ## <permutation group with 5 generators>
 ## 5344
 ## gap> g := FRGroup("t=<,t>(1,2)"); Size(g);
-## <self-similar group over [ 1 .. 2 ] with 1 generator>
+## <state-closed group over [ 1 .. 2 ] with 1 generator>
 ## infinity
-## gap> pi := EpimorphismPcGroup(g,5);
-## MappingByFunction( <self-similar group over [ 1 .. 2 ] with
-## 1 generator, of size infinity>, Group([ f1, f2, f3, f4, f5 ]), function( w ) ... end )
+## gap> pi := EpimorphismPcGroup(g,5);;
 ## gap> Order(g.1);
 ## infinity
 ## gap> Order(g.1^pi);
@@ -645,16 +648,18 @@ DeclareAttribute("VertexTransformations", IsFRSemigroup);
 ##     transformation monoid.
 ## <Example><![CDATA[
 ## gap> i4 := SCMonoid(MealyMachine([[3,3],[1,2],[3,3]],[(1,2),[1,1],()]));
-## <self-similar monoid over [ 1 .. 2 ] with 3 generators>
+## <state-closed monoid over [ 1 .. 2 ] with 2 generators>
 ## gap> g := TransformationMonoid(i4,6);
-## <monoid with 3 generators>
+## <transformation monoid of degree 64 with 2 generators>
 ## gap> List([1..6],i->Size(TransformationMonoid(i4,i)));
 ## [ 4, 14, 50, 170, 570, 1882 ]
 ## gap> Collected(List(g,RankOfTransformation));
-## [ [ 1, 64 ], [ 2, 1280 ], [ 4, 384 ], [ 8, 112 ], [ 16, 32 ], [ 32, 8 ], [ 64, 2 ] ]
+## [ [ 0, 1 ], [ 1, 64 ], [ 2, 1280 ], [ 4, 384 ], [ 8, 112 ], [ 16, 32 ],
+##   [ 32, 8 ], [ 64, 1 ] ]
 ## gap> pi := EpimorphismTransformationMonoid(i4,9);
-## MappingByFunction( <self-similar monoid over [ 1 .. 2 ] with 3 generators>,
-## <monoid with 3 generators>, function( w ) ... end )
+## MappingByFunction( <state-closed monoid over [ 1 .. 2 ] with 2 generators>,
+##   <transformation monoid of degree 512 with 2 generators>
+##  , function( w ) ... end )
 ## gap> f := GeneratorsOfMonoid(i4){[1,2]};;
 ## gap> for i in [1..10] do Add(f,f[i]*f[i+1]); od;
 ## gap> Product(f{[3,5,7,9,11]})=f[11]*f[10];
@@ -679,17 +684,19 @@ DeclareAttribute("VertexTransformations", IsFRSemigroup);
 ##     transformation semigroup.
 ## <Example><![CDATA[
 ## gap> i2 := SCSemigroup(MealyMachine([[1,1],[2,1]],[(1,2),[2,2]]));
-## <self-similar semigroup over [ 1 .. 2 ] with 2 generators>
+## <state-closed semigroup over [ 1 .. 2 ] with 2 generators>
 ## gap> g := TransformationSemigroup(i2,6);
-## <semigroup with 2 generators>
+## <transformation semigroup of degree 64 with 2 generators>
 ## gap> List([1..6],i->Size(TransformationSemigroup(i2,i)));
 ## [ 4, 14, 42, 114, 290, 706 ]
 ## gap> Collected(List(g,RankOfTransformation));
-## [ [ 1, 64 ], [ 2, 384 ], [ 4, 160 ], [ 8, 64 ], [ 16, 24 ], [ 32, 8 ], [ 64, 2 ] ]
+## [ [ 0, 1 ], [ 1, 65 ], [ 2, 384 ], [ 4, 160 ], [ 8, 64 ], [ 16, 24 ],
+##   [ 32, 7 ], [ 64, 1 ] ]
 ## gap> f0 := GeneratorsOfSemigroup(i2)[1];; f1 := GeneratorsOfSemigroup(i2)[2];;
 ## gap> pi := EpimorphismTransformationSemigroup(i2,10);
-## MappingByFunction( <self-similar semigroup over [ 1 .. 2 ] with
-## 2 generators>, <semigroup with 2 generators>, function( w ) ... end )
+## MappingByFunction( <state-closed semigroup over [ 1 .. 2 ] with 2
+##   generators>, <transformation semigroup of degree 1024 with 2 generators>
+##  , function( w ) ... end )
 ## gap> (f1*(f1*f0)^10)=((f1*f0)^10);
 ## false
 ## gap> (f1*(f1*f0)^10)^pi=((f1*f0)^10)^pi;
@@ -722,18 +729,23 @@ DeclareAttribute("VertexTransformations", IsFRSemigroup);
 ##     with a hand-coded, non-abelian germ group.
 ## <Example><![CDATA[
 ## gap> EpimorphismGermGroup(GrigorchukGroup,0);
-## MappingByFunction( GrigorchukGroup, <pc group of size 4 with 2 generators>,
-##   function( g ) ... end )
+## MappingByFunction( GrigorchukGroup, Group([ <identity> of ..., f1*f2, f1,
+##   f2 ]), function( x ) ... end )
 ## gap> List(GeneratorsOfGroup(GrigorchukGroup),x->x^last);
-## [ <identity> of ..., f1, f1*f2, f2 ]
+## [ <identity> of ..., f1*f2, f1, f2 ]
 ## gap> StructureDescription(Image(last2));
 ## "C2 x C2"
 ## gap> g := FRGroup("t=<,t>(1,2)","m=<,m^-1>(1,2)");;
 ## gap> EpimorphismGermGroup(g,0);
-## MappingByFunction( <state-closed, bounded group over [ 1, 2 ] with 2
+## #I  Degree: converting to Mealy element
+## #I  Degree: converting to Mealy element
+## #I  Degree: converting to Mealy element
+## #I  Degree: converting to Mealy element
+## #I  Degree: converting to Mealy element
+## MappingByFunction( <state-closed, bounded group over [ 1 .. 2 ] with 2
 ##   generators>, Pcp-group with orders [ 0, 0 ], function( x ) ... end )
 ## gap> EpimorphismGermGroup(g,1);; Range(last); Image(last2);
-## Pcp-group with orders [ 2, 0, 0, 0, 0 ]
+## Pcp-group with orders [ 2, 0, 0, 0 ]
 ## Pcp-group with orders [ 2, 0, 0, 0 ]
 ## ]]></Example>
 ##   </Description>
@@ -748,9 +760,12 @@ DeclareAttribute("VertexTransformations", IsFRSemigroup);
 ##     values. For more information on germs, see <Ref Oper="Germs"/>.
 ## <Example><![CDATA[
 ## gap> data := GermData(GrigorchukGroup);
-## rec( endo := [ f1, f2 ] -> [ f1*f2, f1 ], group := <pc group of size 4 with 2 generators>,
-##   machines := [  ], map := [ <identity> of ..., f2, f1, f1*f2, <identity> of ... ],
-##   nucleus := [ <Trivial Mealy element on alphabet [ 1 .. 2 ]>, d, c, b, a ],
+## rec( endo := [ <identity> of ..., f1*f2, f2, f1, <identity> of ... ] ->
+##     [ <identity> of ..., f2, f1, f1*f2, <identity> of ... ],
+##   group := <pc group of size 4 with 2 generators>, machines := [  ],
+##   map := [ <identity> of ..., f2, f1, f1*f2, <identity> of ... ],
+##   nucleus := [ <Trivial Mealy element on alphabet [ 1 .. 2 ]>, d, c, b, a
+##      ],
 ##   nucleusmachine := <Mealy machine on alphabet [ 1 .. 2 ] with 5 states> )
 ## gap> List(GeneratorsOfGroup(GrigorchukGroup),x->GermValue(x,data));
 ## [ <identity> of ..., f1*f2, f1, f2 ]
@@ -792,9 +807,9 @@ DeclareOperation("EpimorphismGermGroup",[IsFRGroup]);
 ##     with <Ref Oper="StateClosure"/>.
 ## <Example><![CDATA[
 ## gap> Dinfinity := FRGroup("a=(1,2)","b=<a,b>");
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <state-closed group over [ 1 .. 2 ] with 2 generators>
 ## gap> AssignGeneratorVariables(Dinfinity);
-## #I  Assigned the global variables [ a, b ]
+## #I  Assigned the global variables [ "a", "b" ]
 ## gap> IsStateClosed(Group(a));
 ## >    IsStateClosed(Group(b));
 ## >    IsStateClosed(Dinfinity);
@@ -814,9 +829,9 @@ DeclareOperation("EpimorphismGermGroup",[IsFRGroup]);
 ##     and for which <Ref Prop="IsStateClosed"/> returns <K>true</K>.
 ## <Example><![CDATA[
 ## gap> Dinfinity := FRGroup("a=(1,2)","b=<a,b>");
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <state-closed group over [ 1 .. 2 ] with 2 generators>
 ## gap> AssignGeneratorVariables(Dinfinity);
-## #I  Assigned the global variables [ a, b ]
+## #I  Assigned the global variables [ "a", "b" ]
 ## gap> StateClosure(Group(a))=Dinfinity; StateClosure(Group(b))=Dinfinity;
 ## false
 ## true
@@ -833,9 +848,9 @@ DeclareOperation("EpimorphismGermGroup",[IsFRGroup]);
 ##     appear as states at <C>v</C> of elements fixing <C>v</C>.
 ## <Example><![CDATA[
 ## gap> Dinfinity := FRGroup("a=(1,2)","b=<a,b>");
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <state-closed group over [ 1 .. 2 ] with 2 generators>
 ## gap> AssignGeneratorVariables(Dinfinity);
-## #I  Assigned the global variables [ a, b ]
+## #I  Assigned the global variables [ "a", "b" ]
 ## gap> IsRecurrentFRSemigroup(Group(a)); IsRecurrentFRSemigroup(Group(b));
 ## false
 ## false
@@ -856,9 +871,9 @@ DeclareOperation("EpimorphismGermGroup",[IsFRGroup]);
 ##     <P/> This function can be abbreviated as <C>IsLevelTransitive</C>.
 ## <Example><![CDATA[
 ## gap> Dinfinity := FRGroup("a=(1,2)","b=<a,b>");
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <state-closed group over [ 1 .. 2 ] with 2 generators>
 ## gap> AssignGeneratorVariables(Dinfinity);
-## #I  Assigned the global variables [ a, b ]
+## #I  Assigned the global variables [ "a", "b" ]
 ## gap> IsLevelTransitiveFRGroup(Group(a)); IsLevelTransitiveFRGroup(Group(b));
 ## >    IsLevelTransitiveFRGroup(Dinfinity);
 ## false
@@ -939,7 +954,7 @@ DeclareProperty("IsLevelTransitiveOnPatterns", IsFRGroup);
 ##     <P/> The minimal such <C>N</C> can be computed with <Ref Attr="NucleusOfFRSemigroup"/>.
 ## <Example><![CDATA[
 ## gap> Dinfinity := FRGroup("a=(1,2)","b=<a,b>");
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <state-closed group over [ 1 .. 2 ] with 2 generators>
 ## gap> IsContracting(Dinfinity);
 ## true
 ## ]]></Example>
@@ -962,9 +977,9 @@ DeclareProperty("IsLevelTransitiveOnPatterns", IsFRGroup);
 ##     <C>IsContracting(g)</C> succeeds.
 ## <Example><![CDATA[
 ## gap> Dinfinity := FRGroup("a=(1,2)","b=<a,b>");
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <state-closed group over [ 1 .. 2 ] with 2 generators>
 ## gap> NucleusOfFRSemigroup(Dinfinity);
-## [ <2|identity ...>, <2|b>, <2|a> ]
+## [ <Trivial Mealy element on alphabet [ 1 .. 2 ]>, b, a ]
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -987,9 +1002,9 @@ DeclareProperty("IsLevelTransitiveOnPatterns", IsFRGroup);
 ##     <C>IsContracting(g)</C> succeeds.
 ## <Example><![CDATA[
 ## gap> Dinfinity := FRGroup("a=(1,2)","b=<a,b>");
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <state-closed group over [ 1 .. 2 ] with 2 generators>
 ## gap> M := NucleusMachine(Dinfinity);
-## <Mealy machine on alphabet [ 1, 2 ] with 3 states>
+## <Mealy machine on alphabet [ 1 .. 2 ] with 3 states>
 ## gap> Display(M);
 ##    |  1     2
 ## ---+-----+-----+
@@ -1022,21 +1037,14 @@ DeclareProperty("IsLevelTransitiveOnPatterns", IsFRGroup);
 ##     <P/> For more details on these concepts, see <Cite Key="0810.4936"/>.
 ## <Example><![CDATA[
 ## gap> n := NucleusOfFRSemigroup(BasilicaGroup);
-## [ <Trivial Mealy element on alphabet [ 1 .. 2 ]>, b,
-##   <Mealy element on alphabet [ 1 .. 2 ] with 3 states>,
-##   <Mealy element on alphabet [ 1 .. 2 ] with 3 states>,
-##   <Mealy element on alphabet [ 1 .. 2 ] with 3 states>,
+## [ <Trivial Mealy element on alphabet [ 1 .. 2 ]>, b, b^-1, a, a^-1,
 ##   <Mealy element on alphabet [ 1 .. 2 ] with 3 states>,
 ##   <Mealy element on alphabet [ 1 .. 2 ] with 3 states> ]
 ## gap> AdjacencyBasesWithOne(n);
-## [ [ <Trivial Mealy element on alphabet [ 1 .. 2 ]>,
-##       <Mealy element on alphabet [ 1 .. 2 ] with 3 states>,
+## [ [ <Trivial Mealy element on alphabet [ 1 .. 2 ]>, b, a ],
+##   [ <Trivial Mealy element on alphabet [ 1 .. 2 ]>, b^-1,
 ##       <Mealy element on alphabet [ 1 .. 2 ] with 3 states> ],
-##   [ <Trivial Mealy element on alphabet [ 1 .. 2 ]>,
-##       <Mealy element on alphabet [ 1 .. 2 ] with 3 states>,
-##       <Mealy element on alphabet [ 1 .. 2 ] with 3 states> ],
-##   [ <Trivial Mealy element on alphabet [ 1 .. 2 ]>,
-##       <Mealy element on alphabet [ 1 .. 2 ] with 3 states>,
+##   [ <Trivial Mealy element on alphabet [ 1 .. 2 ]>, a^-1,
 ##       <Mealy element on alphabet [ 1 .. 2 ] with 3 states> ] ]
 ## gap> AdjacencyPoset(n);
 ## <general mapping: <object> -> <object> >
@@ -1084,7 +1092,7 @@ DeclareAttribute("AdjacencyPoset", IsFRElementCollection);
 ##     <Ref Prop="IsFiniteStateFRElement"/>.
 ## <Example><![CDATA[
 ## gap> G := FRGroup("a=(1,2)","b=<a,b>","c=<c,b>","d=<d,d>(1,2)");
-## <self-similar group over [ 1 .. 2 ] with 4 generators>
+## <state-closed group over [ 1 .. 2 ] with 4 generators>
 ## gap> L := [Group(G.1),Group(G.1,G.2),Group(G.1,G.2,G.3),G];;
 ## gap> List(L,IsFinitaryFRSemigroup);
 ## [ true, false, false, false ]
@@ -1110,7 +1118,7 @@ DeclareAttribute("AdjacencyPoset", IsFRElementCollection);
 ##     <Ref Attr="Depth" Label="FR element"/>.
 ## <Example><![CDATA[
 ## gap> G := FRGroup("a=(1,2)","b=<a,b>","c=<c,b>");
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <state-closed group over [ 1 .. 2 ] with 3 generators>
 ## gap> Degree(Group(G.1)); Degree(Group(G.1,G.2)); Degree(G);
 ## 0
 ## 1
@@ -1192,13 +1200,17 @@ DeclareProperty("HasCongruenceProperty", IsFRGroup);
 ##     bounded group in Mealy machine format.
 ## <Example><![CDATA[
 ## gap> Dinfinity := FRGroup("a=(1,2)","b=<a,b>",IsMealyElement);
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <state-closed group over [ 1 .. 2 ] with 2 generators>
 ## gap> IsTorsionGroup(Dinfinity);
+## #I  Beware! This code has not been tested nor proven valid!
 ## false
 ## gap> IsTorsionGroup(GrigorchukGroup); IsTorsionGroup(GuptaSidkiGroup);
+## #I  Beware! This code has not been tested nor proven valid!
 ## true
+## #I  Beware! This code has not been tested nor proven valid!
 ## true
 ## gap> IsTorsionGroup(FabrykowskiGuptaGroup);
+## #I  Beware! This code has not been tested nor proven valid!
 ## false
 ## ]]></Example>
 ##   </Description>
@@ -1218,7 +1230,7 @@ DeclareProperty("HasCongruenceProperty", IsFRGroup);
 ##     bounded group in Mealy machine format.
 ## <Example><![CDATA[
 ## gap> Dinfinity := FRGroup("a=(1,2)","b=<a,b>",IsMealyElement);
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <state-closed group over [ 1 .. 2 ] with 2 generators>
 ## gap> IsTorsionFreeGroup(Dinfinity);
 ## false
 ## gap> IsTorsionFreeGroup(BasilicaGroup);
@@ -1350,34 +1362,34 @@ DeclareProperty("IsResiduallyFinite",IsObject);
 ##     <A>g</A>, and similarly for monoids and semigroups.
 ## <Example><![CDATA[
 ## gap> FRMachineFRGroup(GuptaSidkiGroup);
-## <FR machine with alphabet [ 1 .. 3 ] on Group( [ f11, f12 ] )>
+## <FR machine with alphabet [ 1 .. 3 ] on Group( [ f1, f2 ] )>
 ## gap> Display(last);
-##  G   |     1          2        3
-## -----+--------+----------+--------+
-##  f11 | <id>,2     <id>,3   <id>,1
-##  f12 |  f11,1   f11^-1,2    f12,3
-## -----+--------+----------+--------+
+##  G  |     1         2        3
+## ----+--------+---------+--------+
+##  f1 |   f2,1   f2^-1,2     f1,3
+##  f2 | <id>,2    <id>,3   <id>,1
+## ----+--------+---------+--------+
 ## ]]></Example>
 ## <Example><![CDATA[
 ## gap> FRMachineFRMonoid(I4Monoid);
-## <FR machine with alphabet [ 1 .. 2 ] on Monoid( [ m11, m12 ], ... )>
+## <FR machine with alphabet [ 1 .. 2 ] on Monoid( [ m1, m2 ] )>
 ## gap> Display(last);
-##  M   |     1        2
-## -----+--------+--------+
-##  m11 | <id>,2   <id>,1
-##  m12 |  m11,1    m12,1
-## -----+--------+--------+
+##  M  |     1        2
+## ----+--------+--------+
+##  m1 |   m2,1     m1,1
+##  m2 | <id>,2   <id>,1
+## ----+--------+--------+
 ## ]]></Example>
 ## <Example><![CDATA[
 ## gap> FRMachineFRSemigroup(I2Monoid);
-## <FR machine with alphabet [ 1 .. 2 ] on Semigroup( [ s11, s12, s1 ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Semigroup( [ s1, s2, s3 ] )>
 ## gap> Display(last);
-##  S   |    1       2
-## -----+-------+-------+
-##  s11 | s11,1   s11,2
-##  s12 | s12,2   s12,1
-##   s1 |  s1,2   s12,2
-## -----+-------+-------+
+##  S  |   1      2
+## ----+------+------+
+##  s1 | s1,1   s1,2
+##  s2 | s2,2   s3,2
+##  s3 | s3,2   s3,1
+## ----+------+------+
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -1393,30 +1405,29 @@ DeclareProperty("IsResiduallyFinite",IsObject);
 ##     group/monoid/semigroup FR machine.
 ## <Example><![CDATA[
 ## gap> phi := IsomorphismFRGroup(GuptaSidkiGroup);
-## [ <Mealy element on alphabet [ 1, 2, 3 ] with 2 states, initial state 1>,
-##   <Mealy element on alphabet [ 1, 2, 3 ] with 4 states, initial state 1> ] ->
-## [ <3|identity ...>, <3|f1>, <3|f1^-1>, <3|f2> ]
+## MappingByFunction( GuptaSidkiGroup, <recursive group over [ 1 .. 3 ] with 2
+##   generators>, function( g ) ... end, <Attribute "AsMealyElement"> )
 ## gap> Display(GuptaSidkiGroup.2);
 ##    |  1     2     3
 ## ---+-----+-----+-----+
-##  a | a,1   a,2   a,3
-##  b | a,2   a,3   a,1
-##  c | a,3   a,1   a,2
-##  d | b,1   c,2   d,3
+##  a | b,1   c,2   a,3
+##  b | d,2   d,3   d,1
+##  c | d,3   d,1   d,2
+##  d | d,1   d,2   d,3
 ## ---+-----+-----+-----+
-## Initial state: d
+## Initial state: a
 ## gap> Display(GuptaSidkiGroup.2^phi);
-##     |     1         2        3
+##  G  |     1         2        3
 ## ----+--------+---------+--------+
-##  f1 | <id>,2    <id>,3   <id>,1
-##  f2 |   f1,1   f1^-1,2     f2,3
+##  f1 |   f2,1   f2^-1,2     f1,3
+##  f2 | <id>,2    <id>,3   <id>,1
 ## ----+--------+---------+--------+
 ## Initial state: f2
 ## ]]></Example>
 ## <Example><![CDATA[
 ## gap> phi := IsomorphismFRSemigroup(I2Monoid);
-## MappingByFunction( I2, <self-similar semigroup over [ 1 .. 2 ] with
-## 3 generators>, <Operation "AsSemigroupFRElement"> )
+## MappingByFunction( I2, <recursive semigroup over [ 1 .. 2 ] with 3
+##   generators>, <Operation "AsSemigroupFRElement"> )
 ## gap> Display(GeneratorsOfSemigroup(I2Monoid)[3]);
 ##    |  1     2
 ## ---+-----+-----+
@@ -1434,8 +1445,8 @@ DeclareProperty("IsResiduallyFinite",IsObject);
 ## ]]></Example>
 ## <Example><![CDATA[
 ## gap> phi := IsomorphismFRMonoid(I4Monoid);
-## MappingByFunction( I4, <self-similar monoid over [ 1 .. 2 ] with
-## 2 generators>, <Operation "AsMonoidFRElement"> )
+## MappingByFunction( I4, <recursive monoid over [ 1 .. 2 ] with 2
+##   generators>, <Operation "AsMonoidFRElement"> )
 ## gap> Display(GeneratorsOfMonoid(I4Monoid)[1]);
 ##    |  1     2
 ## ---+-----+-----+
@@ -1462,15 +1473,15 @@ DeclareProperty("IsResiduallyFinite",IsObject);
 ##     This function constructs a new FR group/monoid/semigroup, such that
 ##     all elements of the resulting object are Mealy machines.
 ## <Example><![CDATA[
-## gap> G := FRGroup("a=(1,2)","b=<a,b>","c=<c,b>");
-## <self-similar group over [ 1 .. 2 ] with 3 generators>
+## gap> G := FRGroup("a=(1,2)","b=<a,b>","c=<c,b>",IsFRElement);
+## <state-closed group over [ 1 .. 2 ] with 3 generators>
 ## gap> phi := IsomorphismMealyGroup(G);
 ## [ <2|a>, <2|b>, <2|c> ] ->
-## [ <Mealy element on alphabet [ 1, 2 ] with 2 states, initial state 1>,
-##   <Mealy element on alphabet [ 1, 2 ] with 3 states, initial state 1>,
-##   <Mealy element on alphabet [ 1, 2 ] with 4 states, initial state 1> ]
+## [ <Mealy element on alphabet [ 1 .. 2 ] with 2 states>,
+##   <Mealy element on alphabet [ 1 .. 2 ] with 3 states>,
+##   <Mealy element on alphabet [ 1 .. 2 ] with 4 states> ]
 ## gap> Display(G.3);
-##    |     1        2
+##  G |     1        2
 ## ---+--------+--------+
 ##  a | <id>,2   <id>,1
 ##  b |    a,1      b,2
@@ -1522,13 +1533,13 @@ DeclareOperation("IsomorphismMealySemigroup", [IsFRSemigroup]);
 ##     (see <Ref Prop="IsRecurrentFRSemigroup"/>).
 ## <Example><![CDATA[
 ## gap> G := FRGroup("t=<,t>(1,2)","u=<,u^-1>(1,2)","b=<u,t>");
-## <self-similar group over [ 1 .. 2 ] with 3 generators>
+## <state-closed group over [ 1 .. 2 ] with 3 generators>
 ## gap> Stabilizer(G,1);
-## <self-similar group over [ 1 .. 2 ] with 5 generators>
+## <recursive group over [ 1 .. 2 ] with 5 generators>
 ## gap> GeneratorsOfGroup(last);
 ## [ <2|u*t^-1>, <2|b>, <2|t^2>, <2|t*u>, <2|t*b*t^-1> ]
 ## gap> StabilizerImage(G,1);
-## <self-similar group over [ 1 .. 2 ] with 5 generators>
+## <recursive group over [ 1 .. 2 ] with 5 generators>
 ## gap> GeneratorsOfGroup(last);
 ## [ <2|identity ...>, <2|u>, <2|t>, <2|u^-1>, <2|t> ]
 ## ]]></Example>
@@ -1543,9 +1554,9 @@ DeclareOperation("IsomorphismMealySemigroup", [IsFRSemigroup]);
 ##     the <A>n</A>th level of the tree.
 ## <Example><![CDATA[
 ## gap> G := FRGroup("t=<,t>(1,2)","a=(1,2)");
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <state-closed group over [ 1 .. 2 ] with 2 generators>
 ## gap> LevelStabilizer(G,2);
-## <self-similar group over [ 1 .. 2 ] with 9 generators>
+## <recursive group over [ 1 .. 2 ] with 9 generators>
 ## gap> Index(G,last);
 ## 8
 ## gap> IsNormal(G,last2);
@@ -1646,7 +1657,7 @@ DeclareOperation("WeaklyBranchedEmbedding", [IsFRSemigroup]);
 ##     calling <Ref Oper="FindBranchingSubgroup"/>.
 ## <Example><![CDATA[
 ## gap> K := BranchingSubgroup(GrigorchukGroup);
-## <self-similar group over [ 1 .. 2 ] with 9 generators>
+## <recursive group over [ 1 .. 2 ] with 3 generators>
 ## gap> IsBranchingSubgroup(K);
 ## true
 ## gap> IsBranched(GrigorchukGroup);
@@ -1675,15 +1686,15 @@ DeclareOperation("WeaklyBranchedEmbedding", [IsFRSemigroup]);
 ##     for elements with all level-1 states trivial except one.
 ## <Example><![CDATA[
 ## gap> FindBranchingSubgroup(GrigorchukGroup,1,4);
-## <self-similar group over [ 1 .. 2 ] with 8 generators>
+## <recursive, bounded group over [ 1 .. 2 ] with 6 generators>
 ## gap> Index(GrigorchukGroup,last);
 ## 8
 ## gap> FindBranchingSubgroup(GrigorchukGroup,2,4);
-## <self-similar group over [ 1 .. 2 ] with 6 generators>
+## <recursive, bounded group over [ 1 .. 2 ] with 6 generators>
 ## gap> Index(GrigorchukGroup,last);
 ## 16
 ## gap> FindBranchingSubgroup(GrigorchukGroup,3,4);
-## <self-similar group over [ 1 .. 2 ] with 9 generators>
+## <recursive, bounded group over [ 1 .. 2 ] with 9 generators>
 ## gap> Index(GrigorchukGroup,last);
 ## 16
 ## ]]></Example>
@@ -1699,7 +1710,7 @@ DeclareOperation("WeaklyBranchedEmbedding", [IsFRSemigroup]);
 ##     <M>k \times \cdots \times k</M>.
 ## <Example><![CDATA[
 ## gap> K := BranchingSubgroup(GrigorchukGroup);
-## <self-similar group over [ 1 .. 2 ] with 9 generators>
+## <recursive group over [ 1 .. 2 ] with 3 generators>
 ## gap> IsBranchingSubgroup(K);
 ## true
 ## gap> IsBranched(GrigorchukGroup);
@@ -1718,7 +1729,7 @@ DeclareOperation("WeaklyBranchedEmbedding", [IsFRSemigroup]);
 ##     <M>k \times \cdots \times k</M>.
 ## <Example><![CDATA[
 ## gap> K := BranchingSubgroup(GrigorchukGroup);
-## <self-similar group over [ 1 .. 2 ] with 9 generators>
+## <recursive group over [ 1 .. 2 ] with 3 generators>
 ## gap> IsBranchingSubgroup(K);
 ## true
 ## gap> IsBranched(GrigorchukGroup);
@@ -1786,13 +1797,11 @@ DeclareAttribute("BranchStructure", IsFRGroup, "mutable");
 ## MappingByFunction( <fp group on the generators
 ## [ a, b, c, d ]>, GrigorchukGroup, function( w ) ... end )
 ## gap> RelatorsOfFpGroup(Source(f));
-## [ a^2, b^2, c^2, d^2, b*c*d, a*d*a*d*a*d*a*d, a^-1*c*a*c*a^-1*c*a*c*a^-1*c*a*c*a^
-##     -1*c*a*c, a^-1*c^-1*a*b*a^-1*c*a*b*a^-1*c^-1*a*b*a^-1*c*a*b*a^-1*c^-1*a*b*a^-1*
-##     c*a*b*a^-1*c^-1*a*b*a^-1*c*a*b, a*d*a*c*a*c*a*d*a*c*a*c*a*d*a*c*a*c*a*d*a*c*a*c,
-##   a^-1*c*a*c*a^-1*c*a*b*a^-1*c*a*b*a^-1*c*a*c*a^-1*c*a*b*a^-1*c*a*b*a^-1*c*a*c*a^
-##     -1*c*a*b*a^-1*c*a*b*a^-1*c*a*c*a^-1*c*a*b*a^-1*c*a*b ]
+## [ a^2, b^2, c^2, d^2, b*c*d, (a*d)^4, (a^-1*c*a*c)^4,
+##   (a^-1*c^-1*a*b*a^-1*c*a*b)^4, (a*d*(a*c)^2)^4,
+##   (a^-1*c*a*c*(a^-1*c*a*b)^2)^4 ]
 ## gap> PreImagesRepresentativeNC(f,Comm(GrigorchukGroup.1,GrigorchukGroup.2));
-## a*c*a*d*a*d*a*c
+## a*c*(a*d)^2*a*c
 ## gap> Source(f).4^f=GrigorchukGroup.4;
 ## true
 ## ]]></Example>
@@ -1832,12 +1841,12 @@ DeclareAttribute("BranchStructure", IsFRGroup, "mutable");
 ## gap> Range(f);
 ## Group([ a^-1, a*t^-1*a^-1*t*a^-1 ])
 ## gap> c := Comm(BasilicaGroup.1,BasilicaGroup.2);
-## <Mealy element on alphabet [ 1, 2 ] with 9 states, initial state 1>
+## <Mealy element on alphabet [ 1 .. 2 ] with 9 states>
 ## gap> c^f;
-## t^-2*a*t^-1*a*t*a^-2*t*a*t^-2*a*t^-1*a*t*a^-1*t*a*t^-1*a*t^-2*
-## a^-1*t*a*t^-1*a*t^-1*a^-1*t*a^-1*t^5*a*t^-1*a^-1*t*a^-1
+## t^-1*(t^-1*a)^2*t*a^-2*t*a*t^-1*(t^-1*a)^2*t*a^-1*t*(a*t^-1)^2*t^-1*
+## a^-1*t*(a*t^-1)^2*(a^-1*t)^2*t^4*a*t^-1*a^-1*t*a^-1
 ## gap> PreImageElm(f,last);
-## <Mealy element on alphabet [ 1, 2 ] with 9 states, initial state 1>
+## <Mealy element on alphabet [ 1 .. 2 ] with 9 states>
 ## gap> last=c;
 ## true
 ## ]]></Example>
@@ -1901,18 +1910,18 @@ DeclareAttribute("FRGroupImageData",IsFRGroup);
 ## gap> RattaggiGroup.2_21.1^v;
 ## <Mealy element on alphabet [ 1 .. 8 ] with 6 states>
 ## gap> Range(v);
-## <state-closed group over [ 1, 2, 3, 4, 5, 6, 7, 8 ] with 3 generators>
+## <state-closed group over [ 1 .. 8 ] with 3 generators>
 ## gap> PermGroup(last,1);
 ## Group([ (3,4)(5,6), (1,7,8,2)(3,4,6,5), (1,7,5,3)(2,8,6,4) ])
 ## gap> DisplayCompositionSeries(last);
 ## G (3 gens, size 1344)
-##  | A(1,7) = L(2,7) ~ B(1,7) = O(3,7) ~ C(1,7) = S(2,7) ~ 2A(1,7) = U(2,7) ~ A(2,2) = L(3,2)
+##  | L3(2)
 ## S (3 gens, size 8)
-##  | Z(2)
+##  | C2
 ## S (2 gens, size 4)
-##  | Z(2)
+##  | C2
 ## S (1 gens, size 2)
-##  | Z(2)
+##  | C2
 ## 1 (0 gens, size 1)
 ## ]]></Example>
 ##   </Description>

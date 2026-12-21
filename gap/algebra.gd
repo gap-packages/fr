@@ -197,7 +197,7 @@ DeclareAttribute("NucleusOfFRAlgebra",IsFRAlgebra);
 ##     by <C>Embedding(g,a)</C>.
 ## <Example><![CDATA[
 ## gap> a := ThinnedAlgebraWithOne(GF(2),GrigorchukGroup);
-## <self-similar algebra on alphabet GF(2)^2 with 5 generators>
+## <self-similar algebra-with-one on alphabet GF(2)^2 with 8 generators>
 ## gap> a.1 = GrigorchukGroup.1^Embedding(GrigorchukGroup,a);
 ## true
 ## gap> Dimension(VectorSpace(GF(2),[One(a),a.2,a.3,a.4]));
@@ -267,7 +267,7 @@ DeclareProperty("IsHomogeneousElement", IsLinearFRElement);
 ##     from <A>a</A> to the matrix algebra.
 ## <Example><![CDATA[
 ## gap> a := ThinnedAlgebraWithOne(GF(2),GrigorchukGroup);
-## <self-similar algebra-with-one on alphabet GF(2)^2 with 4 generators>
+## <self-similar algebra-with-one on alphabet GF(2)^2 with 8 generators>
 ## gap> List([0..4],i->Dimension(MatrixQuotient(a,i)));
 ## [ 1, 2, 6, 22, 78 ]
 ## ]]></Example>

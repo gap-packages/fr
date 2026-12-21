@@ -36,14 +36,14 @@
 ## gap> Display(AddingElement(3));
 ##    |  1     2     3
 ## ---+-----+-----+-----+
-##  a | a,1   a,2   a,3
-##  b | a,2   a,3   b,1
+##  a | b,2   b,3   a,1
+##  b | b,1   b,2   b,3
 ## ---+-----+-----+-----+
-## Initial state: b
+## Initial state: a
 ## gap> ActivityPerm(FRElement(AddingMachine(3),2),2);
 ## (1,4,7,2,5,8,3,6,9)
 ## gap> G := AddingGroup(3);
-## <self-similar group over [ 1 .. 3 ] with 1 generator>
+## AddingGroup(3)
 ## gap> Size(G);
 ## infinity
 ## gap> IsRecurrentFRSemigroup(G);
@@ -152,7 +152,7 @@ DeclareGlobalFunction("FiniteDepthBinaryGroup");
 ## <Example><![CDATA[
 ## gap> grigorchukgroup := MixerGroup(Group((1,2)),Group((1,2)),
 ## >    [[IdentityMapping(Group((1,2)))],[IdentityMapping(Group((1,2)))],[]]);
-## <self-similar group over [ 1 .. 2 ] with 4 generators>
+## <state-closed group over [ 1 .. 2 ] with 4 generators>
 ## gap> IdGroup(Group(grigorchukgroup.1,grigorchukgroup.2));
 ## [ 32, 18 ]
 ## ]]></Example>
@@ -306,7 +306,7 @@ DeclareGlobalFunction("GrigorchukGroups");
 ## <Example><![CDATA[
 ## gap> x := Indeterminate(GF(2));;
 ## gap> g := SunicGroup(x^2+x+1);
-## SunicGroup(x^2+x+Z(2)^0)
+## SunicGroup(x_1^2+x_1+Z(2)^0)
 ## gap> g = GrigorchukGroup;
 ## true
 ## ]]></Example>
@@ -381,7 +381,7 @@ DeclareGlobalFunction("SunicGroup");
 ## <Example><![CDATA[
 ## gap> K := Kernel(GroupHomomorphismByImagesNC(BabyAleshinGroup,Group((1,2)),
 ## >                GeneratorsOfGroup(BabyAleshinGroup),[(1,2),(1,2),(1,2)]));
-## <self-similar group over [ 1 .. 2 ] with 4 generators>
+## <recursive group over [ 1 .. 2 ] with 4 generators>
 ## gap> Index(BabyAleshinGroup,K);
 ## 2
 ## gap> IsSubgroup(AleshinGroup,K);
@@ -425,11 +425,12 @@ DeclareGlobalFunction("AleshinGroups");
 ##     but is rather defined using Mealy elements.
 ## <Example><![CDATA[
 ## gap> V := FRGroup("d=<e,e>(1,2)","e=<d,d>");
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <state-closed group over [ 1 .. 2 ] with 2 generators>
 ## gap> Elements(V);
-## [ <2|identity ...>, <2|e>, <2|d>, <2|e*d> ]
+## [ <Trivial Mealy element on alphabet [ 1 .. 2 ]>, e, d,
+##   <Mealy element on alphabet [ 1 .. 2 ] with 1 state> ]
 ## gap> AssignGeneratorVariables(BrunnerSidkiVieiraGroup);
-## #I  Assigned the global variables [ "tau", "mu", "" ]
+## #I  Assigned the global variables [ "tau", "mu" ]
 ## gap> List(V,x->tau^x)=[tau,mu,mu^-1,tau^-1];
 ## true
 ## ]]></Example>
@@ -691,19 +692,19 @@ DeclareGlobalFunction("HanoiGroup");
 ##     <Ref Func="CayleyGroup"/>.
 ## <Example><![CDATA[
 ## gap> A := FRAffineGroup(1,Integers,3);
-## <self-similar group over [ 1 .. 3 ]>
+## <recursive group over [ 1 .. 3 ]>
 ## gap> f := Correspondence(A);
 ## MappingByFunction( ( Integers^
-## [ 2, 2 ] ), <self-similar group over [ 1 .. 3 ]>, function( mat ) ... end )
+## [ 2, 2 ] ), <recursive group over [ 1 .. 3 ]>, function( mat ) ... end )
 ## gap> BaumslagSolitar := Group([[2,0],[0,1]]^f,[[1,0],[1,1]]^f);
-## <self-similar group over [ 1 .. 3 ] with 2 generators>
+## <recursive group over [ 1 .. 3 ] with 2 generators>
 ## gap> BaumslagSolitar.2^BaumslagSolitar.1=BaumslagSolitar.2^2;
 ## true
 ## gap> R := PolynomialRing(GF(2));;
 ## gap> A := FRAffineGroup(1,R,R.1);;
 ## gap> f := Correspondence(A);;
 ## gap> Lamplighter := Group(([[1+R.1,0],[0,1]]*One(R))^f,([[1,0],[1,1]]*One(R))^f);
-## <self-similar group over [ 1 .. 2 ] with 2 generators>
+## <recursive group over [ 1 .. 2 ] with 2 generators>
 ## gap> Lamplighter = CayleyGroup(Group((1,2)));
 ## true
 ## gap> StructureDescription(Group(Lamplighter.2,Lamplighter.2^Lamplighter.1));
@@ -771,7 +772,7 @@ DeclareGlobalFunction("HanoiGroup");
 ## gap> L=LamplighterGroup(IsFRGroup,CyclicGroup(2));
 ## true
 ## gap> (1,2)^Correspondence(L)[1];
-## <Mealy element on alphabet [ 1, 2 ] with 2 states, initial state 1>
+## <Mealy element on alphabet [ 1 .. 2 ] with 2 states>
 ## gap> IsFinitaryFRElement(last); Display(last2);
 ## true
 ##    |  1     2
@@ -861,9 +862,10 @@ DeclareConstructor("LamplighterGroup",[IsFRGroup,IsGroup]);
 ## gap> IsBoundedFRSemigroup(BasilicaGroup);
 ## true
 ## gap> pi := EpimorphismFromFreeGroup(BasilicaGroup); F := Source(pi);;
-## [ x1, x2 ] -> [ a, b ]
+## MappingByFunction( <free group on the generators
+## [ a1, a2 ]>, BasilicaGroup, function( w ) ... end )
 ## gap> sigma := GroupHomomorphismByImages(F,F,[F.1,F.2],[F.2,F.1^2]);
-## [ x1, x2 ] -> [ x2, x1^2 ]
+## [ a1, a2 ] -> [ a2, a1^2 ]
 ## gap> ForAll([0..10],i->IsOne(Comm(F.2,F.2^F.1)^(sigma^i*pi)));
 ## true
 ## ]]></Example>
@@ -965,7 +967,7 @@ DeclareGlobalFunction("BinaryKneadingGroup");
 ##     the attribute <C>Grading</C> is set. It is graded nil <Cite Key="PSZ"/>.
 ## <Example><![CDATA[
 ## gap> a := PSZAlgebra(2);
-## PSZAlgebra(GF(2))
+## PSZAlgebra(GF(2),2)
 ## gap> Nillity(a.1); Nillity(a.2);
 ## 2
 ## 4
@@ -1095,18 +1097,19 @@ DeclareGlobalFunction("BinaryKneadingGroup");
 ## gap> lambda := MagmaEndomorphismByImagesNC(m,[m.2,m.1*m.2]);;
 ## gap> u := [m.1^2];; for i in [1..3] do u[2*i] := m.2*u[2*i-1]^lambda; u[2*i+1] := u[2*i]^lambda; od;
 ## gap> u; # first relations
-## [ s^2, t^3, s*t*s*t*s*t, t^2*s*t^2*s*t^2*s*t,
-##   s*t*s*t^2*s*t*s*t^2*s*t*s*t^2*s*t,
-##   t^2*s*t^2*s*t*s*t^2*s*t^2*s*t*s*t^2*s*t^2*s*t*s*t^2*s*t,
-##   s*t*s*t^2*s*t*s*t^2*s*t^2*s*t*s*t^2*s*t*s*t^2*s*t^2*s*t*s*t^2*s*t*s*t^2*s*t^2*s*t*s*t^2*s*t ]
+## [ s^2, t^3, (s*t)^3, (t^2*s)^3*t, ((s*t)^2*t)^3*s*t,
+##   ((t^2*s)^2*t*s)^3*t^2*s*t, (((s*t)^2*t)^2*s*t^2)^3*(s*t)^2*t*s*t ]
 ## gap> pi := MagmaHomomorphismByImagesNC(m,R,[R.1,R.2]);;
 ## gap> Image(pi,u);
 ## [ <Zero linear element on alphabet Rationals^2> ]
 ## gap> # growth given by Fibonacci numbers
 ## gap> List([0..6],Grading(R).hom_components);
-## [ <vector space over Rationals, with 1 generators>, <vector space over Rationals, with 2 generators>,
-##   <vector space of dimension 3 over Rationals>, <vector space of dimension 4 over Rationals>,
-##   <vector space of dimension 5 over Rationals>, <vector space of dimension 7 over Rationals>,
+## [ <vector space over Rationals, with 1 generator>,
+##   <vector space over Rationals, with 2 generators>,
+##   <vector space of dimension 3 over Rationals>,
+##   <vector space of dimension 4 over Rationals>,
+##   <vector space of dimension 5 over Rationals>,
+##   <vector space of dimension 7 over Rationals>,
 ##   <vector space of dimension 8 over Rationals> ]
 ## ]]></Example>
 ##   </Description>

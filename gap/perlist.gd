@@ -193,7 +193,7 @@ DeclareOperation("LargestCommonPrefix",[IsList]);
 ##     prime:
 ## <Example><![CDATA[
 ## gap> f := NewFIFO([1..10000]);
-## <iterator>
+## <FIFO iterator of size 10000>
 ## gap> for i in f do if not IsPrime(i) then Add(f,i+1); fi; od;
 ## ]]></Example>
 ##   </Description>

@@ -262,7 +262,7 @@ DeclareOperation("InitialState", [IsFRElement]);
 ## gap> tau1 := FRElement(["tau1","tau"],[[[],[2]],[[],[2]]],[(),(1,2)],1);
 ## <2|tau1>
 ## gap> (tau/tau1)^2;
-## <2|tau1*tau2^-1*tau1*tau2^-1>
+## <2|(tau*tau1^-1)^2>
 ## gap> IsOne(last);
 ## true
 ## ]]></Example>
@@ -274,7 +274,7 @@ DeclareOperation("InitialState", [IsFRElement]);
 ## gap> tau1 := FRElement(f,[[One(f),f.1],[One(f),f.1]],[(1,2),()],f.2);
 ## <2|tau1>
 ## gap> (tau/tau1)^2;
-## <2|tau1*tau2^-1*tau1*tau2^-1>
+## <2|(tau*tau1^-1)^2>
 ## gap> IsOne(last);
 ## true
 ## gap> tauX := FRElement(f,[[One(f),f.1],[One(f),f.1]],[(1,2),()],1);;
@@ -383,41 +383,41 @@ DeclareOperation("InitialState", [IsFRElement]);
 ## gap> e := FRElement([[[],[],[1]]],[(1,2,3)],[1]);
 ## <3|f1>
 ## gap> Display(e);
-##     |     1        2      3
+##  G  |     1        2      3
 ## ----+--------+--------+------+
 ##  f1 | <id>,2   <id>,3   f1,1
 ## ----+--------+--------+------+
 ## Initial state: f1
 ## gap> Display(DiagonalElement(0,e));
-##     |     1        2        3
+##  G  |     1        2        3
 ## ----+--------+--------+--------+
 ##  f1 |   f2,1   <id>,2   <id>,3
 ##  f2 | <id>,2   <id>,3     f2,1
 ## ----+--------+--------+--------+
 ## Initial state: f1
 ## gap> Display(DiagonalElement(1,e));
-##     |     1         2        3
+##  G  |     1         2        3
 ## ----+--------+---------+--------+
 ##  f1 |   f2,1   f2^-1,2   <id>,3
 ##  f2 | <id>,2    <id>,3     f2,1
 ## ----+--------+---------+--------+
 ## Initial state: f1
 ## gap> Display(DiagonalElement(2,e));
-##     |     1         2      3
+##  G  |     1         2      3
 ## ----+--------+---------+------+
 ##  f1 |   f2,1   f2^-2,2   f2,3
 ##  f2 | <id>,2    <id>,3   f2,1
 ## ----+--------+---------+------+
 ## Initial state: f1
 ## gap> Display(DiagonalElement(-1,e));
-##     |     1        2      3
+##  G  |     1        2      3
 ## ----+--------+--------+------+
 ##  f1 |   f2,1     f2,2   f2,3
 ##  f2 | <id>,2   <id>,3   f2,1
 ## ----+--------+--------+------+
 ## Initial state: f1
 ## gap> DiagonalElement(-1,e)=DiagonalElement(2,e);
-## true
+## false
 ## gap> Display(DiagonalElement([0,-1],e));
 ##  G  |     1        2        3
 ## ----+--------+--------+--------+
@@ -475,10 +475,10 @@ DeclareOperation("ComposeElement", [IsFRElementCollection, IsObject]);
 ## <Example><![CDATA[
 ## gap> tau := FRElement(["tau"],[[[],[1]]],[(1,2)],[1]);;
 ## gap> Output(tau);
-## (1,2)
+## [ 2, 1 ]
 ## gap> zap := FRElement(["zap"],[[[],[1]]],[[1,1]],[1]);;
 ## gap> Output(zap);
-## <1,1>
+## [ 1, 1 ]
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -526,7 +526,7 @@ DeclareOperation("ComposeElement", [IsFRElementCollection, IsObject]);
 ## gap> Output(zap);
 ## [ 1, 1 ]
 ## gap> Activity(zap,3);
-## <1,1,1,2,1,2,3,4>
+## Transformation( [ 1, 1, 1, 2, 1, 2, 3, 4 ] )
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -586,10 +586,10 @@ DeclareOperation("ComposeElement", [IsFRElementCollection, IsObject]);
 ## <Example><![CDATA[
 ## gap> tau := FRElement(["tau"],[[[],[1]]],[(1,2)],[1]);;
 ## gap> Portrait(tau,0);
-## [ <2,1> ]
+## [ (1,2) ]
 ## gap> Portrait(tau,3);
-## [ <2,1>, [ <>, <2,1> ], [ [ <>, <> ], [ <>, <2,1> ] ],
-##   [ [ [ <>, <> ], [ <>, <> ] ], [ [ <>, <> ], [ <>, <2,1> ] ] ] ]
+## [ (1,2), [ (), (1,2) ], [ [ (), () ], [ (), (1,2) ] ],
+##   [ [ [ (), () ], [ (), () ] ], [ [ (), () ], [ (), (1,2) ] ] ] ]
 ## gap> PortraitPerm(tau,0);
 ## [ (1,2) ]
 ## gap> PortraitInt(tau,0);

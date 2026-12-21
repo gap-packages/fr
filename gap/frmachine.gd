@@ -159,11 +159,11 @@ DeclareProperty("IsMonoidFRMachine", IsFRMachine);
 ##     <A>m</A>.
 ## <Example><![CDATA[
 ## gap> m := FRMachine([[[],[]]],[(1,2)]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ f1 ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ f1 ] )>
 ## gap> IsInvertible(m);
 ## true
 ## gap> m := FRMachine([[[],[]]],[[1,1]]);
-## <FR machine with alphabet [ 1, 2 ] on Monoid( [ m1 ], ... )>
+## <FR machine with alphabet [ 1 .. 2 ] on Monoid( [ m1 ] )>
 ## gap> IsInvertible(m);
 ## false
 ## ]]></Example>
@@ -201,7 +201,7 @@ DeclareProperty("IsInvertible", IsFRMachine);
 ## <free group on the generators [ f1, f2 ]>
 ## gap> m := FRMachineNC(FRMFamily([1,2]),f,[[One(f),f.1],[One(f),f.2^-1]],
 ## >                      [[2,1],[2,1]]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ f1, f2 ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ f1, f2 ] )>
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -243,28 +243,28 @@ DeclareProperty("IsInvertible", IsFRMachine);
 ##     the outputs are all converted to transformations.
 ## <Example><![CDATA[
 ## gap> n := FRMachine(["tau","mu"],[[[],[1]],[[],[-2]]],[(1,2),(1,2)]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ tau, mu ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ tau, mu ] )>
 ## gap> m=n;
 ## true
 ## gap> Display(n);
-##      |     1         2
+##  G   |     1         2
 ## -----+--------+---------+
 ##  tau | <id>,2     tau,1
 ##   mu | <id>,2   mu^-1,1
 ## -----+--------+---------+
 ## gap> m := FRMachine([[[],[FRElement(n,1)]]],[()]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ f1, f2, f3 ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ f1, f2, f3 ] )>
 ## gap> Display(m);
-##     |     1         2
+##  G  |     1         2
 ## ----+--------+---------+
 ##  f1 | <id>,1      f2,2
 ##  f2 | <id>,2      f2,1
-##  f3 | <id>,2   f1^-1,1
+##  f3 | <id>,2   f3^-1,1
 ## ----+--------+---------+
 ## gap> f := FreeGroup(2);
 ## <free group on the generators [ f1, f2 ]>
 ## gap> p := FRMachine(f,[[One(f),f.1],[One(f),f.2^-1]],[(1,2),(1,2)]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ f1, f2 ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ f1, f2 ] )>
 ## gap> n=p;
 ## true
 ## ]]></Example>
@@ -280,7 +280,7 @@ DeclareProperty("IsInvertible", IsFRMachine);
 ##
 ## <Example><![CDATA[
 ## gap> m := FRMachine(["a","b"],[[[],[2]],[[],[1]]],[(1,2),()]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ a, b ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ a, b ] )>
 ## gap> a := FRElement(m,1); b := FRElement(m,2);
 ## <2|a>
 ## <2|b>
@@ -313,7 +313,7 @@ DeclareAttribute("UnderlyingFRMachine",IsFRObject);
 ##     group/semigroup/monoid (in all other cases).
 ## <Example><![CDATA[
 ## gap> n := FRMachine(["tau","mu"],[[[],[1]],[[],[-2]]],[(1,2),(1,2)]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ tau, mu ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ tau, mu ] )>
 ## gap> StateSet(n);
 ## <free group on the generators [ tau, mu ]>
 ## gap> StateSet(AsMealyMachine(n));
@@ -331,7 +331,7 @@ DeclareAttribute("UnderlyingFRMachine",IsFRObject);
 ##     the stateset.
 ## <Example><![CDATA[
 ## gap> n := FRMachine(["tau","mu"],[[[],[1]],[[],[-2]]],[(1,2),(1,2)]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ tau, mu ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ tau, mu ] )>
 ## gap> GeneratorsOfFRMachine(n);
 ## [ tau, mu ]
 ## ]]></Example>
@@ -374,7 +374,7 @@ DeclareOperation("CoverNucleus", [IsFRMachine]);
 ##     under <C>Output(m,s)</C>.
 ## <Example><![CDATA[
 ## gap> n := FRMachine(["a","b"],[[[],[2]],[[],[1]]],[(1,2),()]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ a, b ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ a, b ] )>
 ## gap> Output(n,[1,2]);
 ## [2,1]
 ## gap> Output(n,Product(GeneratorsOfFRMachine(n)));
@@ -392,7 +392,7 @@ DeclareOperation("CoverNucleus", [IsFRMachine]);
 ##     input may be an alphabet letter or a sequence of alphabet letters.
 ## <Example><![CDATA[
 ## gap> n := FRMachine(["a","b"],[[[],[2]],[[],[1]]],[(1,2),()]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ a, b ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ a, b ] )>
 ## gap> Transition(n,[2,1],2);
 ## a*b
 ## gap> Transition(n,Product(GeneratorsOfFRMachine(n))^2,1);
@@ -410,7 +410,7 @@ DeclareOperation("CoverNucleus", [IsFRMachine]);
 ##     The state may be expressed as a word or as a list of states.
 ## <Example><![CDATA[
 ## gap> n := FRMachine(["a","b"],[[[],[2]],[[],[1]]],[(1,2),()]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ a, b ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ a, b ] )>
 ## gap> Transitions(n,[2,1]);
 ## [ <identity ...>, a*b ]
 ## gap> Transitions(n,Product(GeneratorsOfFRMachine(n))^2);
@@ -436,7 +436,7 @@ DeclareOperation("CoverNucleus", [IsFRMachine]);
 ##     is equal to <A>Output(machine,q)</A>.
 ## <Example><![CDATA[
 ## gap> n := FRMachine(["a","b"],[[[],[2]],[[],[1]]],[(1,2),()]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ a, b ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ a, b ] )>
 ## gap> WreathRecursion(n)(GeneratorsOfFRMachine(n)[1]);
 ## [ [ <identity ...>, b ], [2,1] ]
 ## gap> WreathRecursion(n)(GeneratorsOfFRMachine(n)[2]);
@@ -473,17 +473,21 @@ DeclareOperation("Transitions", [IsFRMachine, IsObject]);
 ##
 ## <Example><![CDATA[
 ## gap> n := FRMachine(["a","b"],[[[],[2]],[[],[1]]],[(1,2),()]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ a, b ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ a, b ] )>
 ## gap> FRMachineRWS(n);
-## rec( rws := Knuth Bendix Rewriting System for Monoid( [ a^-1, a, b^-1, b
-##      ], ... ) with rules
+## rec( addgprule := function( w, short ) ... end,
+##   addsgrule := function( l, r, short ) ... end,
+##   commit := function(  ) ... end,
+##   cyclicallyreduce := function( w ) ... end,
+##   letterrep := function( w ) ... end, letterunrep := function( w ) ... end
+##     , maxlen := 5, modified := false, pi := function( w ) ... end,
+##   reduce := function( w ) ... end, restart := function(  ) ... end,
+##   rws := Knuth Bendix Rewriting System for Monoid( [ a^-1, a, b^-1, b
+##      ] ) with rules
 ##     [ [ a^-1*a, <identity ...> ], [ a*a^-1, <identity ...> ],
 ##       [ b^-1*b, <identity ...> ], [ b*b^-1, <identity ...> ] ],
 ##   tzrules := [ [ [ 1, 2 ], [  ] ], [ [ 2, 1 ], [  ] ], [ [ 3, 4 ], [  ] ],
-##       [ [ 4, 3 ], [  ] ] ], letterrep := function( w ) ... end,
-##   pi := function( w ) ... end, reduce := function( w ) ... end,
-##   addgprule := function( w ) ... end, commit := function(  ) ... end,
-##   restart := function(  ) ... end )
+##       [ [ 4, 3 ], [  ] ] ] )
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -512,7 +516,7 @@ DeclareGlobalFunction("NewFRMachineRWS");
 ##     all <M>qa'=aq'</M> whenever <M>\phi(q,a)=(a',q')</M>.
 ## <Example><![CDATA[
 ## gap> n := FRMachine(["a","b","c"],[[[2],[3]],[[3],[2]],[[1],[1]]],[(1,2),(1,2),()]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ a, b, c ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ a, b, c ] )>
 ## gap> StructuralGroup(n);
 ## <fp group on the generators [ a, b, c, 1, 2 ]>
 ## gap> RelatorsOfFpGroup(last);
@@ -521,7 +525,7 @@ DeclareGlobalFunction("NewFRMachineRWS");
 ## gap> SimplifiedFpGroup(last2);
 ## <fp group on the generators [ a, 1 ]>
 ## gap> RelatorsOfFpGroup(last);
-## [ 1^-1*a^2*1^4*a^-2*1^-1*a*1^-2*a^-1, 1*a*1^-1*a*1^2*a^-1*1*a^-2*1^-3*a,
+## [ 1^-1*a^2*1^4*a^-2*1^-1*a*1^-2*a^-1, 1*a*1^-1*a*1*(1*a^-1)^2*a^-1*1^-3*a,
 ##   1^-1*a^2*1^2*a^-1*1^-1*a*1^2*a^-2*1^-2 ]
 ## ]]></Example>
 ##   </Description>
@@ -567,19 +571,19 @@ DeclareOperation("StructuralMonoid", [IsFRMachine]);
 ##     <Ref Attr="Correspondence" Label="FR machine"/>.
 ## <Example><![CDATA[
 ## gap> tau := FRMachine([[[],[1]]],[(1,2)]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ f1 ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ f1 ] )>
 ## gap> mu := FRMachine([[[],[-1]]],[(1,2)]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ f1 ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ f1 ] )>
 ## gap> sum := tau+mu;; Display(sum);
-##      |     1          2
-## -----+--------+----------+
-##  f11 | <id>,2      f11,1
-##  f12 | <id>,2   f12^-1,1
-## -----+--------+----------+
+##  G    |     1           2
+## ------+--------+-----------+
+##  f1.1 | <id>,2      f1.1,1
+##  f1.2 | <id>,2   f1.2^-1,1
+## ------+--------+-----------+
 ## gap> Correspondence(sum)[1];
-## [ f1 ] -> [ f11 ]
+## [ f1 ] -> [ f1.1 ]
 ## gap> GeneratorsOfFRMachine(tau)[1]^last;
-## f11
+## f1.1
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -667,10 +671,10 @@ DeclareOperation("StructuralMonoid", [IsFRMachine]);
 ## ---+-----+-----+-----+-----+-----+-----+-----+-----+-----+
 ##  a | a,1   a,2   a,3   a,4   a,5   a,6   a,7   a,8   a,9
 ##  b | a,2   b,1   b,3   b,4   b,5   b,6   b,7   b,8   b,9
-##  c | c,1   c,2   a,3   a,4   a,5   c,6   c,7   c,8   c,9
-##  d | d,1   d,2   a,4   a,5   b,3   d,6   d,7   d,8   d,9
-##  e | e,1   e,2   e,3   e,4   e,5   a,6   a,7   a,8   a,9
-##  f | f,1   f,2   f,3   f,4   f,5   a,7   a,8   a,9   b,6
+##  c | c,1   c,2   c,3   c,4   c,5   c,6   c,7   c,8   c,9
+##  d | d,1   d,2   c,4   c,5   d,3   d,6   d,7   d,8   d,9
+##  e | e,1   e,2   e,3   e,4   e,5   e,6   e,7   e,8   e,9
+##  f | f,1   f,2   f,3   f,4   f,5   e,7   e,8   e,9   f,6
 ## ---+-----+-----+-----+-----+-----+-----+-----+-----+-----+
 ## ]]></Example>
 ##   </Description>
@@ -691,7 +695,7 @@ DeclareOperation("StructuralMonoid", [IsFRMachine]);
 ##     that list, and is used only to improve the method selection algorithm.
 ## <Example><![CDATA[
 ## gap> m := DirectProduct(AddingMachine(2),AddingMachine(3));
-## AddingMachine(2)xAddingMachine(3)
+## AddingMachine(2)@AddingMachine(3)
 ## gap> Display(last);
 ##    |  1     2     3     4     5     6
 ## ---+-----+-----+-----+-----+-----+-----+
@@ -782,16 +786,16 @@ DeclareOperation("TreeWreathProduct", [IsFRMachine,IsFRMachine,IsObject,IsObject
 ## gap> s := FreeSemigroup(1);;
 ## gap> sm := FRMachine(s,[[GeneratorsOfSemigroup(s)[1],
 ## >                         GeneratorsOfSemigroup(s)[1]^2]],[(1,2)]);
-## <FR machine with alphabet [ 1, 2 ] on Semigroup( [ s1 ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Semigroup( [ s1 ] )>
 ## gap> m := FreeMonoid(1);;
 ## gap> mm := FRMachine(m,[[One(m),GeneratorsOfMonoid(m)[1]^2]],[(1,2)]);
-## <FR machine with alphabet [ 1, 2 ] on Monoid( [ m1 ], ... )>
+## <FR machine with alphabet [ 1 .. 2 ] on Monoid( [ m1 ] )>
 ## gap> g := FreeGroup(1);;
 ## gap> gm := FRMachine(g,[[One(g),GeneratorsOfGroup(g)[1]^-2]],[(1,2)]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ f1 ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ f1 ] )>
 ## gap> AsGroupFRMachine(sm); Display(last);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ f1 ] )>
-##     |   1        2
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ f1 ] )>
+##  G  |   1        2
 ## ----+------+--------+
 ##  f1 | f1,2   f1^2,1
 ## ----+------+--------+
@@ -799,52 +803,52 @@ DeclareOperation("TreeWreathProduct", [IsFRMachine,IsFRMachine,IsObject,IsObject
 ## MappingByFunction( <free semigroup on the generators
 ## [ s1 ]>, <free group on the generators [ f1 ]>, function( w ) ... end )
 ## gap> AsGroupFRMachine(mm); Display(last);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ f1 ] )>
-##     |     1        2
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ f1 ] )>
+##  G  |     1        2
 ## ----+--------+--------+
 ##  f1 | <id>,2   f1^2,1
 ## ----+--------+--------+
 ## gap> AsGroupFRMachine(gm); Display(last);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ f1 ] )>
-##     |     1         2
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ f1 ] )>
+##  G  |     1         2
 ## ----+--------+---------+
 ##  f1 | <id>,2   f1^-2,1
 ## ----+--------+---------+
 ## gap> AsMonoidFRMachine(sm); Display(last);
-## <FR machine with alphabet [ 1, 2 ] on Monoid( [ m1 ], ... )>
-##     |   1        2
+## <FR machine with alphabet [ 1 .. 2 ] on Monoid( [ m1 ] )>
+##  M  |   1        2
 ## ----+------+--------+
 ##  m1 | m1,2   m1^2,1
-##   ----+------+--------+
+## ----+------+--------+
 ## gap> AsMonoidFRMachine(mm); Display(last);
-## <FR machine with alphabet [ 1, 2 ] on Monoid( [ m1 ], ... )>
-##     |     1        2
+## <FR machine with alphabet [ 1 .. 2 ] on Monoid( [ m1 ] )>
+##  M  |     1        2
 ## ----+--------+--------+
 ##  m1 | <id>,2   m1^2,1
 ## ----+--------+--------+
 ## gap> AsMonoidFRMachine(gm); Display(last);
-## <FR machine with alphabet [ 1, 2 ] on Monoid( [ m1, m2 ], ... )>
-##     |     1        2
+## <FR machine with alphabet [ 1 .. 2 ] on Monoid( [ m1, m2 ] )>
+##  M  |     1        2
 ## ----+--------+--------+
 ##  m1 | <id>,2   m2^2,1
 ##  m2 | m1^2,2   <id>,1
 ## ----+--------+--------+
 ## gap> AsSemigroupFRMachine(sm); Display(last);
-## <FR machine with alphabet [ 1, 2 ] on Semigroup( [ s1 ] )>
-##     |   1        2
+## <FR machine with alphabet [ 1 .. 2 ] on Semigroup( [ s1 ] )>
+##  S  |   1        2
 ## ----+------+--------+
 ##  s1 | s1,2   s1^2,1
 ## ----+------+--------+
 ## gap> AsSemigroupFRMachine(mm); Display(last);
-## <FR machine with alphabet [ 1, 2 ] on Semigroup( [ s1, s2 ] )>
-##     |   1        2
+## <FR machine with alphabet [ 1 .. 2 ] on Semigroup( [ s1, s2 ] )>
+##  S  |   1        2
 ## ----+------+--------+
 ##  s1 | s2,2   s1^2,1
 ##  s2 | s2,1     s2,2
 ## ----+------+--------+
 ## gap> AsSemigroupFRMachine(gm); Display(last);
-## <FR machine with alphabet [ 1, 2 ] on Semigroup( [ s1, s2, s3 ] )>
-##     |     1        2
+## <FR machine with alphabet [ 1 .. 2 ] on Semigroup( [ s1, s2, s3 ] )>
+##  S  |     1        2
 ## ----+--------+--------+
 ##  s1 |   s3,2   s2^2,1
 ##  s2 | s1^2,2     s3,1
@@ -861,13 +865,14 @@ DeclareOperation("TreeWreathProduct", [IsFRMachine,IsFRMachine,IsObject,IsObject
 ## gap> AsGroupFRMachine(GuptaSidkiMachines(3));
 ## <FR machine with alphabet [ 1 .. 3 ] on Group( [ f1, f2 ] )>
 ## gap> Display(last);
-##     |     1         2        3
+##  G  |     1         2        3
 ## ----+--------+---------+--------+
 ##  f1 | <id>,2    <id>,3   <id>,1
 ##  f2 |   f1,1   f1^-1,2     f2,3
 ## ----+--------+---------+--------+
 ## gap> Correspondence(last);
-## [ <identity ...>, f1, f1^-1, f2 ]
+## MappingByFunction( Domain([ 1 .. 4 ]), <free group on the generators
+## [ f1, f2 ]>, function( s ) ... end )
 ## gap> AsGroupFRMachine(GroupHomomorphismByImages(g,g,[g.1],[g.1^3]));
 ## <FR machine with alphabet [ 1 ] on Group( [ f1 ] )>
 ## gap> Display(last);
@@ -937,13 +942,13 @@ DeclareAttribute("AsSemigroupFRMachine",IsMagmaHomomorphism);
 ##     a submachine of <A>machine1</A> via <A>f</A>.
 ## <Example><![CDATA[
 ## gap> n := FRMachine(["tau","mu"],[[[],[1]],[[],[-2]]],[(1,2),(1,2)]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ tau, mu ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ tau, mu ] )>
 ## gap> tauinv := FRMachine([[[1],[]]],[(1,2)]);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ f1 ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ f1 ] )>
 ## gap> SubFRMachine(n,tauinv);
 ## [ f1 ] -> [ tau^-1 ]
 ## gap> SubFRMachine(n,last);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ f1 ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ f1 ] )>
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -1022,11 +1027,12 @@ DeclareOperation("ChangeFRMachineBasis", [IsFRMachine]);
 ## gap> n := FRMachine(["tau","mu"],[[[],[1]],[[],[-2]]],[(1,2),(1,2)]);;
 ## gap> m := FRMachine(["tauinv"],[[[1],[]]],[(1,2)]);;
 ## gap> sum := n+m+n;
-## <FR machine with alphabet [ 1, 2 ] on Group( [ tau1, mu1, tauinv1, tau2, mu2 ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ tau.1, mu.1, tauinv,
+##   tau.2, mu.2 ] )>
 ## gap> min := Minimized(sum);
-## <FR machine with alphabet [ 1, 2 ] on Group( [ tau1, mu1 ] )>
+## <FR machine with alphabet [ 1 .. 2 ] on Group( [ f1, f2 ] )>
 ## gap> Correspondence(min);
-## [ tau1, mu1, tauinv1, tau2, mu2 ] -> [ tau1, mu1, tau1^-1, tau1, mu1 ]
+## [ tau.1, mu.1, tauinv, tau.2, mu.2 ] -> [ f1, f2, f1^-1, f1, f2 ]
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
