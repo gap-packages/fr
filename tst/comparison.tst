@@ -27,6 +27,16 @@ gap> IsSubgroup(D,C);
 false
 gap> IsSubgroup(D^tau,C);
 true
+
+# membership in a bounded group, for words in elements outside of the group
+gap> x^2 = C.1^2;
+true
+gap> List([x,x^2,x^-3,D.1^tau*x*D.1^tau],y->y in C);
+[ true, true, true, true ]
+gap> List([D.1^tau,D.1^tau*x,tau,D.2],y->y in C);
+[ false, false, false, false ]
+gap> Index(D^tau,C);
+2
 gap> SetInfoLevel(InfoFR,1);
 
 #

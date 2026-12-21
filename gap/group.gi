@@ -3099,10 +3099,12 @@ InstallMethod(GermValue, "(FR) for an FR element and germ data",
     if p=fail then
         p := List(GeneratorsOfFRMachine(m),
                   w->GermValue(ASINTREP@(FRElement(m,w)),data));
-        if fail in p then return fail; fi;
         Add(data.machines,[m,p]);
     else
         p := p[2];
+    fi;
+    if fail in p then # the element may have a germ even if a generator has none
+        return GermValue(ASINTREP@(elm),data);
     fi;
     return MAPPEDWORD@(InitialState(elm),p,One(data.group));
 end);
