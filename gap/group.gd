@@ -22,7 +22,7 @@
 ##   <Filt Name="IsFRGroup" Arg="obj"/>
 ##   <Filt Name="IsFRMonoid" Arg="obj"/>
 ##   <Filt Name="IsFRSemigroup" Arg="obj"/>
-##   <Returns><K>true</K> if <A>obj</A> is a FR group/monoid/semigroup.</Returns>
+##   <Returns><K>true</K> if <A>obj</A> is an FR group/monoid/semigroup.</Returns>
 ##   <Description>
 ##     These functions accept <E>self-similar groups/monoids/semigroups</E>,
 ##     i.e. groups/monoids/semigroups whose elements are FR elements.
@@ -88,15 +88,15 @@ DeclareAttribute("AlphabetOfFRSemigroup", IsFRSemigroup);
 ## 2
 ## 2
 ## infinity
-## gap> ZZ := FRGroup("t=<,t>[2,1]");
+## gap> Cinfinity := FRGroup("t=<,t>[2,1]");
 ## <self-similar group over [ 1 .. 2 ] with 1 generator>
-## tau := FRElement([[[b,1],[1]]],[()],[1]);
+## gap> tau := FRElement([[[b,1],[1]]],[()],[1]);
 ## <2|f3>
-## gap> IsSubgroup(Dinfinity,ZZ);
+## gap> IsSubgroup(Dinfinity,Cinfinity);
 ## false
-## gap> IsSubgroup(Dinfinity^tau,ZZ);
+## gap> IsSubgroup(Dinfinity^tau,Cinfinity);
 ## true
-## gap> Index(Dinfinity^tau,ZZ);
+## gap> Index(Dinfinity^tau,Cinfinity);
 ## 2
 ## ]]></Example>
 ## <Example><![CDATA[
@@ -104,7 +104,7 @@ DeclareAttribute("AlphabetOfFRSemigroup", IsFRSemigroup);
 ## <self-similar monoid over [ 1 .. 2 ] with 2 generators>
 ## gap> f := GeneratorsOfMonoid(i4){[1,2]};;
 ## gap> for i in [1..10] do Add(f,f[i]*f[i+1]); od;
-## gap> f[1]^2=One(m);
+## gap> f[1]^2=One(i4);
 ## true
 ## gap> f[2]^3=f[2];
 ## true
@@ -118,7 +118,7 @@ DeclareAttribute("AlphabetOfFRSemigroup", IsFRSemigroup);
 ## <self-similar semigroup over [ 1 .. 2 ] with 2 generators>
 ## gap> AssignGeneratorVariables(i2);
 ## #I  Assigned the global variables [ "f0", "f1" ]
-## gap> f0^2=One(i2);
+## gap> IsOne(f0^2);
 ## true
 ## gap> ForAll([0..10],p->(f0*f1)^p*(f1*f0)^p*f1=f1^2*(f0*f1)^p*(f1*f0)^p*f1);
 ## true
@@ -145,8 +145,8 @@ DeclareAttribute("AlphabetOfFRSemigroup", IsFRSemigroup);
 ##     <P/>The following example constructs the "universal Grigorchuk machine".
 ## <Example><![CDATA[
 ## gap> m := NewGroupFRMachine("a=(1,2)(3,4)(5,6)","b=<a,b,a,b,,b>",
-##      "c=<a,c,,c,a,c>","d=<,d,a,d,a,d>");
-## gap> <FR machine with alphabet [ 1, 2, 3, 4, 5, 6 ] on Group( [ a, b, c, d ] )>
+## >                      "c=<a,c,,c,a,c>","d=<,d,a,d,a,d>");
+## <FR machine with alphabet [ 1, 2, 3, 4, 5, 6 ] on Group( [ a, b, c, d ] )>
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -278,10 +278,10 @@ DeclareOperation("VirtualEndomorphism",[IsFRGroup,IsObject]);
 ##   <Var Name="SEARCH@"/>
 ##   <Description>
 ##     This variable controls the search mechanism in FR groups. It is
-##     a record with in particular entries <C>radius</C> and <C>depth</C>.
+##     a record with in particular entries <C>volume</C> and <C>depth</C>.
 ##
-##     <P/> <C>radius</C> limits the search in FR groups to balls of
-##     that radius in the generating set. For example, the command
+##     <P/> <C>volume</C> limits the search in FR groups to balls of
+##     about that many elements in the generating set. For example, the command
 ##     <C>x in G</C> will initiate a search in <C>G</C> to attempt to express
 ##     <C>x</C> as a reasonably short word in the generators of <C>G</C>.
 ##
@@ -298,8 +298,8 @@ DeclareOperation("VirtualEndomorphism",[IsFRGroup,IsObject]);
 ##     values.
 ##
 ##     <P/> Specific limits can be passed to any command via the options
-##     <C>FRdepth</C> and <C>FRradius</C>, as for example in
-##     <C>Size(G:FRdepth:=3,FRradius:=5)</C>.
+##     <C>FRdepth</C> and <C>FRvolume</C>, as for example in
+##     <C>Size(G:FRdepth:=3,FRvolume:=100)</C>.
 ##   </Description>
 ## </ManSection>
 ## <#/GAPDoc>
@@ -328,7 +328,7 @@ BindGlobal("SEARCH@", rec(depth := 6, volume := 5000));
 ##     There is a bijective correspondence between
 ##     <C>GeneratorsOfFRMachine(m)</C> and the generators of <C>g</C>, which
 ##     is accessible via <C>Correspondence(g)</C>
-##     (See <Ref Attr="Correspondence" Label="FR semigroup"/>); it is a
+##     (see <Ref Attr="Correspondence" Label="FR semigroup"/>); it is a
 ##     homomorphism from the stateset of <A>m</A> to <C>g</C>, or a list
 ##     indicating for each state of
 ##     <A>m</A> a corresponding generator index in the generators of <C>g</C>
@@ -354,7 +354,7 @@ BindGlobal("SEARCH@", rec(depth := 6, volume := 5000));
 ## <self-similar monoid over [ 1 .. 2 ] with 3 generators>
 ## gap> f := GeneratorsOfMonoid(i4){[1,2]};;
 ## gap> for i in [1..10] do Add(f,f[i]*f[i+1]); od;
-## gap> f[1]^2=One(m);
+## gap> f[1]^2=One(i4);
 ## true
 ## gap> f[2]^3=f[2];
 ## true
@@ -369,7 +369,7 @@ BindGlobal("SEARCH@", rec(depth := 6, volume := 5000));
 ## gap> i2 := SCSemigroupNC(i2machine);
 ## <self-similar semigroup over [ 1 .. 2 ] with 2 generators>
 ## gap> f0 := GeneratorsOfSemigroup(i2)[1];; f1 := GeneratorsOfSemigroup(i2)[2];;
-## gap> f0^2=One(i2);
+## gap> IsOne(f0^2);
 ## true
 ## gap> ForAll([0..10],p->(f0*f1)^p*(f1*f0)^p*f1=f1^2*(f0*f1)^p*(f1*f0)^p*f1);
 ## true
@@ -446,7 +446,7 @@ DeclareAttribute("Correspondence", IsFRSemigroup);
 ##     with the required properties.
 ## <Example><![CDATA[
 ## gap> g := FullSCGroup([1..3]);
-## FullSCGroup([ 1 .. 3 ]);
+## FullSCGroup([ 1 .. 3 ])
 ## gap> IsSubgroup(g,GuptaSidkiGroup);
 ## true
 ## gap> g := FullSCGroup([1..3],Group((1,2,3)));
@@ -796,8 +796,8 @@ DeclareOperation("EpimorphismGermGroup",[IsFRGroup]);
 ## gap> AssignGeneratorVariables(Dinfinity);
 ## #I  Assigned the global variables [ a, b ]
 ## gap> IsStateClosed(Group(a));
-##      IsStateClosed(Group(b));
-##      IsStateClosed(Dinfinity);
+## >    IsStateClosed(Group(b));
+## >    IsStateClosed(Dinfinity);
 ## true
 ## false
 ## true
@@ -817,7 +817,7 @@ DeclareOperation("EpimorphismGermGroup",[IsFRGroup]);
 ## <self-similar group over [ 1 .. 2 ] with 2 generators>
 ## gap> AssignGeneratorVariables(Dinfinity);
 ## #I  Assigned the global variables [ a, b ]
-## gap> StateStateClosure(Group(a))=Dinfinity; StateClosure(Group(b))=Dinfinity;
+## gap> StateClosure(Group(a))=Dinfinity; StateClosure(Group(b))=Dinfinity;
 ## false
 ## true
 ## ]]></Example>
@@ -860,7 +860,7 @@ DeclareOperation("EpimorphismGermGroup",[IsFRGroup]);
 ## gap> AssignGeneratorVariables(Dinfinity);
 ## #I  Assigned the global variables [ a, b ]
 ## gap> IsLevelTransitiveFRGroup(Group(a)); IsLevelTransitiveFRGroup(Group(b));
-##      IsLevelTransitiveFRGroup(Dinfinity);
+## >    IsLevelTransitiveFRGroup(Dinfinity);
 ## false
 ## false
 ## true
@@ -877,7 +877,7 @@ DeclareOperation("EpimorphismGermGroup",[IsFRGroup]);
 ##     <E>infinitely transitive</E> group. This means that <A>g</A> is
 ##     the state-closed group of a bireversible Mealy machine (see <Ref
 ##     Prop="IsBireversible"/>), and that
-##     the action of the set of reduced words of any given length over the
+##     the action on the set of reduced words of any given length over the
 ##     alphabet (where "reduced" means no successive letters related by
 ##     the involution) is transitive.
 ##
@@ -886,7 +886,7 @@ DeclareOperation("EpimorphismGermGroup",[IsFRGroup]);
 ##     (see <Ref Attr="AlphabetInvolution"/>), then reduced words are words
 ##     in which two consecutive letters are not images of each other under
 ##     the involution. If no involution is defined, then all words are
-##     considered reduced; the command then becomes synonymous to
+##     considered reduced; the command then becomes synonymous with
 ##     <Ref Prop="IsLevelTransitiveFRGroup"/>.
 ##
 ##     <P/> This notion is of fundamental importance for the study of
@@ -981,8 +981,8 @@ DeclareProperty("IsLevelTransitiveOnPatterns", IsFRGroup);
 ##     defining a Mealy machine. Finitely generated recurrent groups are
 ##     generated by their nucleus machine.
 ##
-##     <P/> This function returns <K>fail</K> if no such <C>n</C> exists.
-##     Usually, it loops forever without being able to decide whether <C>n</C>
+##     <P/> This function returns <K>fail</K> if no such <C>N</C> exists.
+##     Usually, it loops forever without being able to decide whether <C>N</C>
 ##     is finite or infinite. It succeeds precisely when
 ##     <C>IsContracting(g)</C> succeeds.
 ## <Example><![CDATA[
@@ -1191,7 +1191,7 @@ DeclareProperty("HasCongruenceProperty", IsFRGroup);
 ##     <C>Order()</C> succeeds in computing element orders; e.g. a
 ##     bounded group in Mealy machine format.
 ## <Example><![CDATA[
-## gap> Dinfinity := FRGroup("a=(1,2)","b=<a,b>":IsMealyElement);
+## gap> Dinfinity := FRGroup("a=(1,2)","b=<a,b>",IsMealyElement);
 ## <self-similar group over [ 1 .. 2 ] with 2 generators>
 ## gap> IsTorsionGroup(Dinfinity);
 ## false
@@ -1209,15 +1209,15 @@ DeclareProperty("HasCongruenceProperty", IsFRGroup);
 ##   <Returns><K>true</K> if <A>g</A> is a torsion-free group.</Returns>
 ##   <Description>
 ##     This function returns <K>true</K> if <A>g</A> is a torsion-free group,
-##     i.e. if no element in <A>g</A> has finite order; and <K>false</K>
-##     if <A>g</A> contains an element of finite order.
+##     i.e. if no non-trivial element of <A>g</A> has finite order; and <K>false</K>
+##     if <A>g</A> contains a non-trivial element of finite order.
 ##
 ##     <P/> This method is quite rudimentary, and is not guaranteed to
 ##     terminate. At the minimum, <A>g</A> should be a group in which
 ##     <C>Order()</C> succeeds in computing element orders; e.g. a
 ##     bounded group in Mealy machine format.
 ## <Example><![CDATA[
-## gap> Dinfinity := FRGroup("a=(1,2)","b=<a,b>":IsMealyElement);
+## gap> Dinfinity := FRGroup("a=(1,2)","b=<a,b>",IsMealyElement);
 ## <self-similar group over [ 1 .. 2 ] with 2 generators>
 ## gap> IsTorsionFreeGroup(Dinfinity);
 ## false
@@ -1308,7 +1308,7 @@ DeclareProperty("HasCongruenceProperty", IsFRGroup);
 ## false
 ## gap> IsJustInfinite(FreeGroup(1));
 ## true
-## gap> IsJustInfinite(GrigorchukGroup); time
+## gap> IsJustInfinite(GrigorchukGroup); time;
 ## true
 ## 8284
 ## ]]></Example>
@@ -1579,7 +1579,7 @@ DeclareOperation("LevelStabilizer", [IsFRSemigroup, IsInt]);
 ##     of <A>g,h</A> in <C>TreeWreathProduct(m,n,x0,y0)</C>.
 ##
 ##     <P/> For the operation on FR machines see <Ref
-##     Oper="TreeWreathProduct" Label="FR machine"/>). It is described
+##     Oper="TreeWreathProduct" Label="FR machine"/>. It is described
 ##     (with small variations, and in lesser generality) in
 ##     <Cite Key="MR2197828"/>. For example, in
 ## <Example><![CDATA[
@@ -1600,7 +1600,7 @@ DeclareOperation("LevelStabilizer", [IsFRSemigroup, IsInt]);
 ##
 ## <ManSection>
 ##   <Oper Name="WeaklyBranchedEmbedding" Arg="g"/>
-##   <Returns>A embedding of <A>g</A> in a weakly branched group.</Returns>
+##   <Returns>An embedding of <A>g</A> in a weakly branched group.</Returns>
 ##   <Description>
 ##     This function constructs a new FR group, on alphabet the square of the
 ##     alphabet of <A>g</A>. It is generated by the canonical copy of
@@ -1612,11 +1612,11 @@ DeclareOperation("LevelStabilizer", [IsFRSemigroup, IsInt]);
 ##     <P/> The main result of <Cite Key="MR1995624"/> is that the
 ##     resulting group <M>h</M> is weakly branched. More precisely,
 ##     <M>h'</M> contains <M>|X|^2</M> copies of itself.
-## <Code><![CDATA[
+## <Example><![CDATA[
 ## gap> f := WeaklyBranchedEmbedding(BabyAleshinGroup);;
 ## gap> Range(f);
 ## <recursive group over [ 1 .. 4 ] with 8 generators>
-## ]]></Code>
+## ]]></Example>
 ##     constructs a finitely generated branched group containing a free
 ##     subgroup.
 ##   </Description>
@@ -1698,7 +1698,6 @@ DeclareOperation("WeaklyBranchedEmbedding", [IsFRSemigroup]);
 ##     subgroup <M>k</M>, such that <M>k</M> contains
 ##     <M>k \times \cdots \times k</M>.
 ## <Example><![CDATA[
-## <Example><![CDATA[
 ## gap> K := BranchingSubgroup(GrigorchukGroup);
 ## <self-similar group over [ 1 .. 2 ] with 9 generators>
 ## gap> IsBranchingSubgroup(K);
@@ -1744,7 +1743,7 @@ DeclareOperation("WeaklyBranchedEmbedding", [IsFRSemigroup]);
 ##    and an epimorphism from a subgroup of <C>wreath</C> to <C>group</C>.
 ##
 ##    <P/> This information is used as essential data on the branch group,
-##    and are used to construct e.g. its Zeta function.
+##    and is used to construct e.g. its Zeta function.
 ##   </Description>
 ## </ManSection>
 ## <#/GAPDoc>
@@ -1771,7 +1770,7 @@ DeclareAttribute("BranchStructure", IsFRGroup, "mutable");
 ##     presentation is returned by this command,
 ##     together with a map onto the group <A>g</A>.
 ##     The argument <A>l</A> roughly means the number of iterates of an
-##     endomorphism were applied to a finite set of relators. An isomorphic
+##     endomorphism that were applied to a finite set of relators. An isomorphic
 ##     group would be obtained by setting <C>l=infinity</C>; for that purpose,
 ##     see <Ref Oper="IsomorphismSubgroupFpGroup"/>.
 ##
@@ -1786,7 +1785,7 @@ DeclareAttribute("BranchStructure", IsFRGroup, "mutable");
 ## gap> f := EpimorphismFromFpGroup(GrigorchukGroup,1);
 ## MappingByFunction( <fp group on the generators
 ## [ a, b, c, d ]>, GrigorchukGroup, function( w ) ... end )
-## 4 gap> RelatorsOfFpGroup(Source(f));
+## gap> RelatorsOfFpGroup(Source(f));
 ## [ a^2, b^2, c^2, d^2, b*c*d, a*d*a*d*a*d*a*d, a^-1*c*a*c*a^-1*c*a*c*a^-1*c*a*c*a^
 ##     -1*c*a*c, a^-1*c^-1*a*b*a^-1*c*a*b*a^-1*c^-1*a*b*a^-1*c*a*b*a^-1*c^-1*a*b*a^-1*
 ##     c*a*b*a^-1*c^-1*a*b*a^-1*c*a*b, a*d*a*c*a*c*a*d*a*c*a*c*a*d*a*c*a*c*a*d*a*c*a*c,
@@ -1824,8 +1823,8 @@ DeclareAttribute("BranchStructure", IsFRGroup, "mutable");
 ##     <Ref Func="FabrykowskiGuptaGroups"/>.
 ##
 ##     <P/> The second form returns an isomorphism to an L-presented group
-##     (see <Cite Key="MR2009317"/> and <Cite Key="MR2483125"/>.
-##     It requires the package <Package>NQL</Package>.
+##     (see <Cite Key="MR2009317"/> and <Cite Key="MR2483125"/>).
+##     It requires the package <Package>LPRES</Package>.
 ## <Example><![CDATA[
 ## gap> f := IsomorphismSubgroupFpGroup(BasilicaGroup);
 ## MappingByFunction( BasilicaGroup, Group([ a^-1, a*t^-1*a^-1*t*a^-1
@@ -1931,10 +1930,11 @@ DeclareAttribute("FRGroupImageData",IsFRGroup);
 ## <Example><![CDATA[
 ## gap> # the Baby-Aleshin group
 ## gap> g := VHGroup([[1,1,-2,-1],[1,2,-3,-2],[2,1,-3,-1],
-##                    [2,2,-2,-2],[3,1,-1,-2],[3,2,-1,-1]]);
+## >                  [2,2,-2,-2],[3,1,-1,-2],[3,2,-1,-1]]);
 ## <VH group on the generators [ a1, a2, a3 | b1, b2 ]>
 ## gap> Display(g);
-## generators = [ a1, a2, a3, b1, b2 ]                                          ## relators = [
+## generators = [ a1, a2, a3, b1, b2 ]
+## relators = [
 ##  a1*b1*a2^-1*b1^-1,
 ##  a1*b2*a3^-1*b2^-1,
 ##  a2*b1*a3^-1*b1^-1,
@@ -1950,7 +1950,7 @@ DeclareAttribute("FRGroupImageData",IsFRGroup);
 ##   <Returns>Whether <A>g</A> is an irreducible lattice.</Returns>
 ##   <Description>
 ##     A VH group is <E>irreducible</E> if its projections on both
-##     trees is dense.
+##     trees are dense.
 ## <Example><![CDATA[
 ## gap> Display(RattaggiGroup.2_21);
 ## generators = [ a1, a2, a3, b1, b2, b3, b4 ]
@@ -2049,7 +2049,7 @@ DeclareAttribute("MaximalSimpleSubgroup",IsGroup);
 ##     Rattaggi in his PhD thesis <Cite Key="Rattaggi"/>. His Example 2.x appears
 ##     as <C>RattaggiGroup.2_x</C>.
 ##
-##     <P/> The following summary of the examples' properties are copied from
+##     <P/> The following summary of the examples' properties is copied from
 ##     Rattaggi's thesis. RF means "residually finite"; JI means "just infinite";
 ##     VS means "virtually simple".
 ##     <Table Align="r|c|c|c|c|c|c|c">

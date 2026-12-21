@@ -34,7 +34,7 @@ DeclareAttribute("OrbitSignalizer", IsFRElement);
 ##   <Returns>A function which solves the conjugacy problem for <A>G</A></Returns>
 ##   <Description>
 ##   This attribute stores a function in three arguments which computes a representative
-##	 conjugator if exists or fail otherwise. 
+##	 conjugator if it exists or <K>fail</K> otherwise. 
 ##
 ##   <P/>This attribute is not meant to have a standard setter but to be set if a specialized 
 ##	 conjugacy algorithm for a certain group is discovered.
@@ -58,7 +58,7 @@ DeclareAttribute("FRConjugacyAlgorithm", IsFRGroup,2);
 ##	 <List>
 ##	  <Mark>initial_conj_dic:</Mark><Item>Dictionary of already known conjugacy pairs with corresponding conjugator tuples.
 ##			This has to cover at least the TorsionNucleus of <A>G</A></Item>
-##	  <Mark>Branchstructure</Mark><Item>Usally calculated by the function BranchStructure</Item>
+##	  <Mark>Branchstructure</Mark><Item>Usually calculated by the function BranchStructure</Item>
 ##	  <Mark>RepSystem</Mark><Item>List of representatives of <M>G/K</M> where <M>K</M> is the branching subgroup of <A>G</A></Item>
 ##	 </List>
 ##   </Description>

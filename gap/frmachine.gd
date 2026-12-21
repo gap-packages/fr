@@ -38,7 +38,7 @@
 ##     machine</E> category.
 ##     It splits up as <Ref Prop="IsGroupFRMachine"/>, <Ref
 ##     Prop="IsSemigroupFRMachine"/>, <Ref Prop="IsMonoidFRMachine"/> and
-##     <Ref Filt="IsMealyMachine"/>).
+##     <Ref Filt="IsMealyMachine"/>.
 ##
 ##     <P/> It implies that <A>obj</A> has attributes <Ref
 ##     Attr="StateSet" Label="FR machine"/>, <Ref Attr="GeneratorsOfFRMachine"/>,
@@ -60,10 +60,10 @@ BindGlobal("FR_FAMILIES", []); # an associative list [[alphabet, machine family,
 ## <#GAPDoc Label="FRMFamily">
 ## <ManSection>
 ##   <Oper Name="FRMFamily" Arg="obj"/>
-##   <Returns>the family of FR machines on alphabet <A>obj</A>.</Returns>
+##   <Returns>The family of FR machines on alphabet <A>obj</A>.</Returns>
 ##   <Description>
 ##     The family of an FR object is the arity of the tree on which
-##     elements cat act; in other words, there is one family for each
+##     elements can act; in other words, there is one family for each
 ##     alphabet.
 ##   </Description>
 ## </ManSection>
@@ -82,10 +82,10 @@ DeclareOperation("FRMFamily", [IsObject]);
 ##   <Oper Name="AlphabetOfFRAlgebra" Arg="obj"/>
 ##   <Oper Name="AlphabetOfFRSemigroup" Arg="obj"/>
 ##   <Oper Name="Alphabet" Arg="obj"/>
-##   <Returns>the alphabet associated with <A>obj</A>.</Returns>
+##   <Returns>The alphabet associated with <A>obj</A>.</Returns>
 ##   <Description>
 ##     This command applies to the family of any FR object, or to the
-##     object themselves. Alphabets are returned as lists, and in pratice
+##     objects themselves. Alphabets are returned as lists, and in practice
 ##     are generally of the form <C>[1..n]</C>.
 ##   </Description>
 ## </ManSection>
@@ -100,13 +100,13 @@ DeclareAttribute("AlphabetOfFRObject", IsFRObject);
 ##
 ## <#GAPDoc Label="IsFRMachineStdRep">
 ## <ManSection>
-##   <Filt Name="IsFRMachineStrRep" Arg="obj"/>
-##   <Returns><K>true</K> if <A>obj</A> is a standard (group,monoid,semigroup) FR machine.</Returns>
+##   <Filt Name="IsFRMachineStdRep" Arg="obj"/>
+##   <Returns><K>true</K> if <A>obj</A> is a standard (group, monoid, semigroup) FR machine.</Returns>
 ##   <Description>
 ##     There is a free object <C>free</C>, of rank <M>N</M>, a list
 ##     <C>transitions</C> of length <M>N</M>, each entry a list, indexed
 ##     by the alphabet, of elements of <C>free</C>, and a list
-##     <C>output</C> of length <C>N</C> of transformations or permutations
+##     <C>output</C> of length <M>N</M> of transformations or permutations
 ##     of the alphabet.
 ##   </Description>
 ## </ManSection>
@@ -176,7 +176,7 @@ DeclareProperty("IsInvertible", IsFRMachine);
 
 #############################################################################
 ##
-#O FRMachine . . . . . . . . .create a FR machine from transitions and output
+#O FRMachine . . . . . . . . .create an FR machine from transitions and output
 ##
 ## <#GAPDoc Label="FRMachine">
 ## <ManSection>
@@ -185,7 +185,7 @@ DeclareProperty("IsInvertible", IsFRMachine);
 ##   <Description>
 ##     This function constructs a new FR machine, belonging to family
 ##     <A>fam</A>. It has stateset the free group/semigroup/monoid
-##     <A>free</A>, and transitions described by <A>states</A> and
+##     <A>free</A>, and transitions described by <A>transitions</A> and
 ##     <A>outputs</A>.
 ##
 ##     <P/> <A>transitions</A> is a list of lists;
@@ -195,12 +195,12 @@ DeclareProperty("IsInvertible", IsFRMachine);
 ##
 ##     <P/> <A>outputs</A> is also a list of lists;
 ##     <A>outputs</A>[<A>s</A>][<A>x</A>] is the output produced by the
-##     machine is in state <A>s</A> and inputs <A>x</A>.
+##     machine when it is in state <A>s</A> and is fed input <A>x</A>.
 ## <Example><![CDATA[
 ## gap> f := FreeGroup(2);
 ## <free group on the generators [ f1, f2 ]>
 ## gap> m := FRMachineNC(FRMFamily([1,2]),f,[[One(f),f.1],[One(f),f.2^-1]],
-##                       [[2,1],[1,2]]);
+## >                      [[2,1],[2,1]]);
 ## <FR machine with alphabet [ 1, 2 ] on Group( [ f1, f2 ] )>
 ## ]]></Example>
 ##   </Description>
@@ -230,7 +230,7 @@ DeclareProperty("IsInvertible", IsFRMachine);
 ##     word, or a list of integers describing the state reached by the
 ##     machine when started in state <A>s</A> and fed input
 ##     <A>x</A>. Positive integers indicate a generator index, negative
-##     integers its inverse, the empty list in the identity state, and
+##     integers its inverse, the empty list the identity state, and
 ##     lists of length greater than one indicate a product of states.
 ##     If an entry is an FR element, then its machine is incorporated into
 ##     the newly constructed one.
@@ -263,7 +263,7 @@ DeclareProperty("IsInvertible", IsFRMachine);
 ## ----+--------+---------+
 ## gap> f := FreeGroup(2);
 ## <free group on the generators [ f1, f2 ]>
-## gap> p := FRMachine(f,[[One(f),f.1],[One(f),f.2^-1],[(1,2),(1,2)]);
+## gap> p := FRMachine(f,[[One(f),f.1],[One(f),f.2^-1]],[(1,2),(1,2)]);
 ## <FR machine with alphabet [ 1, 2 ] on Group( [ f1, f2 ] )>
 ## gap> n=p;
 ## true
@@ -327,7 +327,7 @@ DeclareAttribute("UnderlyingFRMachine",IsFRObject);
 ##   <Returns>The generating set of the stateset of <A>m</A>.</Returns>
 ##   <Description>
 ##     This function returns the generating set of the stateset of
-##     <A>m</A>. If <A>m</A> is a Mealy machine, it returs
+##     <A>m</A>. If <A>m</A> is a Mealy machine, it returns
 ##     the stateset.
 ## <Example><![CDATA[
 ## gap> n := FRMachine(["tau","mu"],[[[],[1]],[[],[-2]]],[(1,2),(1,2)]);
@@ -558,7 +558,7 @@ DeclareOperation("StructuralMonoid", [IsFRMachine]);
 ##     <P/> The arguments may be free group, semigroup or monoid
 ##     machines. The sum is in the weakest containing category: it is
 ##     a group machine if both arguments are group machines; a monoid
-##     if both are either group of monoid machines; and a semigroup
+##     if both are either group or monoid machines; and a semigroup
 ##     machine otherwise.
 ##
 ##     <P/> The maps from the stateset of <A>m1</A> and <A>m2</A>
@@ -600,7 +600,7 @@ DeclareOperation("StructuralMonoid", [IsFRMachine]);
 ##   <Returns>A new FR machine on the disjoint union of the arguments' alphabets.</Returns>
 ##   <Description>
 ##     The tensor sum of FR machines with
-##     same stateset is defined as the FR machine acting on the disjoint
+##     the same stateset is defined as the FR machine acting on the disjoint
 ##     union of the alphabets; if these alphabets are <C>[1..n1]</C> up to
 ##     <C>[1..nk]</C>, then the alphabet of their sum is
 ##     <C>[1..n1+...+nk]</C> and the transition functions are similarly
@@ -626,7 +626,7 @@ DeclareOperation("StructuralMonoid", [IsFRMachine]);
 ##   <Returns>A new FR machine on the cartesian product of the arguments' alphabets.</Returns>
 ##   <Description>
 ##     The tensor product of FR machines with
-##     same stateset is defined as the FR machine acting on the cartesian
+##     the same stateset is defined as the FR machine acting on the cartesian
 ##     product of the alphabets. The transition function and output function
 ##     behave as if a single letter, in the tensor product's alphabet, were
 ##     a word (read from left to right) in the machines' alphabets.
@@ -733,7 +733,7 @@ DeclareOperation("StructuralMonoid", [IsFRMachine]);
 ##     <P/> A state <M>t</M> in the copy of <A>n</A> maps the input
 ##     <M>(x,y)</M> to <M>(x,y')</M> and proceeds to state <M>t'</M> if
 ##     <M>y=y0</M>, and to the identity state otherwise, when on input
-##     <M>y</M> the original machine mapped state <M>t</M> to output <M>t'</M>
+##     <M>y</M> the original machine mapped state <M>t</M> to state <M>t'</M>
 ##     and output <M>y'</M>.
 ## <Example><![CDATA[
 ## gap> m := TreeWreathProduct(AddingMachine(2),AddingMachine(3),1,1);
@@ -775,13 +775,13 @@ DeclareOperation("TreeWreathProduct", [IsFRMachine,IsFRMachine,IsObject,IsObject
 ##     <C>Correspondence(n)</C> is a mapping (homomorphism or list) from
 ##     the stateset of <A>m</A> to the stateset of <C>n</C>.
 ##
-##     <P/><A>m</A> can be an arbitrary FR machine, or can be an free
+##     <P/><A>m</A> can be an arbitrary FR machine, or can be a free
 ##     group/monoid/semigroup endomorphism. It is then converted to an
 ##     FR machine on a 1-letter alphabet.
 ## <Example><![CDATA[
 ## gap> s := FreeSemigroup(1);;
 ## gap> sm := FRMachine(s,[[GeneratorsOfSemigroup(s)[1],
-##                          GeneratorsOfSemigroup(s)[1]^2]],[(1,2)]);
+## >                         GeneratorsOfSemigroup(s)[1]^2]],[(1,2)]);
 ## <FR machine with alphabet [ 1, 2 ] on Semigroup( [ s1 ] )>
 ## gap> m := FreeMonoid(1);;
 ## gap> mm := FRMachine(m,[[One(m),GeneratorsOfMonoid(m)[1]^2]],[(1,2)]);
@@ -850,7 +850,6 @@ DeclareOperation("TreeWreathProduct", [IsFRMachine,IsFRMachine,IsObject,IsObject
 ##  s2 | s1^2,2     s3,1
 ##  s3 |   s3,1     s3,2
 ## ----+--------+--------+
-## gap>
 ## gap> Display(GuptaSidkiMachines(3));
 ##    |  1     2     3
 ## ---+-----+-----+-----+
@@ -869,7 +868,7 @@ DeclareOperation("TreeWreathProduct", [IsFRMachine,IsFRMachine,IsObject,IsObject
 ## ----+--------+---------+--------+
 ## gap> Correspondence(last);
 ## [ <identity ...>, f1, f1^-1, f2 ]
-## gap> AsGroupFRMachine(GroupHomomorphism(g,g,[g.1],[g.1^3]));
+## gap> AsGroupFRMachine(GroupHomomorphismByImages(g,g,[g.1],[g.1^3]));
 ## <FR machine with alphabet [ 1 ] on Group( [ f1 ] )>
 ## gap> Display(last);
 ##  G  |     1
@@ -887,7 +886,7 @@ DeclareOperation("TreeWreathProduct", [IsFRMachine,IsFRMachine,IsObject,IsObject
 ##   <Returns>An FR machine.</Returns>
 ##   <Description>
 ##     This function creates an FR machine on a 1-letter alphabet,
-##     that represents the endomorphism <A>f</A>. It is specially useful
+##     that represents the endomorphism <A>f</A>. It is especially useful
 ##     when combined with products of machines; indeed the usual product
 ##     of machines corresponds to composition of endomorphisms.
 ## <Example><![CDATA[
@@ -929,7 +928,7 @@ DeclareAttribute("AsSemigroupFRMachine",IsMagmaHomomorphism);
 ##   <Returns>Either <K>fail</K> or an embedding of the states of <A>machine2</A> in the states of <A>machine1</A>.</Returns>
 ##   <Description>
 ##     In its first form, this function attempts to locate a copy of
-##     <A>machine2</A> in <A>machine1</A>. If is succeeds, it returns
+##     <A>machine2</A> in <A>machine1</A>. If it succeeds, it returns
 ##     a homomorphism from the stateset of <A>machine2</A> into the
 ##     stateset of <A>machine1</A>; otherwise it returns <K>fail</K>.
 ##     <P/>

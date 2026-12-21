@@ -7,7 +7,7 @@
 ##
 #############################################################################
 ##
-##  All interesting examples of Mealy machines and groups I came through
+##  All interesting examples of Mealy machines and groups I came across
 ##
 #############################################################################
 
@@ -75,7 +75,7 @@ DeclareGlobalFunction("AddingGroup");
 #E FiniteDepthBinaryGroup(l)
 #E FinitaryBinaryGroup
 #E BoundedBinaryGroup
-#E PolynomialStateGrowthBinaryGroup
+#E PolynomialGrowthBinaryGroup
 #E FiniteStateBinaryGroup
 #E FullBinaryGroup
 ##
@@ -113,8 +113,8 @@ DeclareGlobalFunction("FiniteDepthBinaryGroup");
 ##
 ## <#GAPDoc Label="MixerMachine">
 ## <ManSection>
-##   <Func Name="MixerGroup" Arg="A, B, f [g]"/>
-##   <Func Name="MixerMachine" Arg="A, B, f [g]"/>
+##   <Func Name="MixerGroup" Arg="A, B, f[, g]"/>
+##   <Func Name="MixerMachine" Arg="A, B, f[, g]"/>
 ##   <Returns>A Mealy "mixer" machine/group.</Returns>
 ##   <Description>
 ##     The second function constructs a Mealy "mixer" machine <C>m</C>. This is a
@@ -128,7 +128,7 @@ DeclareGlobalFunction("FiniteDepthBinaryGroup");
 ##     <P/> The states of the machine are 1, followed by some elements
 ##     <C>a</C> of <A>A</A>, followed by as many copies of some elements
 ##     <C>b</C> of <A>B</A> as there are rows in <A>f</A>. The elements in <A>B</A>
-##     that are taken is the smallest sublist of <A>B</A> containing its generators
+##     that are taken are the smallest sublist of <A>B</A> containing its generators
 ##     and closed under <A>g</A>. The elements in <A>A</A> that are taken are the
 ##     generators of <A>A</A> and all images of all taken elements of <A>B</A> under
 ##     maps in <A>f</A>.
@@ -151,7 +151,7 @@ DeclareGlobalFunction("FiniteDepthBinaryGroup");
 ##     <Ref Func="GuptaSidkiGroups"/>, and <Ref Var="ZugadiSpinalGroup"/>.
 ## <Example><![CDATA[
 ## gap> grigorchukgroup := MixerGroup(Group((1,2)),Group((1,2)),
-##      [[IdentityMapping(Group((1,2)))],[IdentityMapping(Group((1,2)))],[]]));
+## >    [[IdentityMapping(Group((1,2)))],[IdentityMapping(Group((1,2)))],[]]);
 ## <self-similar group over [ 1 .. 2 ] with 4 generators>
 ## gap> IdGroup(Group(grigorchukgroup.1,grigorchukgroup.2));
 ## [ 32, 18 ]
@@ -188,9 +188,9 @@ DeclareGlobalFunction("MixerGroup");
 ##     <P/> These groups are all 4-generated and infinite.
 ##     They are described in <Cite Key="MR764305"/>.
 ##     <C>GrigorchukGroups([1])</C> is infinite dihedral. If <A>omega</A>
-##     contains at least 2 different digits, <C>GrigorchukGroups([1])</C> has
+##     contains at least 2 different digits, <C>GrigorchukGroups(omega)</C> has
 ##     intermediate word growth. If <A>omega</A>
-##     contains all 3 digits, <C>GrigorchukGroups([1])</C> is torsion.
+##     contains all 3 digits, <C>GrigorchukGroups(omega)</C> is torsion.
 ##
 ##     <P/> The growth of <C>GrigorchukGroups([1,2])</C> has been studied in
 ##     <Cite Key="MR2144977"/>.
@@ -238,7 +238,7 @@ DeclareGlobalFunction("MixerGroup");
 ##     This is a group strictly containing the Grigorchuk group (see
 ##     <Ref Var="GrigorchukGroup"/>).
 ##     It also has
-##     intermediate growth (see <Cite Key="MR1899368"/>, but it contains
+##     intermediate growth (see <Cite Key="MR1899368"/>), but it contains
 ##     elements of infinite order. It could have been defined as
 ##     <C><![CDATA[FRGroup("a=(1,2)","b=<a,c>","c=<,d>","d=<,b>")]]></C>,
 ##     but is rather defined using Mealy elements.
@@ -248,12 +248,12 @@ DeclareGlobalFunction("MixerGroup");
 ## true
 ## gap> Order(Product(GeneratorsOfGroup(GrigorchukOverGroup)));
 ## infinity
-## gap> GrigorchukGroup.2=GrigorchukSuperGroup.2*GrigorchukSuperGroup.3;
+## gap> GrigorchukGroup.2=GrigorchukOverGroup.2*GrigorchukOverGroup.4;
 ## true
 ## ]]></Example>
 ##
 ##     <P/> The command <C>EpimorphismFromFpGroup(GrigorchukOverGroup,n)</C> will
-##     will construct an approximating presentation for the
+##     construct an approximating presentation for the
 ##     Grigorchuk overgroup, as proven in <Cite Key="MR2009317"/>.
 ##   </Description>
 ## </ManSection>
@@ -261,7 +261,7 @@ DeclareGlobalFunction("MixerGroup");
 ## <ManSection>
 ##   <Var Name="GrigorchukTwistedTwin"/>
 ##   <Description>
-##     This is a group with same closure as the Grigorchuk group (see
+##     This is a group with the same closure as the Grigorchuk group (see
 ##     <Ref Var="GrigorchukGroup"/>), but not isomorphic to it.
 ##     It could have been defined as
 ##     <C><![CDATA[FRGroup("a=(1,2)","x=<y,a>","y=<a,z>","z=<,x>")]]></C>,
@@ -298,7 +298,7 @@ DeclareGlobalFunction("GrigorchukGroups");
 ##     the group <M>A</M> is a finite field <M>GF(q)</M>, the group <M>B</M> is an
 ##     extension <M>A[x]/(\phi)</M>, where <M>\phi</M> is a monic polynomial; there
 ##     is a map <M>f:B\to A</M>, given say by evaluation; and there is an endomorphism
-##     of <M>g:B\to B</M> given by multiplication by <M>\phi</M>.
+##     <M>g:B\to B</M> given by multiplication by <M>x</M>.
 ##
 ##     <P/> These groups were described in <Cite Key="MR2318546"/>. In particular,
 ##     the case <M>q=2</M> and <M>\phi=x^2+x+1</M> gives the original
@@ -334,11 +334,11 @@ DeclareGlobalFunction("SunicGroup");
 ##     This function constructs the bireversible machines introduced by
 ##     Aleshin in <Cite Key="MR713968"/>. The argument <A>l</A> is a
 ##     list of permutations, either <C>()</C> or <C>(1,2)</C>.
-##     The groups that they generate are contructed as
+##     The groups that they generate are constructed as
 ##     <Ref Func="AleshinGroups"/>.
 ##
 ##     <P/> If <C>l=[(1,2),(1,2),()]</C>, this is <Ref Var="AleshinGroup"/>.
-##     More generally, if <C>l=[(1,2,(1,2),(),...,()]</C> has odd length,
+##     More generally, if <C>l=[(1,2),(1,2),(),...,()]</C> has odd length,
 ##     this is a free group of rank <C>Length(l)</C>,
 ##     see <Cite Key="MR2318547"/> and <Cite Key="0604328"/>.
 ##
@@ -347,7 +347,7 @@ DeclareGlobalFunction("SunicGroup");
 ##     rank <C>Length(l)</C>, see <Cite Key="0610033"/>.
 ##
 ##     <P/> If <C>l=[(),(),(1,2)]</C>, this is <Ref Var="BabyAleshinGroup"/>.
-##     more generally, if <C>l=[(),(),...]</C> has even length and contains
+##     More generally, if <C>l=[(),(),...]</C> has even length and contains
 ##     an even number of <C>(1,2)</C>'s, then this is the free product of
 ##     <C>Length(l)</C> copies of the order-2 group.
 ##   </Description>
@@ -357,10 +357,10 @@ DeclareGlobalFunction("SunicGroup");
 ##   <Var Name="AleshinGroup"/>
 ##   <Var Name="AleshinMachine"/>
 ##   <Description>
-##     This is the first example of non-abelian free group. It is the group
-##     generated by <C>AleshinMachine([(1,2),(1,2),()])</C>.
+##     This is the first example of a non-abelian free group. It is the group
+##     generated by <C>AleshinMachines([(1,2),(1,2),()])</C>.
 ##     It could have been defined as
-##     <C><![CDATA[FRGroup("a=<b,c>(1,2)","b=<c,b>(1,2)","c=<a,a>")]]></C>,
+##     <C><![CDATA[FRGroup("a=<c,b>(1,2)","b=<b,c>(1,2)","c=<a,a>")]]></C>,
 ##     but is rather defined using Mealy elements.
 ##   </Description>
 ## </ManSection>
@@ -370,7 +370,7 @@ DeclareGlobalFunction("SunicGroup");
 ##   <Var Name="BabyAleshinMachine"/>
 ##   <Description>
 ##     There are only two connected, transitive bireversible machines
-##     on a 2-letter alphabet, with 3 generators: <C>AleshinMachine(3)</C>
+##     on a 2-letter alphabet, with 3 generators: <C>AleshinMachines(3)</C>
 ##     and the baby Aleshin machine.
 ##
 ##     <P/> The group generated by this machine
@@ -380,7 +380,7 @@ DeclareGlobalFunction("SunicGroup");
 ##     but is rather defined here using Mealy elements.
 ## <Example><![CDATA[
 ## gap> K := Kernel(GroupHomomorphismByImagesNC(BabyAleshinGroup,Group((1,2)),
-##                  GeneratorsOfGroup(BabyAleshinGroup),[(1,2),(1,2),(1,2)]));
+## >                GeneratorsOfGroup(BabyAleshinGroup),[(1,2),(1,2),(1,2)]));
 ## <self-similar group over [ 1 .. 2 ] with 4 generators>
 ## gap> Index(BabyAleshinGroup,K);
 ## 2
@@ -397,7 +397,7 @@ DeclareGlobalFunction("SunicGroup");
 ##     state-closed free group. Nothing is known about that group: whether
 ##     it is free as conjectured; whether generator <A>a</A> is state-closed,
 ##     etc. It is defined as
-##     <C>FRGroup("a=&lt;a&circum;2,a&circum;t&gt;","t=&lt;,t&gt;(1,2)")]]></C>.
+##     <C>FRGroup("a=&lt;a&circum;2,a&circum;t&gt;","t=&lt;,t&gt;(1,2)")</C>.
 ##   </Description>
 ## </ManSection>
 ## <#/GAPDoc>
@@ -470,7 +470,7 @@ DeclareGlobalFunction("AleshinGroups");
 ##     as computationally efficient as the L-presentation of the normal
 ##     closure of <C>t</C> (a subgroup of index <M>p</M>), which is an
 ##     ascending L-presented group. The inclusion of that subgroup may be
-##     recoverd via <C>EmbeddingOfAscendingSubgroup(GuptaSidkiGroup)</C>.
+##     recovered via <C>EmbeddingOfAscendingSubgroup(GuptaSidkiGroup)</C>.
 ##   </Description>
 ## </ManSection>
 ##
@@ -556,7 +556,7 @@ DeclareGlobalFunction("FabrykowskiGuptaGroups");
 ## <#GAPDoc Label="OtherGroups">
 ## <ManSection>
 ##   <Func Name="HanoiGroup" Arg="n"/>
-##   <Returns>The Hanoi group on an <A>n</A> pegs.</Returns>
+##   <Returns>The Hanoi group on <A>n</A> pegs.</Returns>
 ##   <Description>
 ##     This function constructs the Hanoi group on <A>n</A> pegs.
 ##     Generators of the group correspond to moving a peg, and tree
@@ -578,9 +578,9 @@ DeclareGlobalFunction("FabrykowskiGuptaGroups");
 ##     among others.
 ##
 ##     <P/> It admits an endomorphism on its derived subgroup. Indeed
-##     <C>FRElement(1,Comm(a,b))=Comm(c&circum;-1,b/a)</C>,
-##     <C>FRElement(1,Comm(a,c))=Comm(a/b,c)</C>,
-##     <C>FRElement(1,Comm(b,c))=Comm(c,(a/b)&circum;c)</C>.
+##     <C>VertexElement(1,Comm(a,b))=Comm(c&circum;-1,b/a)</C>,
+##     <C>VertexElement(1,Comm(a,c))=Comm(a/b,c)</C>,
+##     <C>VertexElement(1,Comm(b,c))=Comm(c,(a/b)&circum;c)</C>.
 ##   </Description>
 ## </ManSection>
 ##
@@ -589,14 +589,14 @@ DeclareGlobalFunction("FabrykowskiGuptaGroups");
 ##   <Description>
 ##      This group was studied in <Cite Key="MR2139928"/>. It is fractal,
 ##      but not contracting. It could have been defined as
-##      <C>FRGroup("a=&lt;,b&gt;(1,2)","b=&lt;a,c&gt;","c=&lt;a,a&circum;-1&gt;(1,2)")]]></C>,
+##      <C>FRGroup("a=&lt;,b&gt;(1,2)","b=&lt;a,c&gt;","c=&lt;a,a&circum;-1&gt;(1,2)")</C>,
 ##      but is rather defined using Mealy elements.
 ##
 ##      It partially admits branching on its subgroup
 ##      <C>Subgroup(G,[a&circum;2,(a&circum;2)&circum;b,(a&circum;2)&circum;c])</C>,
 ##      and, setting <C>x=Comm(a&circum;2,b)</C>, on
 ##      <C>Subgroup(G,[x,x&circum;a,x&circum;b,x&circum;(b*a),x&circum;(b/a)])</C>.
-##      One has <C>FRElement(1,x)=(x&circum;-1)&circum;b/x</C>.
+##      One has <C>VertexElement(1,x)=(x&circum;-1)&circum;b/x</C>.
 ##   </Description>
 ## </ManSection>
 ##
@@ -607,7 +607,7 @@ DeclareGlobalFunction("FabrykowskiGuptaGroups");
 ##     Weierstrass <M>\wp</M>-function.
 ##
 ##     <P/> Some relators in the group: <M>(atbt)^4</M>,
-##     <M>((atbt)(bt)^4n)^4</M>, <M>((atbt)^2(bt)^4n)^2</M>.
+##     <M>((atbt)(bt)^{4n})^4</M>, <M>((atbt)^2(bt)^{4n})^2</M>.
 ##
 ##     <P/> Set <M>x=[a,t]</M>, <M>y=[b,t]</M>, <M>z=[c,t]</M>, and
 ##     <M>w=[x,y]</M>. Then <M>G'=\langle x,y,z\rangle</M> of index 8, and
@@ -622,7 +622,7 @@ DeclareGlobalFunction("FabrykowskiGuptaGroups");
 ##     <P/> The element <M>at</M> has infinite order.
 ##
 ##     <P/> <M>[c,t,b][b,t,c][a,t,c][c,t,a]</M> has order 2, and belongs
-##     to <M>G''</M>; so there exist elements of arbitrary large finite order
+##     to <M>G''</M>; so there exist elements of arbitrarily large finite order
 ##     in the group.
 ##
 ##     <!--<P/> Its Lie algebra has polynomial growth.-->
@@ -640,8 +640,8 @@ DeclareGlobalFunction("FabrykowskiGuptaGroups");
 ##     graph with <M>6^n</M> vertices is the <M>n</M>th Strichartz graph.
 ##
 ##     <P/> Conjecturally, that graph's radius is
-##     <M>1/18(2^(n+1)(13+3n)+(-1)^n-9)</M> and its diameter is
-##     <M>1/9(2^(n-1)(31+12n)+2(-1)^(n-1)-18)</M>.
+##     <M>1/18(2^{n+1}(13+3n)+(-1)^n-9)</M> and its diameter is
+##     <M>1/9(2^{n-1}(31+12n)+2(-1)^{n-1}-18)</M>.
 ##
 ##     <P/> See <Cite Key="MR3004256"/> for details.
 ##   </Description>
@@ -659,10 +659,10 @@ DeclareGlobalFunction("HanoiGroup");
 ##
 ## <#GAPDoc Label="FRAffineGroup">
 ## <ManSection>
-##   <Oper Name="FRAffineGroup" Arg="d, R, u [transversal]"/>
+##   <Oper Name="FRAffineGroup" Arg="d, R, u[, transversal]"/>
 ##   <Returns>The <A>d</A>-dimensional affine group over <A>R</A>.</Returns>
 ##   <Description>
-##     This function constructs a new FR group <C>G</C>, which is finite-index
+##     This function constructs a new FR group <C>G</C>, which is a finite-index
 ##     subgroup of the <A>d</A>-dimensional affine group over
 ##     <M>R_u</M>, the local ring over <A>R</A> in which all
 ##     non-multiples of <A>u</A> are invertible.
@@ -681,7 +681,7 @@ DeclareGlobalFunction("HanoiGroup");
 ##     <P/> The only valid arguments are <C>R=Integers</C> and
 ##     <C>R=PolynomialRing(S)</C> for a finite ring <C>S</C>.
 ##     The alphabet of the affine group is <M>R/RuR</M>; an explicit
-##     transversal of <M>RuR</M> be specified as last argument.
+##     transversal of <M>RuR</M> can be specified as last argument.
 ##
 ##     <P/> The following examples construct the "Baumslag-Solitar group"
 ##     <M>\mathbb Z[\frac12]\rtimes_2\mathbb Z</M> first introduced in
@@ -745,7 +745,7 @@ DeclareGlobalFunction("HanoiGroup");
 ##     transition functions given by multiplication in the group, in the
 ##     order <C>state*letter</C>.
 ##
-##     <P/> The second function constructs a new FR group <C>CG</C>, which acts on
+##     <P/> The first function constructs a new FR group <C>CG</C>, which acts on
 ##     <C>[1..Size(G)]</C>. Its generators are in
 ##     bijection with the elements of <A>G</A>, and have as output the
 ##     corresponding permutation of <A>G</A> induced by right multiplication,
@@ -760,7 +760,7 @@ DeclareGlobalFunction("HanoiGroup");
 ##     <P/> The attribute <C>Correspondence(CG)</C> is a list. Its
 ##     first entry is a homomorphism from <A>G</A> into <C>CG</C>. Its
 ##     second entry is the generator of <C>CG</C> that has trivial output.
-##     <C>CG</C> is generated <C>Correspondence(CG)[2]</C> and the image
+##     <C>CG</C> is generated by <C>Correspondence(CG)[2]</C> and the image
 ##     of <C>Correspondence(CG)[1]</C>.
 ##
 ##     <P/> In the example below, recall the definition of <C>Lamplighter</C>
@@ -803,10 +803,10 @@ DeclareConstructor("LamplighterGroup",[IsFRGroup,IsGroup]);
 ##   <Func Name="BinaryKneadingMachine" Arg="angle/ks"/>
 ##   <Returns>The [machine generating the] iterated monodromy group of a quadratic polynomial.</Returns>
 ##   <Description>
-##     The first function constructs a Mealy machine whose state closure is
+##     The second function constructs a Mealy machine whose state closure is
 ##     the binary kneading group.
 ##
-##     <P/> The second function constructs a new FR group <C>G</C>,
+##     <P/> The first function constructs a new FR group <C>G</C>,
 ##     which is the iterated monodromy group of a quadratic polynomial,
 ##     either specified by its angle or by its kneading sequence(s).
 ##
@@ -816,7 +816,7 @@ DeclareConstructor("LamplighterGroup",[IsFRGroup,IsGroup]);
 ##
 ##     <P/> If there is one argument, which is a list or a string, it is
 ##     treated as the kneading sequence of a periodic (superattracting)
-##     polynomial. The sequence is implicity assumed to end by '*'.
+##     polynomial. The sequence is implicitly assumed to end by '*'.
 ##     The attribute <C>Correspondence(G)</C> is a list of the generators of
 ##     <C>G</C>.
 ##
@@ -831,7 +831,7 @@ DeclareConstructor("LamplighterGroup",[IsFRGroup,IsGroup]);
 ##
 ##     <P/> As particular examples, <C>BinaryKneadingMachine()</C> is the
 ##     adding machine; <C>BinaryKneadingGroup()</C> is the
-##     adding machine; and <C>BinaryKneadingGroup("1")</C> is
+##     adding group; and <C>BinaryKneadingGroup("1")</C> is
 ##     <Ref Var="BasilicaGroup"/>.
 ## <Example><![CDATA[
 ## gap> BinaryKneadingGroup()=AddingGroup(2);
@@ -947,7 +947,7 @@ DeclareGlobalFunction("BinaryKneadingGroup");
 ##
 ## <#GAPDoc Label="PSZAlgebra">
 ## <ManSection>
-##   <Func Name="PSZAlgebra" Arg="k [,m]"/>
+##   <Func Name="PSZAlgebra" Arg="k[, m]"/>
 ##   <Description>
 ##     This function creates an associative algebra <C>A</C>, over
 ##     the field <A>k</A> of positive characteristic, generated by
@@ -983,7 +983,7 @@ DeclareGlobalFunction("BinaryKneadingGroup");
 ##     This function creates the associative envelope <C>A</C>, over
 ##     the field <A>k</A>, of Grigorchuk's group <Ref Var="GrigorchukGroup"/>.
 ##
-##     <P/> <A>k</A> may be a field or an prime representing the prime
+##     <P/> <A>k</A> may be a field or a prime representing the prime
 ##     field <C>GF(k)</C>. In characteristic 2, this ring is graded, and
 ##     the attribute <C>Grading</C> is set.
 ##
@@ -1016,7 +1016,7 @@ DeclareGlobalFunction("BinaryKneadingGroup");
 ##     This function creates the associative envelope <C>A</C>, over
 ##     the field <A>k</A>, of Gupta-Sidki's group <Ref Var="GuptaSidkiGroup"/>.
 ##
-##     <P/> <A>k</A> may be a field or an prime representing the prime
+##     <P/> <A>k</A> may be a field or a prime representing the prime
 ##     field <C>GF(k)</C>.
 ##
 ##     <P/> For more information on the structure of this thinned algebra,
@@ -1055,7 +1055,7 @@ DeclareGlobalFunction("BinaryKneadingGroup");
 ##   <Func Name="SidkiFreeAlgebra" Arg="k"/>
 ##   <Description>
 ##     This is an example of a free 2-generated associative ring over
-##     the <M>\mathbb Z</M>, defined by self-similar matrices. It is due
+##     <M>\mathbb Z</M>, defined by self-similar matrices. It is due
 ##     to S. Sidki. The argument is a field on which to construct the algebra.
 ##     The recursion is <C>s=[[1,0],[0,2*s]]</C> and
 ##     <C>t=[[0,2*s],[0,2*t]]</C>.
@@ -1102,7 +1102,7 @@ DeclareGlobalFunction("BinaryKneadingGroup");
 ## gap> pi := MagmaHomomorphismByImagesNC(m,R,[R.1,R.2]);;
 ## gap> Image(pi,u);
 ## [ <Zero linear element on alphabet Rationals^2> ]
-## gap> # growth given by fibonacci numbers
+## gap> # growth given by Fibonacci numbers
 ## gap> List([0..6],Grading(R).hom_components);
 ## [ <vector space over Rationals, with 1 generators>, <vector space over Rationals, with 2 generators>,
 ##   <vector space of dimension 3 over Rationals>, <vector space of dimension 4 over Rationals>,

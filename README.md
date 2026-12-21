@@ -11,14 +11,15 @@ specific commands allow their manipulation as automorphisms of infinite
 rooted trees. Permutation quotients can also be created and manipulated
 as standard GAP groups or semigroups.
 
-This release (1.0) is the first containing all the planned functionality,
-though some rough edges will still need to be smoothed. In particular,
+Release 1.0 was the first containing all the planned functionality,
+though some rough edges still need to be smoothed. In particular,
 the TODO file describes plans for future development, including
 computations of presentations for self-similar groups, interval arithmetic
 for complex dynamics, etc.
 
 The package is distributed in source form, and does not require anything
-else than a running GAP 4.8 or later. For updates, check
+else than a running GAP 4.8 or later and the GAP packages FGA, IO and
+Polycyclic. For updates, check
 
      https://github.com/gap-packages/fr
 
