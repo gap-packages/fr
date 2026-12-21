@@ -88,10 +88,7 @@ Keywords := ["functionally recursive group", "mealy machine", "automata group"],
 AutoDoc := rec(
     entities := rec(
         Version := ~.Version,
-        Date := ~.Date,
     ),
-    MainPage := false,
-    TitlePage := false,
 ),
 
 ));

@@ -20,6 +20,7 @@ doc/*.toc
 doc/*.js
 doc/*.css
 doc/_*.xml
+doc/title.xml
 doc/manual.pdf
 doc/manual.six
 doc/manual.lab
