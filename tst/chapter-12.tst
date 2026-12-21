@@ -53,6 +53,20 @@ gap> checkJennings := function()
 > end;;
 gap> not IsBoundGlobal("NqEpimorphismNilpotentQuotient") or checkJennings();
 true
+
+# x[1]-x[1] stores a zero vector where Zero(j) stores none
+gap> checkLieComparison := function()
+>   local x, z;
+>   x := GeneratorsOfAlgebra(j);
+>   z := x[1]-x[1];
+>   return z = Zero(j) and Zero(j) = z
+>     and x[1] <> x[2] and x[1] <> Zero(j) and Zero(j) <> x[1]
+>     and not z < Zero(j) and not Zero(j) < z
+>     and (z < -x[2]) = (Zero(j) < -x[2])
+>     and (-x[2] < z) = (-x[2] < Zero(j));
+> end;;
+gap> not IsBoundGlobal("NqEpimorphismNilpotentQuotient") or checkLieComparison();
+true
 gap> 
 gap> STOP_TEST( "chapter-12.tst", 3*10^8 );
 
