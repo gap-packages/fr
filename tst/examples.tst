@@ -39,5 +39,19 @@ false
 gap> WordGrowth(GrigorchukGroup,rec(limit:=4,indet:=true));
 17*x_1^4+12*x_1^3+6*x_1^2+4*x_1+1
 
+# Display for VH groups
+gap> g := VHGroup([[1,1,-2,-1],[1,2,-3,-2],[2,1,-3,-1],
+>                  [2,2,-2,-2],[3,1,-1,-2],[3,2,-1,-1]]);
+<VH group on the generators [ a1, a2, a3 | b1, b2 ]>
+gap> Display(g);
+generators = [ a1, a2, a3, b1, b2 ]
+relators = [
+ a1*b1*a2^-1*b1^-1,
+ a1*b2*a3^-1*b2^-1,
+ a2*b1*a3^-1*b1^-1,
+ a2*b2*a2^-1*b2^-1,
+ a3*b1*a1^-1*b2^-1,
+ a3*b2*a1^-1*b1^-1 ]
+
 #
 gap> STOP_TEST("examples.tst");
