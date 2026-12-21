@@ -656,7 +656,7 @@ InstallGlobalFunction(FullSCMonoid,
         function(arg)
     local M;
     M := FULLGETDATA@(arg,Monoid,IsMonoid,IsFRMonoid,GeneratorsOfMonoid,AsMonoidFRElement,
-                 FullTransformationMonoid,
+                 a->FullTransformationMonoid(Size(a)),
                  "Monoid");
     return M;
 end);
@@ -665,7 +665,7 @@ InstallGlobalFunction(FullSCSemigroup,
         function(arg)
     local S;
     S := FULLGETDATA@(arg,Semigroup,IsSemigroup,IsFRSemigroup,GeneratorsOfSemigroup,AsSemigroupFRElement,
-                 FullTransformationSemigroup,"Semigroup");
+                 a->FullTransformationSemigroup(Size(a)),"Semigroup");
     return S;
 end);
 
@@ -858,9 +858,14 @@ InstallMethod(IsSubset, "(FR) for two full FR semigroups",
         [IsFRSemigroup and HasFullSCData, IsFRSemigroup and HasFullSCData],
         100, # make sure groups with full SC data come first
         function (G, H)
+    local vertex;
+    vertex := FullSCVertex(H);
+    if IsGroup(H) and not IsGroup(G) then # G acts by transformations
+        vertex := List(Concatenation([One(vertex)],GeneratorsOfGroup(vertex)),AsTransformation);
+    fi;
     if FullSCFilter(G)=IsFRObject then
         return fail;
-    elif not IsSubset(FullSCVertex(G), FullSCVertex(H)) then
+    elif not IsSubset(FullSCVertex(G), vertex) then
         return false;
     elif DepthOfFRSemigroup(G)<DepthOfFRSemigroup(H) then
         return false;
@@ -933,9 +938,11 @@ InstallMethod(\in, "(FR) for an FR element and a full SC semigroup",
         IsElmsColls,
         [IsFRElement, IsFRSemigroup and HasFullSCData],
         function ( g, G )
+    local maker;
+    if IsGroup(G) then maker := PermList; else maker := TransformationList; fi;
     if FullSCFilter(G)=IsFRObject then
         return fail;
-    elif not ForAll(States(g), s->TransformationList(Output(s)) in FullSCVertex(G)) then
+    elif not ForAll(States(g), s->maker(Output(s)) in FullSCVertex(G)) then
         return false;
     elif not FullSCFilter(G)(g) then
         return false;
@@ -1410,10 +1417,12 @@ end);
 
 InstallMethod(TopVertexTransformations, "(FR) for a full SC semigroup",
         [IsFRSemigroup and HasFullSCData],
+        100, # prefer this to the method for FR monoids
         FullSCVertex);
 
 InstallMethod(VertexTransformations, "(FR) for a full SC semigroup",
         [IsFRSemigroup and HasFullSCData],
+        100, # prefer this to the method for FR monoids
         FullSCVertex);
 #############################################################################
 

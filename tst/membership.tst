@@ -26,5 +26,40 @@ true
 gap> One(s);
 fail
 
+# full self-similar groups, monoids and semigroups
+gap> g := FullSCGroup([1..3]);;
+gap> IsSubgroup(g,GuptaSidkiGroup);
+true
+gap> g := FullSCGroup([1..3],Group((1,2,3)));;
+gap> IsSubgroup(g,GuptaSidkiGroup);
+true
+gap> IsSubgroup(g,HanoiGroup(3));
+false
+gap> IsSubgroup(FullSCGroup([1..2],IsFinitaryFRElement),GrigorchukGroup);
+false
+gap> g := FullSCMonoid([1..2]);
+FullSCMonoid([ 1 .. 2 ])
+gap> IsSubset(g,FullSCGroup([1..2]));
+true
+gap> IsSubset(FullSCGroup([1..2]),g);
+false
+gap> IsSubset(g,GrigorchukGroup);
+true
+gap> g := FullSCSemigroup([1..3]);
+FullSCSemigroup([ 1 .. 3 ])
+gap> h := FullSCSemigroup([1..3],Semigroup(Transformation([1,1,1])));;
+gap> Size(h);
+1
+gap> IsSubset(g,h);
+true
+gap> IsSubset(h,FullSCGroup([1..3],Group(())));
+false
+gap> g = FullSCMonoid([1..3]);
+true
+gap> Size(TopVertexTransformations(FullSCMonoid([1..3])));
+27
+gap> Size(VertexTransformations(FullSCMonoid([1..3])));
+27
+
 #
 gap> STOP_TEST("membership.tst");
