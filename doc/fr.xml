@@ -18,11 +18,11 @@
   <Author>Laurent Bartholdi
 	  <Email><Alt Only="HTML">laurent dot bartholdi at gmail dot com</Alt>
 		 <Alt Not="HTML">laurent.bartholdi@gmail.com</Alt></Email>
-	  <Homepage>https://www.math.uni-sb.de/ag/bartholdi/</Homepage>
+	  <Homepage>https://bartholdi.pages.math.cnrs.fr/</Homepage>
   </Author>
   <Date>&Date;</Date>
   <Address>
-  Mathematisches Institut<Br/>Bunsenstraße 3-5<Br/>D-37073 Göttingen<Br/>Germany
+  Institut Camille Jordan<Br/>Bâtiment Braconnier<Br/>21 avenue Claude Bernard<Br/>69100 Villeurbanne<Br/>France
   </Address>
   <Abstract>
     This document describes the package <Package>FR</Package>, which
