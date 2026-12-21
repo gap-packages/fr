@@ -26,7 +26,7 @@ AutoDoc(rec(
             Copyright := "&copyright; 2006-2012 by Laurent Bartholdi",
             Acknowledgements := """
   Part of this work is/was supported by the
-  "Swiss National Fund for Scientific Research" and the
+  "Swiss National Science Foundation" and the
   "German Research Foundation".
 """,
             Colophon := """
