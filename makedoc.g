@@ -26,8 +26,8 @@ AutoDoc(rec(
             Copyright := "&copyright; 2006-2012 by Laurent Bartholdi",
             Acknowledgements := """
   Part of this work is/was supported by the
-  "Swiss National Science Foundation" and the
-  "German Research Foundation".
+  "Swiss National Science Foundation" (SNSF) and the
+  "German Research Foundation" (DFG).
 """,
             Colophon := """
   This project started in the mid-1990s, when, as a PhD student I did
