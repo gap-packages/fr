@@ -215,6 +215,9 @@ end);
 InstallOtherMethod(\^, "(FR) for an integer and a Mealy element",
         [IsObject, IsMealyElement and IsMealyMachineDomainRep],
         function(p,E)
+    if IsList(p) and not p in AlphabetOfFRObject(E) then
+        TryNextMethod(); # p is a sequence of letters
+    fi;
     return E!.output(E!.initial,p);
 end);
 
@@ -785,6 +788,14 @@ end);
 InstallMethod(UnderlyingFRMachine, "(FR) for a Mealy element",
         [IsMealyElement and IsMealyMachineIntRep],
         E->MealyMachineNC(FRMFamily(E), E!.transitions, E!.output));
+
+InstallMethod(UnderlyingFRMachine, "(FR) for a Mealy element",
+        [IsMealyElement and IsMealyMachineDomainRep],
+        E->Objectify(NewType(FRMFamily(E), IsMealyMachine and
+                IsMealyMachineDomainRep),
+                rec(states := E!.states,
+                    transitions := E!.transitions,
+                    output := E!.output)));
 #############################################################################
 
 #############################################################################
