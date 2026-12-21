@@ -25,5 +25,15 @@ true
 gap> GuessMealyElement(Activity(x,5),2,5);
 fail
 
+# IsInvertible for monoid and semigroup machines
+gap> IsInvertible(FRMachine([[[],[]]],[[1,1]]));
+false
+gap> f := FreeMonoid(1);;
+gap> IsInvertible(FRMachine(f,[[One(f),f.1]],[(1,2)]));
+true
+gap> f := FreeSemigroup(1);;
+gap> IsInvertible(FRMachine(f,[[f.1,f.1]],[[2,2]]));
+false
+
 #
 gap> STOP_TEST("examples.tst");
