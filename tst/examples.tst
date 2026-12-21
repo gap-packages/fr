@@ -16,5 +16,14 @@ gap> trans := [[One(f),f.1],[One(f),f.1]];;
 gap> FRElement(f,trans,[(1,2),()],1) = FRElement(f,trans,[(1,2),()],f.1);
 true
 
+# GuessMealyElement for a permutation
+gap> x := GrigorchukGroup.2;;
+gap> IsPerm(Activity(x,6));
+true
+gap> GuessMealyElement(Activity(x,6),2,6) = x;
+true
+gap> GuessMealyElement(Activity(x,5),2,5);
+fail
+
 #
 gap> STOP_TEST("examples.tst");
