@@ -155,7 +155,7 @@ SEARCH@.EXTEND := function(arg)
 end;
 
 SEARCH@.IN := function(x,G)
-    # check in x is in G. can return true, false or fail
+    # check if x is in G. Can return true, false or fail
     if not x^G!.FRData.pi in Image(G!.FRData.pi) then
         return false;
     elif ForAny(G!.FRData.sphere,s->x in s) then
@@ -192,7 +192,7 @@ SEARCH@.CONJUGATE_WITNESS := function(G,x,y)
 end;
 
 SEARCH@.CONJUGATE_COSET := function(G,c,x,y)
-    # check if x,y is conjugate in c can return a conjugator, false or fail
+    # check if x,y are conjugate in c. Can return a conjugator, false or fail
     local s,t,r,B,K,K_pi;
     B := BranchStructure(G);
     K := BranchingSubgroup(G);
@@ -219,7 +219,7 @@ SEARCH@.CONJUGATE_COSET := function(G,c,x,y)
 end;
 
 SEARCH@.EXTENDTRANSVERSAL := function(G,H,trans)
-    # completes the tranversal trans of H^pi in G^pi, and returns it,
+    # completes the transversal trans of H^pi in G^pi, and returns it,
     # or "fail" if the search volume limit of G is too small.
     # trans is a partial transversal.
     local pitrans, got, todo, i, j, k;
@@ -285,8 +285,8 @@ end;
 #O SCMonoid( <M> )
 ##
 
-# we'd prefer the method that uses an finitely L-presented group isomorphic to G;
-# but maybe NQL is not loaded. If so, we'll content ourselves with a
+# we'd prefer the method that uses a finitely L-presented group isomorphic to G;
+# but maybe LPRES is not loaded. If so, we'll content ourselves with a
 # finitely presented group that maps onto G. In all cases, we expect the
 # PreImageData structure to return such a group with the correct abelianization.
 
@@ -484,7 +484,7 @@ end);
 ##
 FILTERORDER@ := [IsFRObject, IsFinitaryFRElement, IsBoundedFRElement, IsPolynomialGrowthFRElement, IsFiniteStateFRElement, IsFRElement];
 # value IsFRObject means a group for which the exact category of elements is
-# not known; it really stand for "unspecified subgroup of FullSCGroup"
+# not known; it really stands for "unspecified subgroup of FullSCGroup"
 
 BindGlobal("FULLGETDATA@", function(arglist,
         cat, Iscat, IsFRcat, GeneratorsOfcat, AscatFRElement,
@@ -1942,7 +1942,7 @@ BindGlobal("STRING_ATOM2GAP@", function(s)
     return result;
 end);
 # gens: list of strings corresponding to generator names
-# imgs: a list of the same length as imgs
+# imgs: a list of the same length as gens
 # w: a string containing an expression in terms of the generators names in `gens`
 BindGlobal("STRING_WORD2GAP@", function(gens,imgs,w)
     local s, f, i, argname;

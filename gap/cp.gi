@@ -252,7 +252,7 @@ end);
 #```````````````````  MEALY_FROM_STATES@  ```````````````````````#
 #````````````````                            ````````````````````#
 #`````````````````  Computes a mealy machine ````````````````````#
-#````````````````     with Statesset L and   ````````````````````#
+#````````````````     with Stateset  L and   ````````````````````#
 #````````````````        activity act        ````````````````````#
 #````````````````````````````````````````````````````````````````#
 ##################################################################
@@ -592,7 +592,7 @@ end);
 ##################################################################
 InstallMethod(IsConjugate,
 	"For Aut, RAut, FAut, Poly-1, Poly0",
-	#The attribute FullSCVertex charakterizes all FullSCGroups
+	#The attribute FullSCVertex characterizes all FullSCGroups
 	[ IsFRGroup and HasFullSCVertex,IsFRElement,IsFRElement], 
   function(G,a,b)
   	local v, Graph, sons, starts;
@@ -604,7 +604,7 @@ InstallMethod(IsConjugate,
   	fi; 
   	Graph := CONJUGATOR_GRAPH@(a,b);
   	if FullSCFilter(G) = IsFRElement or FullSCFilter(G) = IsFiniteStateFRElement then
-		#In this cases the conjugacy problems are equivalent,
+		#In these cases the conjugacy problems are equivalent,
 		#----------------------FiniteState-----------------;
 		#------------------FunctionalRecursive-------------;
 			for v in Graph[1] do
@@ -650,7 +650,7 @@ InstallMethod(IsConjugate,
 
 InstallOtherMethod(RepresentativeActionOp,
 	"Computes a conjugator in the given FullSCGroup ",
-	#The attribute FullSCVertex charakterizes all FullSCGroups
+	#The attribute FullSCVertex characterizes all FullSCGroups
 	[ IsFRGroup and HasFullSCVertex,IsFRElement,IsFRElement], 
 	function(G,a,b)
   	local CG, v, start, Conjugators;
@@ -662,7 +662,7 @@ InstallOtherMethod(RepresentativeActionOp,
   	fi;
   	CG := CONJUGATOR_GRAPH@(a,b);
   	if FullSCFilter(G) = IsFRElement or FullSCFilter(G) = IsFiniteStateFRElement then
-		#In this cases the conjugacy problems are equivalent,
+		#In these cases the conjugacy problems are equivalent,
 		#----------------------FiniteState-----------------;
 		#------------------FunctionalRecursive-------------;
 			for v in CG[1] do
@@ -858,7 +858,7 @@ BindGlobal("CONJUGATORS_BRANCH@",function(G,g,h)
 			if Size(L)>0 then
 				Con := DEP_CARTESIAN@(L,dep);
 				Pos_Con := DEP_CARTESIAN@(L_Pos,dep);
-				for i in [1..Size(Con)] do #Now possable Conjugators.
+				for i in [1..Size(Con)] do #Now possible Conjugators.
 					c:= Product([1..Size(Pos_Con[i])],x->(quo(Con[i][x][1])*B[Pos_Con[i][x]]*quo(Con[i][x][3]))^Embedding(BS.wreath,x));
 					c:= (c*p^Embedding(BS.wreath,Size(Alph)+1))^BS.epi;;	
 					if c <> fail then #Con is a valid element with representative c;
@@ -869,7 +869,7 @@ BindGlobal("CONJUGATORS_BRANCH@",function(G,g,h)
 				od;	
 			fi;
 		od;
-		AddDictionary(Con_dic,[g,h],CT); #Save work in case is it again asked for a CT for (g,h).
+		AddDictionary(Con_dic,[g,h],CT); #Save work in case it is asked again for a CT for (g,h).
 		return CT;				
 	end;
 	return Conjugators_branch_rek(g,h);
@@ -1016,7 +1016,7 @@ local f,gw,hw,Gen,a, b, c, d, Fam, aw, dw, ae, be, ce, de, Alph, x_1, x_2, K_rep
 # %%%%%%%%%%%%%%%%%%        Functions       %%%%%%%%%%%%%%%%%%%%%%%
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%	
 	
-	#TeporaryDebug function to locate possable errors.
+	#Temporary debug function to locate possible errors.
 	Check := function(s,g,h,C)
 		local c;
 		if InfoLevel(InfoFR)>2 then
@@ -1042,7 +1042,7 @@ local f,gw,hw,Gen,a, b, c, d, Fam, aw, dw, ae, be, ce, de, Alph, x_1, x_2, K_rep
 		change := true;
 		while (change) do
 			change := false;
-			last := 5; #not a possable generator
+			last := 5; #not a possible generator
 			last_ind := -1;
 			for i in [1..Size(red_L)] do
 				if IsBound(red_L[i]) then
@@ -1209,7 +1209,7 @@ local f,gw,hw,Gen,a, b, c, d, Fam, aw, dw, ae, be, ce, de, Alph, x_1, x_2, K_rep
 		return [w,shorten_word(l_elm_compl)];
 	end;
 #-----------------------------------------------------------------
-	#Given a word w in Generators of Grig computes a unique represantative of w·K.
+	#Given a word w in Generators of Grig computes a unique representative of w·K.
 	#The result is an element of K_repr_words
 	Compute_K_rep := function(w)
 		local l,L,red_L,new_L,change,nb,b_exist;
@@ -1239,7 +1239,7 @@ local f,gw,hw,Gen,a, b, c, d, Fam, aw, dw, ae, be, ce, de, Alph, x_1, x_2, K_rep
 				b_exist := false;
 			fi;
 		od;
-		#Force the word to begin with a (after the possable b) to gain a unique form.	
+		#Force the word to begin with a (after the possible b) to gain a unique form.	
 		if b_exist then
 			w := Subword(w,2,Length(w));
 		fi;
@@ -1338,7 +1338,7 @@ local f,gw,hw,Gen,a, b, c, d, Fam, aw, dw, ae, be, ce, de, Alph, x_1, x_2, K_rep
 						Info(InfoFR,4,"Computing ",g,",",h,"  Conjugator found:",i,",",x,"\n");
 						if L1[i]=ImageElm(f,K_repr_words[i]) and L2[x]=ImageElm(f,K_repr_words[x]) then
 							res_Con[Position(K_repr_words,Compute_K_rep(dw_w*D[i]*aw_w))] := ImageElm(f,dw_w*D[i]*aw_w);
-						else #Could always compute the words as generators, but seems uneccassary
+						else #Could always compute the words as generators, but seems unnecessary
 							res_Con[Position(K_repr_words,Compute_K_rep(dw_w*D[i]*aw_w))] := MEALY_FROM_STATES@([L1[i],L2[x]],aw_t);
 						fi;
 					fi;
@@ -1357,7 +1357,7 @@ local f,gw,hw,Gen,a, b, c, d, Fam, aw, dw, ae, be, ce, de, Alph, x_1, x_2, K_rep
 		od;
 	end;		
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-# %%%%%%%%%%%%%%%%%%     Main Computor      %%%%%%%%%%%%%%%%%%%%%%%
+# %%%%%%%%%%%%%%%%%%     Main Computer      %%%%%%%%%%%%%%%%%%%%%%%
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	conjugators_grig_rek := function(g,h)
 		local Centr_bc, Centr_d, L1, L1_temp, L2, res_Con, g1, h1, x ,y;

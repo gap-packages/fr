@@ -57,7 +57,7 @@ end;
 m := MealyMachine(Domain(["e","a","b","c","d"]), Domain(["x","y"]), trans, out);
 Add(mealym[1], m);
 
-# m2 : Grigorchuk group (on a 8-ary tree)
+# m2 : Grigorchuk group (on an 8-ary tree)
 
 Add(mealym, []);
 e := ListWithIdenticalEntries(8, 4);

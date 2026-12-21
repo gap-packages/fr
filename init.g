@@ -6,7 +6,7 @@
 ##
 #############################################################################
 ##
-##  This file reads the declarations of the packages' new objects
+##  This file reads the declarations of the package's new objects
 ##
 #############################################################################
 

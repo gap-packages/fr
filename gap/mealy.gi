@@ -513,7 +513,7 @@ end);
 ############################################################################
 ##
 #O  MealyMachine(<Transitions>, <Output> [,<Initial>])
-#O  MealyMachine(<Alphabet>, <Transitions>, <Output> [,<Initial])
+#O  MealyMachine(<Alphabet>, <Transitions>, <Output> [,<Initial>])
 #O  MealyMachine(<Stateset>, <Alphabet>, <Transitions>, <Output> [,<Initial>])
 ##
 InstallMethod(MealyMachineNC, "(FR) for a family and two matrices",
@@ -2759,7 +2759,7 @@ InstallMethod(HasOpenSetConditionFRElement, "(FR) for a Mealy element",
         function(E)
     local g;
     if not IsBoundedFRElement(E) then
-        TryNextMethod();     # triggers an 'method not found' error
+        TryNextMethod();     # triggers a 'method not found' error
     fi;
     for g in Germs(E) do
         if g[1]^E=g[1] then return false; fi;

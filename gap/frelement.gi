@@ -1088,7 +1088,7 @@ InstallMethod(LimitStates, "(FR) for a list of FR elements",
         FRLIMITSTATES@);
 
 BindGlobal("MAYBE_ORDER@", function(e,limit)
-    # does the element e have provable infinite order, within raising to power
+    # does the element e have provably infinite order, within raising to power
     # 'limit'?
     local testing, found, recur;
     testing := NewDictionary(e,true); # current order during recursion
