@@ -898,6 +898,9 @@ InstallMethod(\<, "(FR) for two FR elements",
         [IsFRElement and IsFRElementStdRep, IsFRElement and IsFRElementStdRep],
         function(left, right)
     local m;
+    if IsGroupFRElement(left) and IsGroupFRElement(right) and left=right then
+        return false; # MONOIDCOMPARE@ may not terminate on equal group elements
+    fi;
     if IsIdenticalObj(left![1],right![1]) then
         return MONOIDCOMPARE@(left![1],left![2],right![2])<0;
     else

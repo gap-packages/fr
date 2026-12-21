@@ -1,0 +1,33 @@
+#############################################################################
+##
+#W  comparison.tst                 FR Package
+##
+#############################################################################
+##
+##  This file tests operations that mix group FR elements and Mealy
+##  elements.
+##
+#############################################################################
+
+gap> START_TEST("fr:comparison");
+
+# comparison of group FR elements with Mealy elements
+gap> D := FRGroup("a=(1,2)","b=<a,b>");;
+gap> C := FRGroup("t=<,t>[2,1]");;
+gap> tau := FRElement([[[D.2,1],[1]]],[()],[1]);;
+gap> SetInfoLevel(InfoFR,0); # no messages on converted arguments
+gap> x := D.1^tau*D.2^tau;;
+gap> x = C.1;
+true
+gap> x < C.1 or C.1 < x;
+false
+gap> IsGroupFRElement(x*C.1) and IsOne(C.1^-1*x);
+true
+gap> IsSubgroup(D,C);
+false
+gap> IsSubgroup(D^tau,C);
+true
+gap> SetInfoLevel(InfoFR,1);
+
+#
+gap> STOP_TEST("comparison.tst");
