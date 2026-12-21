@@ -69,8 +69,8 @@ Dependencies := rec(
   GAP := ">=4.8",
   NeededOtherPackages := [["FGA",">=1.1"],
                       ["IO",">=4.0"],
-                      ["Polycyclic",">=2.2"],
-                      ["GAPDoc",">=1.0"]],
+                      ["Polycyclic",">=2.2"]
+                      ],
   SuggestedOtherPackages := [["GBNP",">=0.9"],
                       ["NQ",">=2.4"],
                       ["LPRES",">=0.1"]],
