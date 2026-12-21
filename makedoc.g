@@ -27,7 +27,7 @@ AutoDoc(rec(
             Acknowledgements := """
   Part of this work is/was supported by the
   "Swiss National Fund for Scientific Research" and the
-  "German Science Foundation".
+  "German Research Foundation".
 """,
             Colophon := """
   This project started in the mid-1990s, when, as a PhD student I did
