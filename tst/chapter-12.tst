@@ -34,6 +34,25 @@ gap>
 gap> Info(InfoFR,1,"12.10 Projective reps");
 #I  12.10 Projective reps
 gap> 
+gap> Info(InfoFR,1,"Miscellanea: FP Lie algebras");
+#I  Miscellanea: FP Lie algebras
+gap> f := FreeGroup(4);;
+gap> surfacegp := f/[Comm(f.1,f.2)*Comm(f.3,f.4)];;
+gap> j := JenningsLieAlgebra(Rationals,surfacegp);
+<FP Lie algebra over Rationals>
+gap> Zero(Zero(j));
+<zero Lie element>
+
+# computing with nonzero elements over the rationals needs NQ;
+# GAP before 4.11 does not support #@if
+gap> checkJennings := function()
+>   local B;
+>   B := Basis(Grading(j).hom_components(1));
+>   return List([1..4],i->Dimension(Grading(j).hom_components(i))) = [4,5,16,45]
+>     and Degree(B[1]*B[2]) = 2 and Degree(B[1]*B[2]+B[3]*B[4]) = infinity;
+> end;;
+gap> not IsBoundGlobal("NqEpimorphismNilpotentQuotient") or checkJennings();
+true
 gap> 
 gap> STOP_TEST( "chapter-12.tst", 3*10^8 );
 
