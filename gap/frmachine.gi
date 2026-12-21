@@ -544,7 +544,7 @@ InstallMethod(TensorSumOp, "(FR) for two FR machines",
     local trans, out, t, o, i, j, x, d, s;
 
     while ForAny(M,x->x!.free<>N!.free) do
-        Error("All machines should have same stateset");
+        Error("All machines should have the same stateset");
     od;
 
     trans := [];
@@ -574,7 +574,7 @@ InstallMethod(TensorProductOp, "(FR) for two FR machines",
     local trans, out, t, o, i, j, x, a, b, alphabet, s;
 
     while ForAny(M,x->x!.free<>N!.free) do
-        Error("All machines should have same stateset");
+        Error("All machines should have the same stateset");
     od;
 
     alphabet := Cartesian(List(M,AlphabetOfFRObject));

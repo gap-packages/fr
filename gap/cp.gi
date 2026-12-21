@@ -164,7 +164,7 @@ BindGlobal("CONJUGATOR_GRAPH@", function(a,b)
 													id := e_id));
 					e_id := e_id +1;	
 				else #This case should never happen...
-					Error("Error the element is not in the vertex set!\n");
+					Error("The element is not in the vertex set!\n");
 				fi;
 			od;
 		od;
@@ -823,7 +823,7 @@ BindGlobal("CONJUGATORS_BRANCH@",function(G,g,h)
 			fi;
 		fi;
 		if KnowsDictionary(Con_dic,[g,h]) then
-			Info(InfoFR,3,"Computing g,h=",Name(g),",",Name(h),"     g,h are already known. So return them]");
+			Info(InfoFR,3,"Computing g,h=",Name(g),",",Name(h),"     g,h are already known. So return them");
 			return LookupDictionary(Con_dic,[g,h]);
 		fi;
 		orbits := List(Orbits(Group(g),Alph),SortedList);

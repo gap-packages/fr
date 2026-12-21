@@ -1515,7 +1515,7 @@ InstallMethod(TensorProductOp, "(FR) for Mealy machines",
         function(M,N)
     local a, d, trans, out;
     while ForAny(M,x->x!.states<>N!.states) do
-        Error("All machines should have same stateset");
+        Error("All machines should have the same stateset");
     od;
     d := Length(M);
     a := Domain(Cartesian(List(M,AlphabetOfFRObject)));
@@ -1547,7 +1547,7 @@ InstallMethod(TensorProductOp, "(FR) for two integer Mealy machines",
     local a, b, trans, out, t, o, d, i, j, alphabet, s;
 
     while ForAny(M,x->x!.nrstates<>N!.nrstates) do
-        Error("All machines should have same stateset");
+        Error("All machines should have the same stateset");
     od;
 
     alphabet := Cartesian(List(M,AlphabetOfFRObject));
@@ -1591,7 +1591,7 @@ InstallMethod(TensorSumOp, "(FR) for two Mealy machines",
     local a, d, trans, out;
 
     while ForAny(M,x->x!.states<>N!.states) do
-        Error("All machines should have same stateset");
+        Error("All machines should have the same stateset");
     od;
     d := Length(M);
     a := Domain(Union(List([1..d],i->Cartesian(AlphabetOfFRObject(M[i]),[i]))));
@@ -1615,7 +1615,7 @@ InstallMethod(TensorSumOp, "(FR) for two integer Mealy machines",
     local trans, out, t, o, a, d, i, j;
 
     while ForAny(M,x->x!.nrstates<>N!.nrstates) do
-        Error("All machines should have same stateset");
+        Error("All machines should have the same stateset");
     od;
 
     trans := [];
