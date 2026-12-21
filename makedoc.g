@@ -13,22 +13,6 @@ AutoDoc(rec(
   This document describes the package <Package>FR</Package>, which
   implements in &GAP; the basic objects of Mealy machines and
   functional recursions; and handles groups that they generate.
-  <Alt Only="HTML">
-  <P/>
-  The computer algebra system &GAP; is available at
-  <URL>https://www.gap-system.org</URL>.
-  <P/>
-  This documentation for <Package>FR</Package> is available at
-  <URL>https://docs.gap-system.org/pkg/fr/doc/manual.pdf</URL> in PDF
-  format, and may be accessed online at
-  <URL>https://gap-packages.github.io/fr/</URL>.
-  <P/>
-  The latest release of the package may be downloaded as
-  <URL>https://github.com/gap-packages/fr/archive/&Version;.tar.gz</URL> (tar, gzipped).
-  The latest repository version (possibly unstable) may be downloaded as <URL>https://github.com/gap-packages/fr/tarball/master</URL> (tar, gzipped),
-  <URL>https://github.com/gap-packages/fr.git</URL> (git repository), or
-  explored at <URL>https://github.com/gap-packages/fr/tree/master/</URL>.
-  </Alt>
   <P/>
   Groups defined by a recursive action on a rooted tree can
   be defined in &GAP; via their recursion. Various algorithms are
@@ -36,6 +20,8 @@ AutoDoc(rec(
   <P/>
   For comments or questions on <Package>FR</Package> please contact
   the author; this package is still under development.
+  <P/>
+  The package homepage is <URL>https://gap-packages.github.io/fr/</URL>.
 """,
             Copyright := "&copyright; 2006-2012 by Laurent Bartholdi",
             Acknowledgements := """
