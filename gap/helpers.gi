@@ -1942,6 +1942,8 @@ end,
         dims[i] := [dim+1..dim+Length(R!.basis[i])];
         dim := dim+Length(R!.basis[i]);
     od;
+    # GAP does not treat [] as a row vector, so represent zero by [0]
+    dim := Maximum(dim,1);
     b := List(b,x->LIE2VECTOR@(dims,dim,x));
     return rec(dims := dims,
                dim := dim,

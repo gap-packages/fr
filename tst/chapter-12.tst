@@ -67,6 +67,26 @@ gap> checkLieComparison := function()
 > end;;
 gap> not IsBoundGlobal("NqEpimorphismNilpotentQuotient") or checkLieComparison();
 true
+
+# spaces containing only zero
+gap> j3 := JenningsLieAlgebra(GF(3),surfacegp);;
+gap> zeroSpaces := A->List([[],[Zero(A)]],
+>        l->VectorSpace(LeftActingDomain(A),l,Zero(A)));;
+gap> for A in [j,j3] do
+>   Print(List(zeroSpaces(A),
+>         V->[Dimension(V),Size(V),Zero(A) in V,Elements(V)=[Zero(A)]]),"\n");
+> od;
+[ [ 0, 1, true, true ], [ 0, 1, true, true ] ]
+[ [ 0, 1, true, true ], [ 0, 1, true, true ] ]
+gap> containsNonzero := function(A)
+>   local x;
+>   x := GeneratorsOfAlgebra(A);
+>   return ForAny(zeroSpaces(A),V->x[1] in V or x[1]*x[2] in V);
+> end;;
+gap> IsBoundGlobal("NqEpimorphismNilpotentQuotient") and containsNonzero(j);
+false
+gap> IsBoundGlobal("PqEpimorphism") and containsNonzero(j3);
+false
 gap> 
 gap> STOP_TEST( "chapter-12.tst", 3*10^8 );
 
