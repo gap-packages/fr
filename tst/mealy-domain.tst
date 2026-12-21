@@ -25,5 +25,19 @@ gap> [1]^FRElement(m,1); # a letter that is a list
 gap> [[1],[2],[2]]^FRElement(m,1);
 [ [ 2 ], [ 1 ], [ 2 ] ]
 
+# permutations as output over an alphabet given by a domain
+gap> n := MealyMachine(Domain([11,12]),[[3,2],[3,1],[3,3]],[(1,2),(),()]);;
+gap> 11^FRElement(n,1);
+12
+gap> [11,11,12]^FRElement(n,1);
+[ 12, 11, 12 ]
+gap> Display(n);
+   |  11     12   
+---+------+------+
+ a | c,12   b,11  
+ b | c,11   a,12  
+ c | c,11   c,12  
+---+------+------+
+
 #
 gap> STOP_TEST("mealy-domain.tst");

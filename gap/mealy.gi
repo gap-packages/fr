@@ -642,8 +642,10 @@ BindGlobal("MEALYMACHINEDOM@", function(alphabet, transitions, output, has_init,
             newa := F!.a2n(a);
             if IsFunction(output[s]) then
                 newa := output[s](newa);
-            else
+            elif IsList(output[s]) then
                 newa := output[s][newa];
+            else
+                newa := newa^output[s];
             fi;
             return F!.n2a(newa);
         end;
