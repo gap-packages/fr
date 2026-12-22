@@ -33,9 +33,9 @@
 #
 ################################################################################################################
 # References:
-# [Bar]   http://www.uni-math.gwdg.de/laurent/FR/
+# [Bar]   https://gap-packages.github.io/fr/
 # [Bri08] Jérémie Brieussel, Croissance et moyennabilité de certains groupes d’automorphimes d’un arbre enracine,
-#         http://www.institut.math.jussieu.fr/theses/2008/brieussel/these-brieussel.pdf, 2008
+#         https://imag.umontpellier.fr/~brieussel/these_brieussel.pdf, 2008
 # [Gri84] R. I. Grigorchuk, Degrees of growth of finitely generated groups and the theory of invariant means, 
 #         Izvestiya Akademii Nauk SSSR. Seriya Matematicheskaya. vol.48 (1984), no. 5, pp. 939–985.5, 1984
 # [Leo68] Yu. G. Leonov, On a lower bound for the growth of a 3-generator 2-group, Mat.Sb., 192:77-92, 2001
