@@ -36,8 +36,9 @@ gap> IsInvertible(FRMachine(f,[[f.1,f.1]],[[2,2]]));
 false
 
 # WordGrowth accepts the documented option "indet"
-gap> WordGrowth(GrigorchukGroup,rec(limit:=4,indet:=true));
-17*x_1^4+12*x_1^3+6*x_1^2+4*x_1+1
+gap> p := WordGrowth(GrigorchukGroup,rec(limit:=4,indet:=true));;
+gap> CoefficientsOfUnivariatePolynomial(p);
+[ 1, 4, 6, 12, 17 ]
 
 # Display for VH groups
 gap> g := VHGroup([[1,1,-2,-1],[1,2,-3,-2],[2,1,-3,-1],
