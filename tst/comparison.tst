@@ -28,6 +28,17 @@ false
 gap> IsSubgroup(D^tau,C);
 true
 
+# Mealy elements that are not invertible, or compared with a monoid element
+gap> m := MealyElement([[1,1]],[[1,1]],1);;
+gap> g := AsGroupFRElement(C.1);;
+gap> m = g or g = m;
+false
+gap> s := AsMonoidFRElement(m);;
+gap> m = s and s = m;
+true
+gap> IsOne(m*s) or m*s <> m or s*m <> m;
+false
+
 # membership in a bounded group, for words in elements outside of the group
 gap> x^2 = C.1^2;
 true
