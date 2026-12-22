@@ -28,7 +28,7 @@ InstallMethod(SetUnderlyingMealyElement, "(FR) for two FR elements",
         function(E,M)
     E![3] := M;
     SetFilterObj(E,HasUnderlyingMealyElement);
-end);
+end);    
 
 InstallMethod(UnderlyingMealyElement, "(FR) for an FR element",
         [IsFRElement and IsFRElementStdRep],
@@ -106,7 +106,7 @@ InstallMethod(FREFamily, "(FR) for a FR element",
 #O FRElement(Group, Transitions, Output, Init)
 #O FRElement(FRMachine, Init)
 ##
-Fr.FRETYPE := ( function(f)
+Fr.FRETYPE := function(f)
     if IsGroup(f) then
         return IsGroupFRElement and IsFRElementStdRep;
     elif HasIsFreeMonoid(f) and IsFreeMonoid(f) then
@@ -116,7 +116,7 @@ Fr.FRETYPE := ( function(f)
     else
         Error("Unknown stateset ",f,"\n");
     fi;
-end);
+end;
 
 InstallOtherMethod(FRElementNC, "(FR) for a family, a free semigroup, a list of transitions, a list of outputs and an initial state",
         [IsFamily, IsSemigroup, IsList, IsList, IsAssocWord],
@@ -327,15 +327,15 @@ Fr.INSTALLPRINTERS(IsFRElement);
 ##
 #M One(FRElement)
 ##
-Fr.ONE := ( function(E)
+Fr.ONE := function(E)
     local e;
     e := FRElement(E![1],One(E![2]));
     if HasUnderlyingMealyElement(E) then
         SetUnderlyingMealyElement(e,One(UnderlyingMealyElement(E)));
     fi;
     return e;
-end);
-
+end;
+    
 InstallMethod(OneOp, "(FR) for a FR element",
         [IsGroupFRElement],
         Fr.ONE);
@@ -361,7 +361,7 @@ end);
 ##
 #M InverseOp(FRElement)
 ##
-Fr.INVOLVEDGENERATORS := ( function(E)
+Fr.INVOLVEDGENERATORS := function(E)
     local s, olds;
     s := Set(List(LetterRepAssocWord(E![2]),AbsInt));
     repeat
@@ -369,11 +369,11 @@ Fr.INVOLVEDGENERATORS := ( function(E)
         UniteSet(s,Set(List(Flat(List(E![1]!.transitions{s},r->List(r,LetterRepAssocWord))),AbsInt)));
     until olds=s;
     return s;
-end);
+end;
 
-Fr.REVERSEDWORD := ( function(w)
+Fr.REVERSEDWORD := function(w)
     return AssocWordByLetterRep(FamilyObj(w),Reversed(LetterRepAssocWord(w)));
-end);
+end;
 
 InstallMethod(InverseOp, "(FR) for a group FR element",
         [IsFRElement and IsFRElementStdRep],
@@ -427,7 +427,7 @@ InstallMethod(\*, "(FR) for two FR elements",
     if IsIdenticalObj(left![1],right![1]) then
         rws := NewFRMachineRWS(left![1]);
         e := FRElement(left![1], rws.letterunrep(rws.reduce(rws.letterrep(left![2]*right![2]))));
-    else
+    else    
         N := SubFRMachine(left![1],right![1]);
         if N <> fail then
             return FRElement(left![1],left![2]*right![2]^N);
@@ -522,7 +522,7 @@ InstallOtherMethod(State, "(FR) for an FR element and a list",
     if HasUnderlyingMealyElement(E) then
         SetUnderlyingMealyElement(e,State(UnderlyingMealyElement(E),x));
     fi;
-    return e;
+    return e;    
 end);
 #############################################################################
 
@@ -576,7 +576,7 @@ InstallMethod(Transitions, "(FR) for an FR element and a state",
     return Transitions(E![1],s);
 end);
 
-Fr.MAKEPERMS := ( function(M,l)
+Fr.MAKEPERMS := function(M,l)
     local d, i, j, k, s, p, q, perms, oldperms, S, SR;
     d := Size(AlphabetOfFRObject(M));
     S := GeneratorsOfFRMachine(M);
@@ -602,14 +602,14 @@ Fr.MAKEPERMS := ( function(M,l)
         od;
     od;
     return perms;
-end);
+end;
 
-Fr.PERMORTRANSFORMATION := ( function(t)
+Fr.PERMORTRANSFORMATION := function(t)
     if RankOfTransformation(t)=DegreeOfTransformation(t) then
         return AsPermutation(t);
     fi;
     return t;
-end);
+end;
 
 InstallMethod(Activity, "(FR) for an FR element",
         [IsFRElement],
@@ -660,7 +660,7 @@ InstallMethod(ActivityPerm, "(FR) for an FR element and a level",
     return Fr.MAPPEDWORD(E![2],List(Fr.MAKEPERMS(E![1],l),PermList),());
 end);
 
-Fr.INT2SEQ := ( function(x,l,n)
+Fr.INT2SEQ := function(x,l,n)
     local s, i;
     s := [];
     x := x-1;
@@ -669,11 +669,11 @@ Fr.INT2SEQ := ( function(x,l,n)
         x := QuoInt(x,n);
     od;
     return s;
-end);
+end;
 
-Fr.SEQ2INT := ( function(s,l,n)
+Fr.SEQ2INT := function(s,l,n)
     return 1+Sum([1..l],i->(s[i]-1)*n^(i-1));
-end);
+end;
 
 InstallMethod(ActivityInt, "(FR) for an FR machine and a state",
         [IsFRElement, IsInt],
@@ -691,7 +691,6 @@ InstallMethod(ActivityInt, "(FR) for an FR machine and a state",
     fi;
 end);
 
-Fr.PORTRAIT := fail; # shut up warning
 Fr.PORTRAIT := function(g,n,act)
     if n=0 then
         return act(g,1);
@@ -763,7 +762,7 @@ end);
 ##
 #M \=(FRElement, FRElement)
 ##
-Fr.GROUPISONE := ( function(m,w)
+Fr.GROUPISONE := function(m,w)
     local rws, todo, d, t, u;
 
     rws := NewFRMachineRWS(m);
@@ -779,16 +778,16 @@ Fr.GROUPISONE := ( function(m,w)
     od;
     rws.commit();
     return true;
-end);
+end;
 
-Fr.MONOIDCOMPARE := ( function(m,v,w)
+Fr.MONOIDCOMPARE := function(m,v,w)
     # returns 0 if v=w in machine m,
     # returns -1 if v<w, and returns 1 if v>w
     local rws, todo, d, t;
 
     rws := NewFRMachineRWS(m);
     todo := NewFIFO([[rws.letterrep(v),rws.letterrep(w)]]);
-
+    
     for t in todo do
         t := List(t,rws.reduce);
         if t[1]<>t[2] then
@@ -802,7 +801,7 @@ Fr.MONOIDCOMPARE := ( function(m,v,w)
     od;
     rws.commit(); # add these rules, since we now know we have equality
     return 0;
-end);
+end;
 
 InstallMethod(\=, "(FR) for two group FR-Mealy elements",
         IsIdenticalObj,
@@ -816,7 +815,7 @@ InstallMethod(\=, "(FR) for two group FR elements",
         [IsGroupFRElement and IsFRElementStdRep, IsGroupFRElement and IsFRElementStdRep],
         function(left, right)
     local m;
-
+    
     if IsIdenticalObj(left![1], right![1]) then
         if left![2]=right![2] then
             return true;
@@ -834,7 +833,7 @@ InstallMethod(\=, "(FR) for two FR elements",
         [IsFRElement and IsFRElementStdRep, IsFRElement and IsFRElementStdRep],
         function(left, right)
     local m;
-
+    
     if IsIdenticalObj(left![1], right![1]) then
         if left![2]=right![2] then
             return true;
@@ -1019,7 +1018,7 @@ InstallMethod(States, "(FR) for a list of FR elements",
     return states;
 end);
 
-Fr.FRFIXEDSTATES := ( function(L)
+Fr.FRFIXEDSTATES := function(L)
     local states, i, x, addstates, stateset;
     states := [];
     stateset := [];
@@ -1042,7 +1041,7 @@ Fr.FRFIXEDSTATES := ( function(L)
         fi;
     od;
     return states;
-end);
+end;
 
 InstallMethod(FixedStatesOfFRElement, "(FR) for an FR element",
         [IsFRElement],
@@ -1063,7 +1062,7 @@ InstallMethod(IsFiniteStateFRElement, "(FR) for an FR element",
         [IsFRElement],
         e->CategoryCollections(IsFRElement)(States(e)));
 
-Fr.FRLIMITSTATES := ( function(L)
+Fr.FRLIMITSTATES := function(L)
     local s, d, S, oldS;
     s := Set(States(L));
     d := List(s,w->BlistList([1..Length(s)],List(DecompositionOfFRElement(w)[1],x->Position(s,x))));
@@ -1073,7 +1072,7 @@ Fr.FRLIMITSTATES := ( function(L)
         S := UnionBlist(ListBlist(d,S));
     until oldS=S;
     return ListBlist(s,S);
-end);
+end;
 
 InstallMethod(LimitStatesOfFRElement, "(FR) for an FR element",
         [IsFRElement],
@@ -1128,7 +1127,7 @@ Fr.MAYBE_ORDER := function(e,limit)
     return recur(e,1);
 end;
 
-Fr.NUCLEUS := ( function(L)
+Fr.NUCLEUS := function(L)
     local s, news, olds, gens, i, j, maybeinf;
 
     gens := Set(L);
@@ -1163,7 +1162,7 @@ Fr.NUCLEUS := ( function(L)
         od;
         Info(InfoFR, 2, "Nucleus: The nucleus contains at least ",s);
     od;
-end);
+end;
 
 InstallMethod(NucleusOfFRMachine, "(FR) for an FR machine",
         [IsFRMachine],
@@ -1177,9 +1176,9 @@ InstallMethod(NucleusOfFRMachine, "(FR) for an FR machine",
 ## is proved to terminate for bounded elements, by Said Sidki (personal
 ## communication); otherwise could run forever
 ##
-Fr.ORDER := ( function(e)
+Fr.ORDER := function(e)
     local testing, found, recur;
-
+    
     if HasUnderlyingMealyElement(e) then
         e := UnderlyingMealyElement(e);
     fi;
@@ -1187,7 +1186,7 @@ Fr.ORDER := ( function(e)
     if not IsInvertible(e) then
 	return fail;
     fi;
-
+    
     if IsAbelian(VertexTransformationsFRElement(e)) then
         found := NewDictionary(e,false);
         recur := function(e)
@@ -1209,7 +1208,7 @@ Fr.ORDER := ( function(e)
             return infinity;
         fi;
     fi;
-
+    
     testing := NewDictionary(e,true); # current order during recursion
     found := NewDictionary(e,true); # elements for which we found the order
     AddDictionary(testing,One(e),infinity);
@@ -1246,14 +1245,14 @@ Fr.ORDER := ( function(e)
         fi;
     end;
     return recur(e,1);
-end);
+end;
 
 InstallMethod(Order, "(FR) for an FR element; not guaranteed to terminate",
         [IsFRElement and IsFRElementStdRep], Fr.ORDER);
-
+        
 InstallMethod(Order, "(FR) for a Mealy element; not guaranteed to terminate",
         [IsMealyElement], Fr.ORDER);
-
+        
 InstallMethod(IsLevelTransitiveFRElement, "(FR) for a group FR element",
         [IsGroupFRMealyElement],
         E->IsLevelTransitiveFRElement(UnderlyingMealyElement(E)));

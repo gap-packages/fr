@@ -13,7 +13,7 @@
 #############################################################################
 
 # Jacobian family
-Fr.FRJFAMILY := (
+Fr.FRJFAMILY :=
         function(fam)
     local i, f;
     if IsListOrCollection(fam) then
@@ -39,7 +39,7 @@ Fr.FRJFAMILY := (
         fi;
     od;
     return fail;
-end);
+end;
 
 InstallMethod(FREFamily, "(FR) for a jacobian linear element",
         [IsLinearFRElement and IsJacobianElement],
@@ -53,7 +53,7 @@ InstallMethod(FREFamily, "(FR) for a jacobian linear element",
     od;
     return FREFamily(AlphabetOfFRObject(E));
 end);
-
+       
 ############################################################################
 ##
 #M  Minimized . . . . . . . . . . . . . . . . . . . .minimize linear machine
@@ -63,34 +63,34 @@ end);
 # mode=2 means all states are known to be distinct and accessible
 # boolean corr=true means compute correspondence
 ##
-Fr.MATRIX := ( function(l,f)
+Fr.MATRIX := function(l,f)
     return List(l,__x->List(__x,f));
-end);
+end;
 
-Fr.VECTORZEROM := ( function(f,n,r)
+Fr.VECTORZEROM := function(f,n,r)
     return VectorMachineNC(f,Fr.MATRIX(IdentityMat(n),x->IdentityMat(0,r)),IdentityMat(0,r));
-end);
+end;
 
-Fr.VECTORZEROE := ( function(f,n,r)
+Fr.VECTORZEROE := function(f,n,r)
     return VectorElementNC(f,Fr.MATRIX(IdentityMat(n),x->IdentityMat(0,r)),IdentityMat(0,r),IdentityMat(0,r));
-end);
+end;
 
-Fr.COEFF := ( function(B,v)
+Fr.COEFF := function(B,v)
     local x;
     x := Coefficients(B,v);
     ConvertToVectorRep(x);
     MakeImmutable(x);
     return x;
-end);
+end;
 
-Fr.CONSTANTVECTOR := ( function(S,x)
+Fr.CONSTANTVECTOR := function(S,x)
     local v;
     v := ListWithIdenticalEntries(Length(S),x);
     ConvertToVectorRep(v);
     return v;
-end);
+end;
 
-Fr.VECTORMINIMIZE := ( function(fam,r,transitions,output,input,mode,docorr)
+Fr.VECTORMINIMIZE := function(fam,r,transitions,output,input,mode,docorr)
     local B, i, n, v, V, W, t, m, todo, f, corr;
 
     if input<>fail then ConvertToVectorRep(input); fi;
@@ -243,7 +243,7 @@ Fr.VECTORMINIMIZE := ( function(fam,r,transitions,output,input,mode,docorr)
         SetCorrespondence(f,corr);
     fi;
     return f;
-end);
+end;
 
 InstallMethod(Minimized, "(FR) for a vector machine",
         [IsLinearFRMachine and IsVectorFRMachineRep],
@@ -421,7 +421,6 @@ InstallMethod(Activities, "(FR) for a vector element and a level",
     return result;
 end);
 
-Fr.ACTIVITYSPARSE := fail; # shut up warning
 Fr.ACTIVITYSPARSE := function(l,e,v,n,x,y)
     local d, p, i, j;
     if IsZero(v) then return; fi;
@@ -516,7 +515,7 @@ InstallOtherMethod(States, "(FR) for a vector machine",
         M->VectorSpace(LeftActingDomain(M),
                 List(Basis(StateSet(M)),s->FRElement(M,s))));
 
-Fr.DECOMPMATRIX := ( function(m,d,n)
+Fr.DECOMPMATRIX := function(m,d,n)
     local result, N, i, j, k;
     result := List([1..d],i->List([1..d],j->[]));
     for k in [2..n] do
@@ -528,9 +527,9 @@ Fr.DECOMPMATRIX := ( function(m,d,n)
         od;
     od;
     return result;
-end);
+end;
 
-Fr.GUESSMATRIX := ( function(r,matlist,d)
+Fr.GUESSMATRIX := function(r,matlist,d)
     local spaces, bases, trans, inp, out, i, ii, j, jj, k, m, n, todo, c, x;
 
     n := Length(matlist);
@@ -586,7 +585,7 @@ Fr.GUESSMATRIX := ( function(r,matlist,d)
         od;
     od;
     return VectorElement(r,trans,out,inp);
-end);
+end;
 
 InstallGlobalFunction(GuessVectorElement, # "(FR) for a matrix[list], ring, degree",
         function(arg)
@@ -639,7 +638,7 @@ InstallMethod(TransposedFRElement, "(FR) for a vector element",
                    TransposedMat(E!.transitions),E!.output,E!.input,2,false);
 end);
 
-Fr.ISTRIANGULARVECTOR := ( function(e,prop)
+Fr.ISTRIANGULARVECTOR := function(e,prop)
     local V, x, n, v, w, i, j, todo;
     V := TrivialSubspace(StateSet(e));
     n := Length(e!.transitions);
@@ -662,7 +661,7 @@ Fr.ISTRIANGULARVECTOR := ( function(e,prop)
         fi;
     od;
     return true;
-end);
+end;
 
 InstallMethod(IsSymmetricFRElement, "(FR) for a linear element",
         [IsLinearFRElement],
@@ -721,7 +720,7 @@ end);
 #O  VectorMachine
 #O  VectorElement
 ##
-Fr.VECTORCHECK := ( function(transitions,output,input)
+Fr.VECTORCHECK := function(transitions,output,input)
     local m, n, i, j;
     if input<>fail then
         MakeImmutable(input);
@@ -746,7 +745,7 @@ Fr.VECTORCHECK := ( function(transitions,output,input)
             ConvertToMatrixRep(j);
         od;
     od;
-end);
+end;
 
 InstallMethod(VectorMachineNC, "(FR) for lists of transitions and output",
         [IsFamily,IsTransitionTensor,IsVector],
@@ -909,7 +908,7 @@ InstallMethod(String, "(FR) vector element to string",
                    E!.transitions,", ", E!.output,", ",E!.input,x,")");
 end);
 
-Fr.VECTORDISPLAY := ( function(M)
+Fr.VECTORDISPLAY := function(M)
     local r, i, j, k, l, m, n, xlen, xprint, xrule, headlen, headrule, headblank, s;
     r := LeftActingDomain(M);
     n := Length(M!.transitions);
@@ -976,7 +975,7 @@ Fr.VECTORDISPLAY := ( function(M)
         Fr.APPEND(s,"\n");
     fi;
     return s;
-end);
+end;
 
 InstallMethod(DisplayString, "(FR) for a vector machine",
         [IsLinearFRMachine and IsVectorFRMachineRep],
@@ -992,9 +991,9 @@ InstallMethod(DisplayString, "(FR) for a vector element",
 #M AsVectorMachine
 #M AsVectorElement
 ##
-Fr.DELTA := ( function(x) if x then return 1; else return 0; fi; end);
+Fr.DELTA := function(x) if x then return 1; else return 0; fi; end;
 
-Fr.ASVECTORMACHINE := ( function(r,M)
+Fr.ASVECTORMACHINE := function(r,M)
     local id, V;
     id := IdentityMat(Size(StateSet(M)),r);
     V := VectorMachineNC(FRMFamily(r^Size(AlphabetOfFRObject(M))),
@@ -1002,7 +1001,7 @@ Fr.ASVECTORMACHINE := ( function(r,M)
                  Fr.CONSTANTVECTOR(StateSet(M),One(r)));
     SetCorrespondence(V,id);
     return V;
-end);
+end;
 
 InstallMethod(AsVectorMachine, "(FR) for a Mealy machine",
         [IsRing,IsMealyMachine and IsMealyMachineIntRep],
@@ -1036,7 +1035,7 @@ InstallMethod(AsLinearMachine, "(FR) for a Mealy machine",
         [IsRing,IsMealyMachine and IsMealyMachineIntRep],
         Fr.ASVECTORMACHINE);
 
-Fr.ASVECTORELEMENT := ( function(r,E)
+Fr.ASVECTORELEMENT := function(r,E)
     local id, V;
     id := IdentityMat(Size(StateSet(E)),r);
     V := Fr.VECTORMINIMIZE(FREFamily(r^Size(AlphabetOfFRObject(E))),r,
@@ -1044,7 +1043,7 @@ Fr.ASVECTORELEMENT := ( function(r,E)
                  Fr.CONSTANTVECTOR(StateSet(E),One(r)),
                  IdentityMat(Size(StateSet(E)),r)[1],0,true);
     return V;
-end);
+end;
 
 InstallMethod(AsVectorElement, "(FR) for a Mealy element",
         [IsRing,IsMealyElement and IsMealyMachineIntRep],
@@ -1162,7 +1161,7 @@ InstallMethod(ZeroOp, "(FR) for a vector element",
         E->Fr.VECTORZEROE(FamilyObj(E),Length(E!.transitions),
                 LeftActingDomain(E)));
 
-Fr.VECTORPLUS := ( function(M,N)
+Fr.VECTORPLUS := function(M,N)
     local i, j, t, x, zM, zN, transitions, output, input;
 
     if IsZero(M) then return N; fi;
@@ -1194,7 +1193,7 @@ Fr.VECTORPLUS := ( function(M,N)
     else
         return VectorMachineNC(FamilyObj(M),transitions,output);
     fi;
-end);
+end;
 
 InstallMethod(\+, "for two vector machines", IsIdenticalObj,
         [IsLinearFRMachine and IsVectorFRMachineRep,
@@ -1246,7 +1245,7 @@ InstallMethod(AdditiveInverseSameMutability, "for a vector element",
     return VectorElementNC(FamilyObj(E),E!.transitions,-E!.output,E!.input);
 end);
 
-Fr.VECTORTIMES := ( function(M,N)
+Fr.VECTORTIMES := function(M,N)
     local i, j, k, t, x, transitions, output, input;
 
     if Length(M!.output)=0 or Length(N!.output)=0 then
@@ -1273,7 +1272,7 @@ Fr.VECTORTIMES := ( function(M,N)
         x := VectorMachineNC(FamilyObj(M),transitions,output);
     fi;
     return x;
-end);
+end;
 
 InstallMethod(\*, "for two vector machines", IsIdenticalObj,
         [IsLinearFRMachine and IsVectorFRMachineRep,
@@ -1300,7 +1299,7 @@ InstallMethod(PthPowerImage, "for a vector element",
     if not IsPrime(p) then TryNextMethod(); fi;
     return LieObject(AssociativeObject(x)^p);
 end);
-
+           
 InstallMethod(PthPowerImage, "for a vector element and a number",
         [IsLinearFRElement and IsVectorFRMachineRep and IsJacobianElement, IsInt],
         function(x,n)
@@ -1309,7 +1308,7 @@ InstallMethod(PthPowerImage, "for a vector element and a number",
     if not IsPrime(p) then TryNextMethod(); fi;
     return LieObject(AssociativeObject(x)^(p^n));
 end);
-
+           
 InstallMethod(\*, "for a scalar and a vector element",
         [IsScalar,IsLinearFRElement and IsVectorFRMachineRep],
         function(x,E)
@@ -1448,9 +1447,9 @@ end);
 #!!! take limit states of vector machine
 #!!! multiply vector machine with generating machine
 #!!! minimize
-Fr.VECTORLIMITMACHINE := ( function(M)
+Fr.VECTORLIMITMACHINE := function(M)
     local V, W, i, j;
-
+    
     W := StateSet(M);
     repeat
         V := W;
@@ -1462,9 +1461,9 @@ Fr.VECTORLIMITMACHINE := ( function(M)
         od;
     until V=W;
     return VectorMachineNC(FamilyObj(M),Fr.MATRIX(M!.transitions,x->List(Basis(W),b->Coefficients(Basis(W),b*x))),Basis(W)*M!.output);
-end);
+end;
 
-Fr.LINEARLIMITSTATES := ( function(L)
+Fr.LINEARLIMITSTATES := function(L)
     local V, B, d, W, oldW, r;
 #!!!    V := Fr.LINEARSTATES(L);
     B := Basis(V);
@@ -1475,7 +1474,7 @@ Fr.LINEARLIMITSTATES := ( function(L)
         W := Subspace(W,Concatenation(Basis(W)*d));
     until oldW=W;
     return Subspace(V,Basis(W)*B);
-end);
+end;
 
 InstallMethod(LimitStates, "(FR) for a linear element",
         [IsLinearFRElement and IsFRElementStdRep],
@@ -1524,7 +1523,7 @@ InstallMethod(LimitFRMachine, "(FR) for a space of linear elements",
     return Fr.VECTORLIMITMACHINE(Sum(L,x->AsVectorMachine(UnderlyingFRMachine(x))));
 end);
 
-Fr.LINEARNUCLEUS := ( function(V)
+Fr.LINEARNUCLEUS := function(V)
     # V is a vector space of linear elements, e.g. state space of a machine
     local v, newv, oldv, x, gens;
     gens := Basis(V);
@@ -1545,7 +1544,7 @@ Fr.LINEARNUCLEUS := ( function(V)
         fi;
     od;
     return v;
-end);
+end;    
 #!!! disable
 
 InstallMethod(NucleusOfFRMachine, "(FR) for a linear machine",
@@ -1556,9 +1555,9 @@ InstallMethod(NucleusMachine, "(FR) for a linear machine",
         [IsLinearFRMachine],
         function(M)
     local l, oldl;
-
+    
     #!!! keep track of original generators, if they're linear elements
-
+    
     M := LimitFRMachine(Minimized(AsVectorMachine(M)));
     l := M;
     repeat

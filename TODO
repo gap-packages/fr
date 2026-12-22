@@ -48,7 +48,7 @@ linear, vector:
   * Minimize, nice vectors for algebra elements
   * extend / restrict scalars
   * "in" method
-
+  
 algebra:
   * test membership in an algebra
   * test nillity of algebra (akin to IsTorsion for groups)

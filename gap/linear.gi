@@ -15,7 +15,7 @@
 # apply a ring homomorphism to expr. here im is the list of images of
 # generators of a free algebra; expr is an element of the free algebra.
 # the last two entries in im are 0 and 1.
-Fr.SUBS := ( function(expr,im)
+Fr.SUBS := function(expr,im)
     local mapped, i, j, m, e, w, one;
 
     e := ExtRepOfObj(expr);
@@ -41,9 +41,9 @@ Fr.SUBS := ( function(expr,im)
         if mapped=fail then mapped := m; else mapped := mapped+m; fi;
     od;
     return mapped;
-end);
+end;
 
-Fr.AUGMENTATION := ( function(expr)
+Fr.AUGMENTATION := function(expr)
     local e;
 
     e := ExtRepOfObj(expr);
@@ -52,12 +52,12 @@ Fr.AUGMENTATION := ( function(expr)
     else
         return e[1];
     fi;
-end);
+end;
 
-Fr.ALGEBRAELEMENT := ( function(f,M,s)
+Fr.ALGEBRAELEMENT := function(f,M,s)
     return Objectify(NewType(f,IsLinearFRElement and IsFRElementStdRep),
                    [M,s]);
-end);
+end;
 
 ############################################################################
 ##
@@ -193,7 +193,7 @@ InstallMethod(Activities, "(FR) for a linear machine and a level",
     return result;
 end);
 
-Fr.LINEARSTATES := ( function(l)
+Fr.LINEARSTATES := function(l)
     local W, todo, x;
     todo := NewFIFO(l);
     W := VectorSpace(LeftActingDomain(l[1]),[],Zero(l[1]));
@@ -209,7 +209,7 @@ Fr.LINEARSTATES := ( function(l)
         fi;
     od;
     return W;
-end);
+end;
 
 InstallOtherMethod(State, "(FR) for a linear element and two vectors",
         [IsLinearFRElement and IsFRElementStdRep, IsVector, IsVector],
@@ -286,7 +286,7 @@ InstallMethod(AlgebraMachineNC, "(FR) for family, free, transitions, output",
     return M;
 end);
 
-Fr.PREPARESUBS := ( function(n,l)
+Fr.PREPARESUBS := function(n,l)
     if Length(l)<n then
         Error("Substitution list is too short -- should have at least ",n," elements\n");
     fi;
@@ -295,7 +295,7 @@ Fr.PREPARESUBS := ( function(n,l)
     if Length(l)<n+1 then l[n+1] := Zero(l[1]); fi;
     if Length(l)<n+2 then l[n+2] := One(l[1]); fi;
     return l;
-end);
+end;
 
 InstallMethod(AlgebraMachine, "(FR) for domain, free, transitions, output",
         [IsRing,IsFreeMagmaRing,IsTransitionTensor,IsVector],
@@ -447,7 +447,7 @@ InstallMethod(String, "(FR) Linear element to string",
                    E![1]!.output,", ",E![2],x,")");
 end);
 
-Fr.ALG2STRING := ( function(expr)
+Fr.ALG2STRING := function(expr)
     local i, j, m, e, w, map, mapped, one;
 
     e := ExtRepOfObj(expr);
@@ -490,7 +490,7 @@ Fr.ALG2STRING := ( function(expr)
         fi;
     od;
     return mapped;
-end);
+end;
 
 InstallMethod(DisplayString, "(FR) for a linear machine",
         [IsLinearFRMachine and IsAlgebraFRMachineRep],
@@ -558,7 +558,7 @@ end);
 #M AsAlgebraMachine
 #M AsAlgebraElement
 ##
-Fr.ASALGEBRAMACHINE := ( function(r,M)
+Fr.ASALGEBRAMACHINE := function(r,M)
     local s, f, g, inj, A, trans, out, zero, i, x;
     g := GeneratorsOfFRMachine(M);
     f := FreeAssociativeAlgebraWithOne(r,ElementsFamily(FamilyObj(M!.free))!.names);
@@ -581,7 +581,7 @@ Fr.ASALGEBRAMACHINE := ( function(r,M)
     A := AlgebraMachineNC(FRMFamily(r^Size(AlphabetOfFRObject(M))),f,trans,out);
     SetCorrespondence(A,inj);
     return A;
-end);
+end;
 
 InstallMethod(AsAlgebraMachine, "(FR) for a semigroup FR machine",
         [IsRing,IsSemigroupFRMachine],
@@ -616,7 +616,7 @@ InstallMethod(AsLinearMachine, "(FR) for an FR machine",
         [IsRing,IsFRMachine],
         AsAlgebraMachine);
 
-Fr.VECTOR2ALGEBRA := ( function(fam,M)
+Fr.VECTOR2ALGEBRA := function(fam,M)
     local i, f, g, N, trans, out;
     f := FreeAssociativeAlgebraWithOne(LeftActingDomain(M),Length(M!.output));
     g := GeneratorsOfAlgebraWithOne(f);
@@ -632,7 +632,7 @@ Fr.VECTOR2ALGEBRA := ( function(fam,M)
     N := AlgebraMachineNC(fam,f,trans,out);
     SetCorrespondence(N,g);
     return N;
-end);
+end;
 
 InstallMethod(AsAlgebraMachine, "(FR) for a vector machine",
         [IsLinearFRMachine and IsVectorFRMachineRep],
@@ -669,11 +669,11 @@ InstallMethod(AsVectorMachine, "(FR) for a linear machine",
         [IsLinearFRMachine],
         X->X);
 
-Fr.ASALGEBRAELEMENT := ( function(r,E)
+Fr.ASALGEBRAELEMENT := function(r,E)
     local A;
     A := Fr.ASALGEBRAMACHINE(r,E![1]);
     return FRElement(A,E![2]^Correspondence(A));
-end);
+end;
 
 InstallMethod(AsAlgebraElement, "(FR) for a semigroup FR element",
         [IsRing,IsSemigroupFRElement],
@@ -923,7 +923,7 @@ InstallMethod(PthPowerImage, "for a linear element",
     if not IsPrime(p) then TryNextMethod(); fi;
     return Fr.ALGEBRAELEMENT(FamilyObj(x),x![1],x![2]^p);
 end);
-
+           
 InstallMethod(PthPowerImage, "for a linear element and a number",
         [IsLinearFRElement and IsFRElementStdRep and IsJacobianElement,IsInt],
         function(x,n)
@@ -1080,9 +1080,9 @@ if IsPackageMarkedForLoading("gbnp","") then
 
 ReadPackage("FR","gap/linear-gbnp.gi");
 
-else
+else    
 
-Fr.ALGEBRAISZERO := ( function(M,x)
+Fr.ALGEBRAISZERO := function(M,x)
     local zero, todo, i;
 
     zero := Subspace(M!.free,[]);
@@ -1096,7 +1096,7 @@ Fr.ALGEBRAISZERO := ( function(M,x)
         fi;
     od;
     return true;
-end);
+end;
 
 fi;
 

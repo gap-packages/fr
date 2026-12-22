@@ -11,7 +11,7 @@
 ##
 #############################################################################
 ##
-Fr.EXTENDPERIODICLIST := ( function(l,i)
+Fr.EXTENDPERIODICLIST := function(l,i)
     local x;
     if l![2]=[] then return fail; fi;
     while Length(l![1])<i-Length(l![2]) do
@@ -24,7 +24,7 @@ Fr.EXTENDPERIODICLIST := ( function(l,i)
         Append(l![2],x);
     fi;
     return true;
-end);
+end;
 
 InstallMethod(PeriodicList, "for a list",
         [IsList],
@@ -841,7 +841,7 @@ InstallOtherMethod(PositionProperty, "(FR) for a FIFO and a function",
         function(iter,f)
     return PositionProperty(iter,f,0);
 end);
-
+  
 InstallMethod(ForAllOp, "for a FIFO",
         [IsFIFO,IsFunction],
         function(l,p)

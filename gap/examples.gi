@@ -11,7 +11,7 @@
 ##
 #############################################################################
 
-Fr.SETGENERATORNAMES := ( function(G,n)
+Fr.SETGENERATORNAMES := function(G,n)
     local i;
     for i in [1..Length(n)] do
         if IsGroup(G) then
@@ -22,9 +22,9 @@ Fr.SETGENERATORNAMES := ( function(G,n)
             SetName(GeneratorsOfSemigroup(G)[i],n[i]);
         fi;
     od;
-end);
+end;
 
-Fr.LPGROUPIMAGE := ( function(G,F,Ggens,Fgens,Sgens,Scoord)
+Fr.LPGROUPIMAGE := function(G,F,Ggens,Fgens,Sgens,Scoord)
     local knows, Gtop, Ftop, Ptop, init, recur, bootstrap;
 
     bootstrap := true;
@@ -101,15 +101,15 @@ Fr.LPGROUPIMAGE := ( function(G,F,Ggens,Fgens,Sgens,Scoord)
             fi;
         od;
         bootstrap := false;
-    end;
+    end;	
 
     return function(g)
         if bootstrap then init(); fi;
         return recur(g,NewDictionary(g,false));
     end;
-end);
+end;
 
-Fr.LPGROUPPREIMAGE := ( function(Fgens,Sgens,Ggens,depth,Scoord)
+Fr.LPGROUPPREIMAGE := function(Fgens,Sgens,Ggens,depth,Scoord)
     local Sletter;
 
     Sletter := Length(Ggens)+1;
@@ -155,7 +155,7 @@ Fr.LPGROUPPREIMAGE := ( function(Fgens,Sgens,Ggens,depth,Scoord)
     else
         return w->Fr.MAPPEDWORD(w,Ggens);
     fi;
-end);
+end;
 
 #############################################################################
 ##
@@ -332,8 +332,8 @@ CallFuncList(function(a,b,c,d)
     x := Comm(a,b);
     SetBranchingSubgroup(GrigorchukGroup,Group(x,x^c,x^(c*a)));
 end, GeneratorsOfGroup(GrigorchukGroup));
-
-Fr.ITERATEMAP := ( function(s,n,w)
+        
+Fr.ITERATEMAP := function(s,n,w)
     local r, i;
     r := [w];
     for i in [1..n] do
@@ -341,9 +341,9 @@ Fr.ITERATEMAP := ( function(s,n,w)
         Add(r,w);
     od;
     return r;
-end);
+end;
 
-Fr.GRIGP_IMAGE := ( function(nuke,nukeimg,Fgens,Sgens,tau,reduce)
+Fr.GRIGP_IMAGE := function(nuke,nukeimg,Fgens,Sgens,tau,reduce)
     local image, knows, i;
     knows := NewDictionary(nuke[1],true);
     for i in [1..Length(nuke)] do
@@ -376,7 +376,7 @@ Fr.GRIGP_IMAGE := ( function(nuke,nukeimg,Fgens,Sgens,tau,reduce)
         end;
         return recur(g);
     end;
-end);
+end;
 
 SetFRGroupPreImageData(GrigorchukGroup, function(depth)
     local tau, reduce, creator, nuke, nukeimg, Fgens, Sgens, Ggens,
@@ -831,7 +831,7 @@ InstallGlobalFunction(GuptaSidkiGroups, function(n)
     return G;
 end);
 
-Fr.GUPTASIDKIGROUPIMAGE := ( function(g,f,Ggens,Fgens,Sgens,Scoord)
+Fr.GUPTASIDKIGROUPIMAGE := function(g,f,Ggens,Fgens,Sgens,Scoord)
     local nuke, knows, x, y, Gtop, Ftop, Ptop, GENREDUCE;
 
     nuke := NucleusOfFRSemigroup(g);
@@ -898,9 +898,9 @@ Fr.GUPTASIDKIGROUPIMAGE := ( function(g,f,Ggens,Fgens,Sgens,Scoord)
         end;
         return recur(g);
     end;
-end);
+end;
 
-Fr.GUPTASIDKIFRDATA := ( function(G,p,depth,fullgroup)
+Fr.GUPTASIDKIFRDATA := function(G,p,depth,fullgroup)
     local F, rels, rels0, sigma, a, t, tt, Fgens, Ggens, Sgens, creator,
           i, j, k, l, e, image;
 
@@ -970,7 +970,7 @@ Fr.GUPTASIDKIFRDATA := ( function(G,p,depth,fullgroup)
     else
         return rec(F:=F);
     fi;
-end);
+end;
 
 InstallGlobalFunction(GeneralizedGuptaSidkiGroups, function(p)
     local P, G, a, t;
@@ -1166,14 +1166,14 @@ InstallGlobalFunction(HanoiGroup, function(k)
     if k=3 then
         SetFRGroupPreImageData(G,function(depth)
             local F, Fgens, Ggens, Sgens, a, b, c, d, e, f, g, h, i, tau, rels;
-
+            
             if depth=infinity then
                 F := FreeGroup("a","b","c","tau");
                 tau := F.4;
             else
                 F := FreeGroup("a","b","c");
             fi;
-
+            
             a := F.1; b := F.2; c := F.3;
             d := Comm(a,b); e := Comm(b,c); f := Comm(c,a);
             g := d^c; h := e^a; i := f^b;
@@ -1357,7 +1357,7 @@ end);
 #E BinaryKneadingGroup
 #E BasilicaGroup
 ##
-Fr.BINARYKNEADINGMACHINE := ( function(arg)
+Fr.BINARYKNEADINGMACHINE := function(arg)
     local dbl, i, s, G, M, gen, act, h0, h1, k, n, ksym, transition, output, name, kseq, preperiod, period;
 
     if arg=[] then arg := ["*"]; fi;
@@ -1510,9 +1510,9 @@ Fr.BINARYKNEADINGMACHINE := ( function(arg)
     SetKneadingSequence(M,PeriodicList(kseq[1],kseq[2]));
     Append(name,")");
     return [M,G,name];
-end);
+end;
 
-Fr.PERIODICBKG_PREIMAGE := ( function(G,depth)
+Fr.PERIODICBKG_PREIMAGE := function(G,depth)
     local a, s, t, kseq, i, j, n, d, epsilon, F, r, tau, image, knows,
           nuke, nukeimg, Ggens, Fgens, Sgens, preimage, makeSgens;
     kseq := KneadingSequence(G);
@@ -1712,9 +1712,9 @@ Fr.PERIODICBKG_PREIMAGE := ( function(G,depth)
         preimage := w->MappedWord(w,Fgens,Ggens);
     fi;
     return rec(F:=F, image:=image, preimage:=preimage, reduce:=w->w);
-end);
+end;
 
-Fr.PREPERIODICBKG_PREIMAGE := ( function(G,depth)
+Fr.PREPERIODICBKG_PREIMAGE := function(G,depth)
     local kseq, k, n, d, a, b, i, j, rel, sigma, t, w,
           glob_t, glob_s, glob_m, glob_u,
           makeSgens, image, knows, preimage, dihedralimage, reduce, tau,
@@ -2089,7 +2089,7 @@ Fr.PREPERIODICBKG_PREIMAGE := ( function(G,depth)
         preimage := w->MappedWord(w,Fgens,Ggens);
     fi;
     return rec(F:=F, image:=image, preimage:=preimage, reduce:=reduce);
-end);
+end;
 
 InstallGlobalFunction(BinaryKneadingMachine, function(arg)
     local t;
@@ -2149,7 +2149,7 @@ Fr.SETGENERATORNAMES(I4Monoid,["s","f"]);
 #
 InstallGlobalFunction(PSZAlgebra, function(arg)
     local p, t, u, i, k, m;
-
+    
     while Length(arg)=0 or Length(arg)>2 do
         Error("PSZAlgebra: need 1 or 2 arguments");
     od;
@@ -2172,25 +2172,25 @@ InstallGlobalFunction(PSZAlgebra, function(arg)
     else
         m := 2;
     fi;
-
+    
     u := NullMat(m+1,m+1,k);
     t := Fr.MATRIX(IdentityMat(p,k),i->u);
-
+    
     u := NullMat(m+1,m+1,k);
     for i in [1..m-1] do
         u[i+1][i] := One(k);
     od;
     u[m+1][m+1] := One(k);
     for i in [1..p] do t[i][i] := u; od;
-
+    
     u := NullMat(m+1,m+1,k);
     u[1][m+1] := One(k);
     for i in [1..p-1] do t[i+1][i] := u; od;
-
+    
     u := NullMat(m+1,m+1,k);
     u[m][m] := -One(k);
     t[1][p] := u;
-
+    
     u := ListWithIdenticalEntries(m+1,Zero(k)); u[m+1] := One(k);
     t := SCAlgebraWithOne(VectorMachine(k,t,u));
     SetName(t,Concatenation("PSZAlgebra(",String(k),",",String(m),")"));
@@ -2202,7 +2202,7 @@ InstallGlobalFunction(PSZAlgebra, function(arg)
         od;
     fi;
     SetName(t.2,"v");
-
+    
     for i in [1..m] do
         SetDegreeOfHomogeneousElement(t.(i),IdentityMat(m)[i]);
     od;
@@ -2213,7 +2213,7 @@ InstallGlobalFunction(PSZAlgebra, function(arg)
     AddDictionary(t!.components,Zero(Integers^m),i);
     SetGrading(t,rec(source := Integers^m, hom_components := function(arg)
         local i, j, v;
-
+        
         while not arg in Grading(t).source do
             Error("Grading degree ",arg," must belong to ",Grading(t).source);
         od;

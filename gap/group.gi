@@ -292,7 +292,7 @@ end;
 
 # the next method is also there to cache an attribute giving the data required
 # to express group elements as words.
-if Fr.locals.nql then
+if Fr.nql then
     InstallMethod(FRGroupImageData, "(FR) for a FR group with preimage data",
             [IsFRGroup and HasFRGroupPreImageData],
             G->FRGroupPreImageData(G)(-1));
@@ -486,7 +486,7 @@ Fr.FILTERORDER := [IsFRObject, IsFinitaryFRElement, IsBoundedFRElement, IsPolyno
 # value IsFRObject means a group for which the exact category of elements is
 # not known; it really stands for "unspecified subgroup of FullSCGroup"
 
-Fr.FULLGETDATA := ( function(arglist,
+Fr.FULLGETDATA := function(arglist,
         cat, Iscat, IsFRcat, GeneratorsOfcat, AscatFRElement,
         makevertex, stype)
     local a, G, rep, alphabet, i, x, name, filter, depth, vertex, o, onerep;
@@ -632,7 +632,7 @@ Fr.FULLGETDATA := ( function(arglist,
     SetFullSCFilter(G,filter);
     SetName(G,name);
     return G;
-end);
+end;
 
 InstallGlobalFunction(FullSCGroup, # "(FR) full tree automorphism group",
         function(arg)
@@ -704,7 +704,7 @@ end);
 #M  Random
 #M  Pseudorandom
 ##
-Fr.RANDOMFINITARY := ( function(G,d)
+Fr.RANDOMFINITARY := function(G,d)
     local i, a, t, transitions, output;
     if d=0 then return One(G); fi;
     transitions := [];
@@ -722,9 +722,9 @@ Fr.RANDOMFINITARY := ( function(G,d)
         Add(transitions,List(AlphabetOfFRSemigroup(G),a->Length(output)));
     od;
     return MealyElement(transitions,output,1);
-end);
+end;
 
-Fr.RANDOMBOUNDED := ( function(G)
+Fr.RANDOMBOUNDED := function(G)
     local E, F, M, s, n, i, j;
     if IsTrivial(G) then
         return One(G);
@@ -741,9 +741,9 @@ Fr.RANDOMBOUNDED := ( function(G)
         F := F*FRElement(E,1);
     od;
     return F;
-end);
+end;
 
-Fr.RANDOMPOLYNOMIALGROWTH := ( function(G)
+Fr.RANDOMPOLYNOMIALGROWTH := function(G)
     local E, F, i, j, one, n, p;
 #    F := Fr.RANDOMBOUNDED(G);
     for i in [0..5] do
@@ -761,7 +761,7 @@ Fr.RANDOMPOLYNOMIALGROWTH := ( function(G)
         F := F*E;
     od;
     return F;
-end);
+end;
 
 InstallMethodWithRandomSource(Random, "for a random source and a full SC Group",
         [IsRandomSource, IsFRSemigroup and HasFullSCData],
@@ -789,7 +789,7 @@ InstallMethodWithRandomSource(Random, "for a random source and a full SC Group",
     fi;
 end);
 
-Fr.INITPSEUDORANDOM := ( function(g, len, scramble)
+Fr.INITPSEUDORANDOM := function(g, len, scramble)
     local gens, seed, i;
     gens := GeneratorsOfSemigroup(g);
     if 0 = Length(gens) then
@@ -805,9 +805,9 @@ Fr.INITPSEUDORANDOM := ( function(g, len, scramble)
     for i in [1..scramble] do
         PseudoRandom(g);
     od;
-end);
+end;
 
-Fr.PSEUDORANDOM := ( function (g)
+Fr.PSEUDORANDOM := function (g)
     local seed, i, j;
     if not HasPseudoRandomSeed(g) then
         i := Length( GeneratorsOfSemigroup(g) );
@@ -827,7 +827,7 @@ Fr.PSEUDORANDOM := ( function (g)
         seed[1][j] := seed[1][j] * seed[1][i];
     fi;
     return seed[1][j];
-end);
+end;
 
 InstallMethod(PseudoRandom, "(FR) for an FR group",
         [IsFRSemigroup],
@@ -991,11 +991,11 @@ InstallOtherMethod(RepresentativeActionOp, "(FR) for an FR element and an FR gro
     Fr.SEARCH.INIT(G);
     while true do
         b := Fr.SEARCH.CONJUGATE_WITNESS(G,g,h);
-        if b<>fail then
-        	if b=false
-        		then return fail;
-        	else
-        		return b;
+        if b<>fail then 
+        	if b=false 
+        		then return fail; 
+        	else 
+        		return b; 
         	fi;
         fi;
         while Fr.SEARCH.EXTEND(G)=fail do
@@ -1005,7 +1005,7 @@ InstallOtherMethod(RepresentativeActionOp, "(FR) for an FR element and an FR gro
     od;
 end);
 
-Fr.EDGESTABILIZER := ( function(G)
+Fr.EDGESTABILIZER := function(G)
     # returns the stabilizer of an edge in the tree; i.e.
     # computes the action on the second level, and takes the stabilizer of a subtree and at the root.
     local i, a, s;
@@ -1018,9 +1018,9 @@ Fr.EDGESTABILIZER := ( function(G)
     # the following method is too slow
     #s := Stabilizer(s,List(AlphabetOfFRSemigroup(G),i->(i-1)*Size(AlphabetOfFRSemigroup(G))+AlphabetOfFRSemigroup(G)),OnTuplesSets);
     return s;
-end);
-
-Fr.ISFINITE_THOMPSONWIELANDT := ( function(G)
+end;
+    
+Fr.ISFINITE_THOMPSONWIELANDT := function(G)
     # returns 'true' if G is finite, 'false' if not, 'fail' otherwise
     #
     # Thompson-Wielandt's theorem says that G is infinite if the stabilizer of a vertex is primitive
@@ -1036,16 +1036,16 @@ Fr.ISFINITE_THOMPSONWIELANDT := ( function(G)
         fi;
     fi;
     return fail;
-end);
+end;
 
-Fr.ISFINITE_MINIMIZEDUAL := ( function(G)
+Fr.ISFINITE_MINIMIZEDUAL := function(G)
     # keep taking dual and minimizing, ask whether we get the trivial machine
     local gens, m, oldm;
-
+    
     if not HasGeneratorsOfGroup(G) then
         return fail;
     fi;
-
+    
     gens := GeneratorsOfGroup(G);
     if ForAll(gens,HasIsFiniteStateFRElement) and ForAll(gens,IsFiniteStateFRElement) then
         m := Sum(List(gens,UnderlyingFRMachine));
@@ -1059,7 +1059,7 @@ Fr.ISFINITE_MINIMIZEDUAL := ( function(G)
         fi;
     fi;
     return fail;
-end);
+end;
 
 InstallMethod(IsFinite, "(FR) for an FR group",
         [IsFRGroup],
@@ -1069,7 +1069,7 @@ InstallMethod(IsFinite, "(FR) for an FR group",
     if IsFinitaryFRSemigroup(G) then
         return true;
     fi;
-
+    
     b := Fr.ISFINITE_MINIMIZEDUAL(G);
     if b<>fail then
         return b;
@@ -1079,15 +1079,15 @@ InstallMethod(IsFinite, "(FR) for an FR group",
     if b<>fail then
         return b;
     fi;
-
+    
     if IsLevelTransitiveFRGroup(G) then
         return false;
     fi;
-
+    
     TryNextMethod();
 end);
 
-Fr.SIZE := ( function(G,testorder)
+Fr.SIZE := function(G,testorder)
     local n, g, iter;
     iter := Iterator(G);
     n := 0;
@@ -1100,7 +1100,7 @@ Fr.SIZE := ( function(G,testorder)
         fi;
     od;
     return n;
-end);
+end;
 
 InstallMethod(IsTrivial, "(FR) for an FR semigroup",
         [IsFRSemigroup],
@@ -1298,7 +1298,7 @@ end);
 ##
 #M View
 ##
-Fr.VIEWFRGROUP := ( function(G,gens,name)
+Fr.VIEWFRGROUP := function(G,gens,name)
     local n, s;
     s := "<";
     if HasIsStateClosed(G) then
@@ -1334,7 +1334,7 @@ Fr.VIEWFRGROUP := ( function(G,gens,name)
     if HasSize(G) then Fr.APPEND(s,", of size ",Size(G)); fi;
     Append(s,">");
     return s;
-end);
+end;
 
 InstallMethod(ViewString, "(FR) for an FR group",
         [IsFRGroup and IsFinitelyGeneratedGroup],
@@ -1466,7 +1466,7 @@ InstallMethod(EpimorphismPermGroup, "(FR) for a full FR group and a level",
     return q;
 end);
 
-Fr.PERMTRANS2COLL := ( function(l)
+Fr.PERMTRANS2COLL := function(l)
     local i;
     if IsCollection(l) then
         return l;
@@ -1476,9 +1476,9 @@ Fr.PERMTRANS2COLL := ( function(l)
         od;
         return l;
     fi;
-end);
+end;
 
-Fr.TRANSMONOID := ( function(g,n,gens,filt,fullconstr,mconstr,constr,subconstr,activity)
+Fr.TRANSMONOID := function(g,n,gens,filt,fullconstr,mconstr,constr,subconstr,activity)
     local s;
     if ForAny(filt,x->x(g)) then
         s := gens(g);
@@ -1491,7 +1491,7 @@ Fr.TRANSMONOID := ( function(g,n,gens,filt,fullconstr,mconstr,constr,subconstr,a
         return subconstr(mconstr(constr([1..Size(AlphabetOfFRSemigroup(g))^n])),[]);
     fi;
     return mconstr(Fr.PERMTRANS2COLL(List(s,x->activity(x,n))));
-end);
+end;
 
 InstallMethod(TransformationMonoid, "(FR) for a f.g. FR monoid and a level",
         [IsFRMonoid, IsInt],
@@ -1575,10 +1575,10 @@ InstallMethod(NucleusMachine, "(FR) for an FR semigroup",
         [IsFRSemigroup],
         G->AsMealyMachine(NucleusOfFRSemigroup(G)));
 
-Fr.ADJACENCYBASESWITHONE := (
+Fr.ADJACENCYBASESWITHONE :=
         function(nuke)
     local seen, i, j, a, len, u, bases, basepos, machine, skip, addelt;
-
+    
     addelt := function(new)
         local i;
         i := 1;
@@ -1595,10 +1595,10 @@ Fr.ADJACENCYBASESWITHONE := (
         Add(bases,new);
         return true;
     end;
-
+    
     nuke := Set(nuke);
     machine := AsMealyMachine(nuke);
-
+    
     seen := [[[1..Length(nuke)],[],false]];
     bases := [];
     len := 1;
@@ -1624,7 +1624,7 @@ Fr.ADJACENCYBASESWITHONE := (
         od;
         len := len+1;
     od;
-
+    
     basepos := 1;
     while basepos <= Length(bases) do
         for i in AlphabetOfFRObject(machine) do
@@ -1633,7 +1633,7 @@ Fr.ADJACENCYBASESWITHONE := (
         basepos := basepos+1;
     od;
     return [bases,nuke,List(bases,x->nuke{x})];
-end);
+end;
 
 InstallMethod(AdjacencyBasesWithOne, "(FR) for a nucleus",
         [IsFRElementCollection],
@@ -1643,14 +1643,14 @@ InstallMethod(AdjacencyBasesWithOne, "(FR) for an FR semigroup",
         [IsFRSemigroup],
         G->Fr.ADJACENCYBASESWITHONE(NucleusOfFRSemigroup(G))[3]);
 
-Fr.ADJACENCYPOSET := (
+Fr.ADJACENCYPOSET :=
         function(nuke)
     local b, c, x, y, elements, oldelements, rel, bases, dom;
-
+    
     bases := Fr.ADJACENCYBASESWITHONE(nuke);
     nuke := bases[2];
     bases := bases[1];
-
+    
     elements := [];
     for b in bases do
 #        for x in b do # that would be to include adjacent tiles in the relation
@@ -1671,7 +1671,7 @@ Fr.ADJACENCYPOSET := (
         if IsSubset(b,c) then Add(rel,DirectProductElement([nuke{b},nuke{c}])); fi;
     od; od;
     return BinaryRelationByElements(dom,rel);
-end);
+end;
 
 InstallMethod(AdjacencyPoset, "(FR) for a nucleus",
         [IsFRElementCollection],
@@ -1686,12 +1686,12 @@ InstallMethod(AdjacencyPoset, "(FR) for an FR semigroup",
 ##
 #M  Degree
 ##
-Fr.FILTERCOMPARE := ( function(G,filter)
+Fr.FILTERCOMPARE := function(G,filter)
     if FullSCFilter(G)=IsFRObject then
         TryNextMethod();
     fi;
     return Position(Fr.FILTERORDER,FullSCFilter(G))<=Position(Fr.FILTERORDER,filter);
-end);
+end;
 
 InstallMethod(DegreeOfFRSemigroup, "(FR) for a self-similar semigroup",
         [IsFRSemigroup],
@@ -1811,7 +1811,7 @@ InstallMethod(IsSQUniversal, "(FR) for an amenable group",
     TryNextMethod();
 end);
 
-Fr.TORSIONSTATES := ( function(g)
+Fr.TORSIONSTATES := function(g)
     local s, todo, i, j, x, y;
     todo := [g];
     i := 1;
@@ -1829,9 +1829,9 @@ Fr.TORSIONSTATES := ( function(g)
         i := i+1;
     od;
     return todo;
-end);
+end;
 
-Fr.TORSIONLIMITSTATES := ( function(L)
+Fr.TORSIONLIMITSTATES := function(L)
     local s, d, dd, S, oldS, i, x;
     s := [];
     for i in L do
@@ -1854,9 +1854,9 @@ Fr.TORSIONLIMITSTATES := ( function(L)
         S := Union(d{S});
     until oldS=S;
     return Set(s{S});
-end);
+end;
 
-Fr.TORSIONNUCLEUS := ( function(G)
+Fr.TORSIONNUCLEUS := function(G)
     local s, olds, news, gens, i, j;
 
     gens := Set(GeneratorsOfSemigroup(G));
@@ -1874,7 +1874,7 @@ Fr.TORSIONNUCLEUS := ( function(G)
         Info(InfoFR, 2, "TorsionNucleus: The nucleus contains at least ",s);
     until olds=s;
     return s;
-end);
+end;
 
 InstallTrueMethod(IsTorsionGroup, IsGroup and IsFinite);
 
@@ -1931,7 +1931,7 @@ InstallMethod(IsAmenableGroup, [IsFreeGroup],
 #F  FRSemigroup
 #F  FRMonoid
 ##
-Fr.STRING_ATOM2GAP := ( function(s)
+Fr.STRING_ATOM2GAP := function(s)
     local stream, result;
     stream := "return ";
     Append(stream,s);
@@ -1940,11 +1940,11 @@ Fr.STRING_ATOM2GAP := ( function(s)
     result := ReadAsFunction(stream)();
     CloseStream(stream);
     return result;
-end);
+end;
 # gens: list of strings corresponding to generator names
 # imgs: a list of the same length as gens
 # w: a string containing an expression in terms of the generators names in `gens`
-Fr.STRING_WORD2GAP := ( function(gens,imgs,w)
+Fr.STRING_WORD2GAP := function(gens,imgs,w)
     local s, f, i, argname;
     # generate an identifier that is definitely not in gens by making it
     # longer than any element of gens
@@ -1965,8 +1965,8 @@ Fr.STRING_WORD2GAP := ( function(gens,imgs,w)
     f := EvalString(s);
     # ... and evaluate it at the given input
     return f(imgs);
-end);
-Fr.STRING_TRANSFORMATION2GAP := ( function(t,data)
+end;
+Fr.STRING_TRANSFORMATION2GAP := function(t,data)
     local p;
     p := Fr.STRING_ATOM2GAP(t);
     if IsPerm(p) then
@@ -1976,16 +1976,16 @@ Fr.STRING_TRANSFORMATION2GAP := ( function(t,data)
     fi;
     data.degree := Maximum(data.degree,Length(p),MaximumList(p,0));
     return p;
-end);
-Fr.STRING_GROUP := ( function(freecreator, s_generator, creator, args)
+end;
+Fr.STRING_GROUP := function(freecreator, s_generator, creator, args)
     local temp, i, gens, states, action, mgens, data, category, machine, group;
-
+    
     if not IsString(args[Length(args)]) then
         category := Remove(args);
     else
         category := IsFRObject;
     fi;
-
+    
     if args=[] or not ForAll(args,IsString) then
         Error("<arg> should be a non-empty sequence of strings\n");
     fi;
@@ -2031,7 +2031,7 @@ Fr.STRING_GROUP := ( function(freecreator, s_generator, creator, args)
             Error("<arg> should have the form g=<...\n");
         fi;
     od;
-
+    
     for i in action do
         for temp in [1..data.degree] do
             if not IsBound(i[temp]) then
@@ -2072,7 +2072,7 @@ Fr.STRING_GROUP := ( function(freecreator, s_generator, creator, args)
     SetUnderlyingFRMachine(group,machine);
     SetIsStateClosed(group,true);
     return group;
-end);
+end;
 
 InstallGlobalFunction(FRGroup,
         function(arg)
@@ -2212,7 +2212,7 @@ end);
 #F  IsomorphismFRGroup( <arg> )
 #F  IsomorphismMealyGroup( <arg> )
 ##
-Fr.ISOMORPHICFRGENS := ( function(g,iso)
+Fr.ISOMORPHICFRGENS := function(g,iso)
     local m, e, i, f, gens;
 
     m := fail;
@@ -2241,7 +2241,7 @@ Fr.ISOMORPHICFRGENS := ( function(g,iso)
     od;
     m := Minimized(m);
     return [m,List(gens,g->FRElement(m,InitialState(g)^Correspondence(m)))];
-end);
+end;
 
 InstallMethod(FRMachineFRGroup, "(FR) for a state-closed group",
         [IsFRGroup],
@@ -2301,7 +2301,7 @@ InstallMethod(IsomorphismFRSemigroup, "(FR) for a self-similar semigroup",
                    Semigroup(Fr.ISOMORPHICFRGENS(GeneratorsOfSemigroup(G),AsSemigroupFRElement)[2]),AsSemigroupFRElement);
 end);
 
-Fr.ISOMORPHISMMEALYXXX := ( function(G,gens,cons)
+Fr.ISOMORPHISMMEALYXXX := function(G,gens,cons)
     local H, Hgens, m, states, g;
     states := [];
     Hgens := ShallowCopy(gens(G));
@@ -2322,7 +2322,7 @@ Fr.ISOMORPHISMMEALYXXX := ( function(G,gens,cons)
     od;
     H := cons(Hgens);
     return MagmaHomomorphismByImagesNC(G,H,gens(H));
-end);
+end;
 
 InstallMethod(IsomorphismMealyGroup, "(FR) for a self-similar group",
         [IsFRGroup],
@@ -2769,7 +2769,7 @@ end);
 InstallMethod(BranchStructure, [IsFRGroup and HasFullSCData],
         function(G)
     local X, Q;
-
+    
     X := AlphabetOfFRSemigroup(G);
     Q := TopVertexTransformations(G);
     return rec(group := TrivialSubgroup(Q),
@@ -2783,9 +2783,9 @@ end);
 InstallMethod(BranchStructure, [IsFRGroup],
         function(G)
     local pi, K, Q, W, S, SS, g, d, set, i;
-
+    
     K := BranchingSubgroup(G);
-
+    
     # a shortcut in case it's difficult to compute coset actions
     if false and HasHasCongruenceProperty(G) and HasCongruenceProperty(G) then
         d := 1;
@@ -2819,7 +2819,7 @@ end);
 
 #############################################################################
 
-Fr.ASSIGNGENERATORVARIABLES := ( function(gens)
+Fr.ASSIGNGENERATORVARIABLES := function(gens)
     local names, i;
     if ForAny(gens,g->HasName(g) or not IsMealyElement(g)) then
         names := [];
@@ -2847,7 +2847,7 @@ Fr.ASSIGNGENERATORVARIABLES := ( function(gens)
         ASS_GVAR(names[i], gens[i]);
     fi; od;
     Info(InfoWarning + InfoGlobal, 1, "Assigned the global variables ", names);
-end);
+end;
 
 InstallMethod(AssignGeneratorVariables, "(FR) for an FR group",
         [IsFRGroup],
@@ -3115,7 +3115,7 @@ InstallMethod(EpimorphismGermGroup, "(FR) for a group",
     return GroupHomomorphismByFunction(G,data.group,x->GermValue(x,data));
 end);
 
-Fr.HOMOMORPHISMGERMPERMGROUP := ( function(G,data,n)
+Fr.HOMOMORPHISMGERMPERMGROUP := function(G,data,n)
     local l, e0, e1, Q;
 
     l := Length(AlphabetOfFRSemigroup(G))^n;
@@ -3128,9 +3128,9 @@ Fr.HOMOMORPHISMGERMPERMGROUP := ( function(G,data,n)
         x := PermList(d[2]);
         return Product([1..l],i->GermValue(d[1][i],data)^e0[i])*PermList(d[2])^e1;
     end);
-end);
+end;
 
-Fr.HOMOMORPHISMGERMPCGROUP := ( function(G,data,n)
+Fr.HOMOMORPHISMGERMPCGROUP := function(G,data,n)
     local pcpP, pcpG, Q, pcpQ, l, i;
 
     l := Length(AlphabetOfFRSemigroup(G))^n;
@@ -3155,9 +3155,9 @@ Fr.HOMOMORPHISMGERMPCGROUP := ( function(G,data,n)
         od;
         return PcElementByExponentsNC(pcpQ,e);
     end);
-end);
+end;
 
-Fr.HOMOMORPHISMGERMPCPGROUP := ( function(G,data,n)
+Fr.HOMOMORPHISMGERMPCPGROUP := function(G,data,n)
     local pcpP, pcpG, Q, pcpQ, l, i;
 
     l := Length(AlphabetOfFRSemigroup(G))^n;
@@ -3182,9 +3182,9 @@ Fr.HOMOMORPHISMGERMPCPGROUP := ( function(G,data,n)
         od;
         return PcpElementByExponentsNC(pcpQ,e);
     end);
-end);
+end;
 
-Fr.DIRECTPRODUCT := ( function( list )
+Fr.DIRECTPRODUCT := function( list )
     local len, D, F, G, pcgsG, gensF, s, h, i, j, t,
           info, first, coll, orders, exp;
 
@@ -3243,7 +3243,7 @@ Fr.DIRECTPRODUCT := ( function( list )
                  projections := [] );
     SetDirectProductInfo( D, info );
     return D;
-end);
+end;
 
 InstallMethod(EpimorphismGermGroup, "(FR) for a group and a level",
         [IsFRGroup, IsInt],

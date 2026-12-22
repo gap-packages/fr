@@ -116,7 +116,7 @@ DeclareAttribute("IsLevelTransitive", IsFRElement);
 DeclareAttribute("IsLevelTransitive", IsFRGroup);
 InstallMethod(IsLevelTransitive, [IsFRGroup], IsLevelTransitiveFRGroup);
 InstallMethod(IsLevelTransitive, [IsFRElement], IsLevelTransitiveFRElement);
-
+        
 while not IsEmpty(Fr.POSTHOOK) do Remove(Fr.POSTHOOK)(); od;
 Unbind(Fr.POSTHOOK);
 

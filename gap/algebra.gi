@@ -73,21 +73,21 @@ end);
 InstallMethod(SCAlgebra, "(FR) for a linear machine",
         [IsLinearFRMachine], SCAlgebraNC);
 
-Fr.SCALGEBRAWITHONE := ( function(M)
+Fr.SCALGEBRAWITHONE := function(M)
     local a;
     a := Objectify(NewType(CollectionsFamily(FREFamily(M)),
                  IsFRAlgebraWithOne and IsAttributeStoringRep),
                  rec());
     SetLeftActingDomain(a,LeftActingDomain(M));
-    SetCorrespondence(a,List(GeneratorsOfFRMachine(M),x->FRElement(M,x)));
+    SetCorrespondence(a,List(GeneratorsOfFRMachine(M),x->FRElement(M,x)));    
     SetUnderlyingFRMachine(a,M);
     if IsVectorFRMachineRep(M) then
         SetFilterObj(a,IsVectorFRElementSpace);
     fi;
     SetFilterObj(a,IsLinearFRElementSpace);
     return a;
-end);
-
+end;
+        
 InstallMethod(SCAlgebraWithOneNC, "(FR) for a linear machine",
         [IsLinearFRMachine],
         function(M)
@@ -119,7 +119,7 @@ InstallMethod(SCLieAlgebra, "(FR) for a linear machine",
                  IsFRAlgebra and IsAttributeStoringRep),
                  rec());
     SetLeftActingDomain(a,LeftActingDomain(M));
-    SetGeneratorsOfLeftOperatorRing(a,List(GeneratorsOfFRMachine(M),x->FRElement(M,x,IsJacobianElement)));
+    SetGeneratorsOfLeftOperatorRing(a,List(GeneratorsOfFRMachine(M),x->FRElement(M,x,IsJacobianElement)));    
     SetUnderlyingFRMachine(a,M);
     if IsVectorFRMachineRep(M) then
         SetFilterObj(a,IsVectorFRElementSpace);
@@ -134,7 +134,7 @@ end);
 #F FRAlgebra
 #F FRAlgebraWithOne
 ##
-Fr.TOTALDEGREE := ( function(x)
+Fr.TOTALDEGREE := function(x)
     local d, i;
     d := -1;
     x := ExtRepOfObj(x)[2];
@@ -142,9 +142,9 @@ Fr.TOTALDEGREE := ( function(x)
         d := Maximum(d,Sum(i{[2,4..Length(i)]}));
     od;
     return d;
-end);
+end;
 
-Fr.STRINGSTOLMACHINE := ( function(r,args,creator)
+Fr.STRINGSTOLMACHINE := function(r,args,creator)
     local temp, i, j, gens, transitions, output, data;
 
     if not IsRing(r) or not ForAll(args,IsString) then
@@ -190,7 +190,7 @@ Fr.STRINGSTOLMACHINE := ( function(r,args,creator)
     fi;
     SetIsStateClosed(i,true);
     return i;
-end);
+end;
 
 InstallGlobalFunction(FRAlgebra,
         function(arg)
@@ -240,7 +240,7 @@ InstallMethod(ThinnedAlgebra, "(FR) for a ring and a FR semigroup",
     return a;
 end);
 
-Fr.THINNEDALGEBRAWITHONE := (
+Fr.THINNEDALGEBRAWITHONE :=
         function(r,G,s)
     local a, g;
     g := List(s,x->AsLinearElement(r,x));
@@ -254,7 +254,7 @@ Fr.THINNEDALGEBRAWITHONE := (
     SetGeneratorsOfLeftOperatorRingWithOne(a,g);
     SetAugmentationIdeal(a,TwoSidedIdealByGenerators(a,List(g,x->x-One(a))));
     return a;
-end);
+end;
 
 InstallMethod(ThinnedAlgebraWithOne, "(FR) for a ring and a FR monoid",
         [IsRing, IsFRMonoid],
@@ -277,7 +277,7 @@ end);
 ##
 #O Nillity
 ##
-Fr.ISNIL_GENERIC := ( function(x) # returns false or 2-powers of x till 0
+Fr.ISNIL_GENERIC := function(x) # returns false or 2-powers of x till 0
     local powx, rank, oldrank, ring;
 
     powx := [x];
@@ -307,9 +307,9 @@ Fr.ISNIL_GENERIC := ( function(x) # returns false or 2-powers of x till 0
         od;
     fi;
     return powx;
-end);
+end;
 
-Fr.ISNIL_FR := ( function(x)
+Fr.ISNIL_FR := function(x)
     # return either a list of non-trivial 2-powers of x, or false
     local powx, deg, testing, found, recur;
 
@@ -319,7 +319,7 @@ Fr.ISNIL_FR := ( function(x)
     found := NewDictionary(x,true); # elements for which we found the nillity
     AddDictionary(testing,Zero(x),infinity);
     AddDictionary(found,Zero(x),1);
-
+    
     recur := function(x,mult,level,depth)
         local i, c, d, order;
 
@@ -334,13 +334,13 @@ Fr.ISNIL_FR := ( function(x)
         fi;
 
         AddDictionary(testing,x,mult);
-
+            
         # first see if element is triangular
         d := DecompositionOfFRElement(x);
-
+        
         # c are indices of diagonal blocks of size 1
         c := List(Filtered(List(EquivalenceClasses(StronglyConnectedComponents(TransitiveClosureBinaryRelation(BinaryRelationOnPoints(List([1..deg],i->Filtered([1..deg],j->not IsZero(d[i][j]))))))),AsList),x->Length(x)=1),c->c[1]);
-
+        
         order := 1;
         for i in c do
             i := recur(d[i][i],mult,level+1,1);
@@ -350,7 +350,7 @@ Fr.ISNIL_FR := ( function(x)
         if IsDiagonalMat(d) then
             return order;
         fi;
-
+        
         # now see if a projection is non-nil
 
         if IsVectorFRMachineRep(x) then
@@ -363,7 +363,7 @@ Fr.ISNIL_FR := ( function(x)
                 return infinity;
             fi;
         fi;
-
+        
         i := recur(x*x,mult+1,level,d);
         AddDictionary(found,x,i);
         return i;
@@ -373,9 +373,9 @@ Fr.ISNIL_FR := ( function(x)
         return false;
     fi;
     return powx;
-end);
+end;
 
-Fr.NILLITY := ( function(x,isnil)
+Fr.NILLITY := function(x,isnil)
     local powx, pown, n, y;
 
     powx := isnil(x);
@@ -400,7 +400,7 @@ Fr.NILLITY := ( function(x,isnil)
         fi;
     od;
     return n;
-end);
+end;
 
 InstallOtherMethod(Nillity, "(FR) for an associative element",
 #        [IsAssociativeElement and IsMultiplicativeElementWithZero],
@@ -418,7 +418,7 @@ InstallOtherMethod(IsNilElement, "(FR) for an associative element",
 
 InstallMethod(IsNilElement, "(FR) for an FR element",
         [IsLinearFRElement],
-        x->Fr.ISNIL(x)<>false);
+        x->Fr.ISNIL_FR(x)<>false);
 
 InstallTrueMethod(IsHomogeneousElement,# "(FR) for a vector with degree",
         IsLinearFRElement and HasDegreeOfHomogeneousElement);
@@ -434,7 +434,7 @@ InstallMethod(NucleusOfFRAlgebra, "(FR) for a ss algebra with one",
 InstallMethod(NucleusMachine, "(FR) for a ss algebra",
         [IsFRAlgebra],
         A->AsVectorMachine(NucleusOfFRAlgebra(A)));
-
+        
 InstallMethod(IsContracting, "(FR) for a ss algebra",
         [IsFRAlgebra],
         function(A)
@@ -486,7 +486,7 @@ end);
 ##
 #M View
 ##
-Fr.VIEWALGEBRA := ( function(A)
+Fr.VIEWALGEBRA := function(A)
     local n, x, y, s;
     if HasIsJacobianRing(A) and IsJacobianRing(A) then
         x := "Lie ";
@@ -507,7 +507,7 @@ Fr.VIEWALGEBRA := ( function(A)
     if HasDimension(A) then Append(s,", of dimension "); Append(s,String(Dimension(A))); fi;
     Append(s,">");
     return s;
-end);
+end;
 
 InstallMethod(ViewString, "(FR) for an FR algebra",
         [IsFRAlgebra],

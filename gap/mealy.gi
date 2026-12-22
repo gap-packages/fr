@@ -26,11 +26,11 @@ InstallMethod(InitialState, "(FR) for a Mealy machine",
 #O Activity(<MealyElement>[, <Level>])
 #O WreathRecursion(<MealyElement>)
 ##
-Fr.DOMALPHABET := ( function(M)
+Fr.DOMALPHABET := function(M)
     local a;
     a := AlphabetOfFRObject(M);
     if IsDomain(a) then return a; else return Domain(a); fi;
-end);
+end;
 
 InstallMethod(Output, "(FR) for a Mealy machine",
         [IsMealyMachine and IsMealyMachineIntRep],
@@ -177,7 +177,7 @@ InstallMethod(Transitions, "(FR) for a Mealy element",
     return i->M!.transitions(M!.initial,i);
 end);
 
-Fr.MMACTIVITY := ( function(E,l)
+Fr.MMACTIVITY := function(E,l)
     local d, i, r, s;
     d := Size(AlphabetOfFRObject(E));
     r := List([1..E!.nrstates], i->[1]);
@@ -186,7 +186,7 @@ Fr.MMACTIVITY := ( function(E,l)
                      x->r[E!.transitions[s][x]]+d^(i-1)*(E!.output[s][x]-1))));
     od;
     return r;
-end);
+end;
 
 InstallMethod(Activity, "(FR) for a Mealy element and a level",
         [IsMealyElement, IsInt],
@@ -266,7 +266,7 @@ end);
 InstallMethod(GeneratorsOfFRMachine, "(FR) for a Mealy machine",
         [IsMealyMachine], StateSet);
 
-Fr.MEALYLIMITSTATES := ( function(M)
+Fr.MEALYLIMITSTATES := function(M)
     local R, oldR, i, a;
     R := BlistList([1..M!.nrstates],[1..M!.nrstates]);
     repeat
@@ -277,7 +277,7 @@ Fr.MEALYLIMITSTATES := ( function(M)
         fi; od;
     until oldR=R;
     return ListBlist([1..M!.nrstates],R);
-end);
+end;
 
 InstallMethod(LimitStatesOfFRMachine, "(FR) for a Mealy machine",
         [IsMealyMachine and IsMealyMachineIntRep],
@@ -346,7 +346,7 @@ end);
 # mode=0 means normal
 # mode=1 means all states are known to be accessible
 # mode=2 means all states are known to be distinct and accessible
-Fr.MMMINIMIZE := ( function(fam,alphabet,nrstates,transitions,output,initial,mode)
+Fr.MMMINIMIZE := function(fam,alphabet,nrstates,transitions,output,initial,mode)
     local a, sn, snart, part, trap, i, j, x, y, p, ci, todo, states;
 
     if initial<>fail and mode=0 then
@@ -463,7 +463,7 @@ Fr.MMMINIMIZE := ( function(fam,alphabet,nrstates,transitions,output,initial,mod
         SetCorrespondence(a,Transformation(trap));
     fi;
     return a;
-end);
+end;
 
 InstallMethod(Minimized, "(FR) for a Mealy machine in int rep",
         [IsMealyMachine and IsMealyMachineIntRep],
@@ -535,7 +535,7 @@ InstallMethod(MealyElementNC, "(FR) for a family, two matrices and an initial st
                        initial := initial));
 end);
 
-Fr.MEALYMACHINEINT := ( function(transitions, output, initial)
+Fr.MEALYMACHINEINT := function(transitions, output, initial)
     local F, nrstates, i, out, inv;
     if Length(transitions)<>Length(output) then
         Error("<Transitions> and <Output> must have the same length\n");
@@ -575,7 +575,7 @@ Fr.MEALYMACHINEINT := ( function(transitions, output, initial)
     SetIsInvertible(i, inv);
 
     return i;
-end);
+end;
 
 InstallMethod(MealyMachine, "(FR) for a matrix and a list",
         [IsMatrix, IsList],
@@ -585,7 +585,7 @@ InstallMethod(MealyElement, "(FR) for a matrix, a list and a state",
         [IsMatrix, IsList, IsInt],
         function(t, o, s) return Fr.MEALYMACHINEINT(t, o, s); end);
 
-Fr.MEALYMACHINEDOM := ( function(alphabet, transitions, output, has_init, initial)
+Fr.MEALYMACHINEDOM := function(alphabet, transitions, output, has_init, initial)
     local F, out, trans, i, t;
     if has_init then
         F := FREFamily(alphabet);
@@ -659,7 +659,7 @@ Fr.MEALYMACHINEDOM := ( function(alphabet, transitions, output, has_init, initia
         i := Objectify(NewType(F, IsMealyMachine and t), i);
     fi;
     return i;
-end);
+end;
 
 InstallMethod(MealyMachine, "(FR) for an alphabet and two lists",
         [IsDomain, IsList, IsList],
@@ -741,7 +741,7 @@ InstallMethod(FRElement, "(FR) for a Mealy element and a state",
                        initial := s));
 end);
 
-Fr.COMPOSEELEMENT := ( function(l,p)
+Fr.COMPOSEELEMENT := function(l,p)
     local m, i, init;
     if ForAll(l,IsMealyElement) then
         m := MealyMachineNC(FRMFamily(l[1]),[List(l,x->1)],[p]);
@@ -755,7 +755,7 @@ Fr.COMPOSEELEMENT := ( function(l,p)
     else
         return FRElement([List(l,x->[x])],[p],[1]);
     fi;
-end);
+end;
 
 InstallMethod(ComposeElement, "(FR) for a list of elements and a permutation",
         [IsFRElementCollection, IsObject],
@@ -856,7 +856,7 @@ InstallMethod(String, "(FR) Mealy element to string",
 ##
 #M  Display . . . . . . . . . . . . . . . . . . . .pretty-print Mealy machine
 ##
-Fr.MEALYDISPLAY := ( function(M)
+Fr.MEALYDISPLAY := function(M)
     local a, i, j, states, slen, alen, sprint, aprint, sblank, ablank, srule, arule, s;
     a := AlphabetOfFRObject(M);
     states := StateSet(M);
@@ -895,7 +895,7 @@ Fr.MEALYDISPLAY := ( function(M)
         Fr.APPEND(s,"Initial state:",sprint(InitialState(M)),"\n");
     fi;
     return s;
-end);
+end;
 
 InstallMethod(DisplayString, "(FR) for a Mealy machine",
         [IsMealyMachine], Fr.MEALYDISPLAY);
@@ -915,7 +915,7 @@ InstallMethod(DisplayString, "(FR) for a Mealy element",
 #M  AsMonoidFRElement
 #M  AsSemigroupFRElement
 ##
-Fr.DOMAINTOPERMTRANS := ( function(X)
+Fr.DOMAINTOPERMTRANS := function(X)
     local a, s, i, t, out, trans;
     a := AsSortedList(AlphabetOfFRObject(X));
     s := AsSortedList(X!.states);
@@ -935,9 +935,9 @@ Fr.DOMAINTOPERMTRANS := ( function(X)
                      IsMealyMachine and IsMealyMachineIntRep),i);
     fi;
     return i;
-end);
+end;
 
-Fr.MAKEMEALYMACHINE := ( function(f,l,init)
+Fr.MAKEMEALYMACHINE := function(f,l,init)
     local M, d;
     d := List(l,DecompositionOfFRElement);
     M := List(d,x->List(x[1],y->Position(l,y)));
@@ -948,9 +948,9 @@ Fr.MAKEMEALYMACHINE := ( function(f,l,init)
     else
         return MealyMachineNC(f,M,List(d,x->x[2]));
     fi;
-end);
+end;
 
-Fr.ASINTREP := ( function(M)
+Fr.ASINTREP := function(M)
     if IsMealyMachineIntRep(M) then
         return M;
     elif IsMealyMachineDomainRep(M) then
@@ -961,7 +961,7 @@ Fr.ASINTREP := ( function(M)
     else
         return Fr.MAKEMEALYMACHINE(FamilyObj(M),States(M),M);
     fi;
-end);
+end;
 
 InstallMethod(AsMealyMachine, "(FR) for a list of FR elements",
         [IsFRElementCollection],
@@ -1111,7 +1111,7 @@ InstallMethod(AsIntMealyElement, "(FR) for a Mealy machine",
 InstallMethod(AsIntMealyElement, "(FR) for a Mealy machine",
         [IsMealyElement], Fr.DOMAINTOPERMTRANS);
 
-Fr.TOPELEMENTPERM := ( function(l)
+Fr.TOPELEMENTPERM := function(l)
     local n;
     n := Length(l);
     if l=[1..n] then
@@ -1121,7 +1121,7 @@ Fr.TOPELEMENTPERM := ( function(l)
     return MealyElementNC(FREFamily([1..n]),
                    List([1..2],i->ListWithIdenticalEntries(n,2)),
                    [l,[1..n]],1);
-end);
+end;
 InstallMethod(TopElement, "(FR) for a permutation",
         [IsPerm],
         p->Fr.TOPELEMENTPERM(ListPerm(p)));
@@ -1144,7 +1144,7 @@ end);
 ##
 #M  Draw . . . . . . . . . . . . . . . . . .draw Mealy machine using graphviz
 ##
-Fr.MM2DOT := ( function(M)
+Fr.MM2DOT := function(M)
     local names, i, j, S, stateset, alphabet;
 
     S := "digraph ";
@@ -1191,16 +1191,16 @@ Fr.MM2DOT := ( function(M)
     od;
     Append(S,"}\n");
     return S;
-end);
+end;
 
-Fr.DRAWMEALY := ( function(M)
+Fr.DRAWMEALY := function(M)
      # more a hack than a clean implementation...
     if IsBoundGlobal("JupyterRenderable") then
         return ValueGlobal("JupyterRenderable")(rec(("image/svg+xml") :=IO_PipeThrough("dot",["-Tsvg"],Fr.MM2DOT(M))),rec());
     else
         Fr.DOT2DISPLAY(Fr.MM2DOT(M),"dot");
     fi;
-end);
+end;
 
 InstallMethod(Draw, "(FR) draws a Mealy machine using graphviz",
         [IsMealyMachine],
@@ -1222,7 +1222,7 @@ InstallMethod(Draw, "(FR) draws a Mealy element using graphviz",
     AppendTo(str,Fr.MM2DOT(M));
 end);
 
-Fr.INSTALLMMHANDLER := ( function(name,rv)
+Fr.INSTALLMMHANDLER := function(name,rv)
     InstallOtherMethod(name, "(FR) for a generic Mealy machine",
             [IsFRMachine],
             function(M)
@@ -1233,8 +1233,8 @@ Fr.INSTALLMMHANDLER := ( function(name,rv)
             name(Fr.ASINTREP(M));
         fi;
     end);
-end);
-Fr.INSTALLMEHANDLER := ( function(name,rv)
+end;
+Fr.INSTALLMEHANDLER := function(name,rv)
     InstallOtherMethod(name, "(FR) for a generic Mealy element",
             [IsFRElement],
             function(E)
@@ -1245,7 +1245,7 @@ Fr.INSTALLMEHANDLER := ( function(name,rv)
             name(Fr.ASINTREP(E));
         fi;
     end);
-end);
+end;
 
 Fr.INSTALLMEHANDLER(Draw,false);
 Fr.INSTALLMMHANDLER(Draw,false);
@@ -1365,7 +1365,7 @@ InstallMethod(\<, "(FR) for two Mealy machines", IsIdenticalObj,
         [IsMealyMachine and IsMealyMachineDomainRep, IsMealyMachine and IsMealyMachineIntRep],
         ReturnFalse);
 
-Fr.MMLTINTREP := ( function(x,y)
+Fr.MMLTINTREP := function(x,y)
     local a, s;
     if x!.nrstates <> y!.nrstates then
         return x!.nrstates < y!.nrstates;
@@ -1374,7 +1374,7 @@ Fr.MMLTINTREP := ( function(x,y)
     else
         return x!.output < y!.output;
     fi;
-end);
+end;
 
 InstallMethod(\<, "(FR) for two Mealy machines", IsIdenticalObj,
         [IsMealyMachine and IsMealyMachineIntRep, IsMealyMachine and IsMealyMachineIntRep],
@@ -2038,7 +2038,7 @@ InstallMethod(IsGeneratorsOfMagmaWithInverses, "(FR) for a list of Mealy element
     return true;
 end);
 
-Fr.SETINVERSENAME := ( function(M,N)
+Fr.SETINVERSENAME := function(M,N)
     local n;
     if HasName(N) then
         n := Name(N);
@@ -2049,7 +2049,7 @@ Fr.SETINVERSENAME := ( function(M,N)
             SetName(M,Concatenation(n,"^",String(Order(N)-1)));
         else SetName(M,Concatenation(n,"^-1")); fi;
     fi;
-end);
+end;
 
 InstallMethod(InverseOp, "(FR) for a Mealy machine",
         [IsMealyMachine],
@@ -2126,13 +2126,13 @@ end);
 #P  IsReversible
 #P  IsBireversible
 ##
-Fr.ALPHABETINVOLUTION := ( function(N)
+Fr.ALPHABETINVOLUTION := function(N)
     local l;
     l := List(StateSet(N),x->FRElement(N,x));
     l := List(l,x->Position(l,x^-1));
     if fail in l then return fail; fi;
     return l;
-end);
+end;
 
 InstallMethod(DualMachine, "(FR) for a Mealy machine in int rep",
         [IsMealyMachine and IsMealyMachineIntRep],
@@ -2198,7 +2198,7 @@ InstallTrueMethod(IsMinimized, IsMealyElement and IsMealyMachineIntRep);
 ##
 #M  StateGrowth
 ##
-Fr.STATEGROWTH := ( function(M,z)
+Fr.STATEGROWTH := function(M,z)
     local src, mat, dest, s, a, is, it, enum;
     src := [];
     enum := Enumerator(StateSet(M));
@@ -2218,7 +2218,7 @@ Fr.STATEGROWTH := ( function(M,z)
         od;
     od;
     return src*Inverse(mat)*dest;
-end);
+end;
 
 InstallMethod(StateGrowth, "(FR) for a Mealy machine and an indeterminate",
         [IsMealyMachine, IsRingElement],
@@ -2248,7 +2248,7 @@ InstallMethod(StateGrowth, "(FR) for a FR object",
     return StateGrowth(M,Indeterminate(Rationals));
 end);
 
-Fr.DEGREE_MEALYME := ( function(M)
+Fr.DEGREE_MEALYME := function(M)
     local d, e, f, i, j, k, fM;
     M := Minimized(M);
     if IsOne(M) then return -1; fi;
@@ -2286,7 +2286,7 @@ Fr.DEGREE_MEALYME := ( function(M)
         d := Difference(d,e[Length(e)]);
     od;
     return Length(e)-1;
-end);
+end;
 InstallMethod(DegreeOfFRMachine, "(FR) for a Mealy machine",
         [IsMealyMachine and IsMealyMachineIntRep],
         Fr.DEGREE_MEALYME);
@@ -2308,7 +2308,7 @@ end);
 InstallMethod(Degree, [IsFRMachine], DegreeOfFRMachine);
 InstallMethod(Degree, [IsFRElement], DegreeOfFRElement);
 
-Fr.DEPTH_MEALYME := ( function(M)
+Fr.DEPTH_MEALYME := function(M)
     local i, j, f, fM, one, d, todo;
     if IsOne(M) then return 0; fi;
     M := Minimized(M);
@@ -2334,7 +2334,7 @@ Fr.DEPTH_MEALYME := ( function(M)
     else
         return Maximum(d);
     fi;
-end);
+end;
 InstallMethod(DepthOfFRMachine, "(FR) for a Mealy machine",
         [IsMealyMachine and IsMealyMachineIntRep],
         Fr.DEPTH_MEALYME);
@@ -2391,7 +2391,7 @@ InstallTrueMethod(IsFiniteStateFRMachine, IsPolynomialGrowthFRMachine);
 ##
 #M  Guess Mealy machine
 ##
-Fr.SHRINKPERM := ( function(perm,d,n)
+Fr.SHRINKPERM := function(perm,d,n)
     local l, m;
 
     l := ListTransformation(perm,d^n);
@@ -2405,9 +2405,9 @@ Fr.SHRINKPERM := ( function(perm,d,n)
     else
         return TransformationList(m);
     fi;
-end);
+end;
 
-Fr.DECOMPPERM := ( function(perm,d,n)
+Fr.DECOMPPERM := function(perm,d,n)
     local l, m, i, trans, out;
 
     l := ListTransformation(perm,d^n);
@@ -2422,7 +2422,7 @@ Fr.DECOMPPERM := ( function(perm,d,n)
         Add(trans,m-d^(n-1)*(out[i]-1));
     od;
     return [List(trans,Transformation),Transformation(out)];
-end);
+end;
 
 InstallOtherMethod(GuessMealyElement, "(FR) for a perm/trans, degree and depth",
         [IsObject, IsPosInt, IsInt],

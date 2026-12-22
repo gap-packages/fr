@@ -22,7 +22,7 @@ end);
 ##
 #M VHStructure
 ##
-Fr.VHSTRUCTURE := ( function(result,r,v,h)
+Fr.VHSTRUCTURE := function(result,r,v,h)
     local i, m, n, getv, geth, addrel;
 
     m := Length(v);
@@ -65,7 +65,7 @@ Fr.VHSTRUCTURE := ( function(result,r,v,h)
         return fail;
     fi;
     return true;
-end);
+end;
 
 InstallMethod(VHStructure, "for a f.p. group",
         [IsFpGroup],
@@ -428,7 +428,7 @@ InstallMethod(IsInfinitelyTransitive, "(FR) for an FR group",
     if not HasUnderlyingFRMachine(G) then TryNextMethod(); fi;
     M := UnderlyingFRMachine(G);
     if not IsBireversible(M) then TryNextMethod(); fi;
-
+    
     # first see if the top group is 2-transitive, and has sufficient
     # transitivity in its 2-neighbourhood (see [Rattaggi, Prop. 1.2(3a)])
     if Transitivity(VertexTransformations(G),AlphabetOfFRSemigroup(G))>=2 and
@@ -450,7 +450,7 @@ InstallMethod(IsInfinitelyTransitive, "(FR) for an FR group",
     Error("Should not be reached!");
 end);
 
-Fr.MEALY2WORD := ( function(x,g,h)
+Fr.MEALY2WORD := function(x,g,h)
     local stack, seen, work, i, nx, nw, n, time;
     if IsOne(x) then
         return One(h[1]);
@@ -485,7 +485,7 @@ Fr.MEALY2WORD := ( function(x,g,h)
             Add(stack[n],[nx,nw]);
         od;
     od;
-end);
+end;
 
 InstallTrueMethod(IsLevelTransitiveOnPatterns, IsInfinitelyTransitive);
 
@@ -517,11 +517,11 @@ end);
 #E GammaPQMachine
 #E GammaPQGroup
 ##
-Fr.QUATERNIONBASIS := ( fail); # must be computed only at run-time
+Fr.QUATERNIONBASIS := fail; # must be computed only at run-time
 
-Fr.QUATERNIONNORMP := ( function(p)
+Fr.QUATERNIONNORMP := function(p)
     local a, b, c, d, bound, result, x, y, z;
-
+    
     if not IsPrime(p) then
         Error("Argument ",p," should be prime");
     fi;
@@ -552,7 +552,7 @@ Fr.QUATERNIONNORMP := ( function(p)
         od;
     od;
     return result;
-end);
+end;
 
 #qconj := function(q)
 #    local c;
@@ -564,7 +564,7 @@ end);
 #    return Coefficients(Fr.QUATERNIONBASIS,q)^2;
 #end;
 
-Fr.QUATERNIONFACTOR := ( function(q,l)
+Fr.QUATERNIONFACTOR := function(q,l)
     local result, i, j, p, qq;
     result := [];
     for i in l do
@@ -583,7 +583,7 @@ Fr.QUATERNIONFACTOR := ( function(q,l)
     od;
     if not IsOne(q) and not IsOne(-q) then return fail; fi;
     return result;
-end);
+end;
 
 InstallGlobalFunction(GammaPQMachine, function(p,q)
     local i, j, k, pset, qset, trans, out;

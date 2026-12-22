@@ -10,20 +10,18 @@
 ##
 #############################################################################
 
-#I introducing globally the NC versions of PreImages...
-if not IsBound( PreImagesNC ) then
-    BindGlobal( "PreImagesNC", PreImages );
-fi;
-if not IsBound( PreImagesRepresentativeNC ) then
-    BindGlobal( "PreImagesRepresentativeNC", PreImagesRepresentative );
-fi;
+#I introducing globally the NC versions of PreImages...  
+if not IsBound( PreImagesNC ) then 
+    BindGlobal( "PreImagesNC", PreImages ); 
+fi; 
+if not IsBound( PreImagesRepresentativeNC ) then 
+    BindGlobal( "PreImagesRepresentativeNC", PreImagesRepresentative ); 
+fi; 
 
 #############################################################################
-BindGlobal("Fr", rec());
+BindGlobal("Fr", rec()); # a record to store locals in the package
 
 Fr.POSTHOOK := []; # to be processed at the end
-
-Fr.locals := rec(); # a record to store locals in the package
 
 #############################################################################
 ##
@@ -49,9 +47,9 @@ ReadPackage("fr", "gap/bisets.gd");
 ReadPackage("fr", "gap/examples.gd");
 ReadPackage("fr", "gap/cp.gd");
 
-Fr.locals.nql := IsBound(IsLpGroup);
+Fr.nql := IsBound(IsLpGroup);
 
-if not Fr.locals.nql then # shut up warnings in case LpGroups is not present
+if not Fr.nql then # shut up warnings in case LpGroups is not present
     Perform(["IsLpGroup","IsElementOfLpGroup","LPresentedGroup",
             "ElementOfLpGroup","SetEmbeddingOfAscendingSubgroup"], function(w)
         BindGlobal(w, fail);

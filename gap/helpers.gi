@@ -11,11 +11,11 @@
 ##
 #############################################################################
 
-Fr.INSTALLPRINTERS := ( function(filter)
+Fr.INSTALLPRINTERS := function(filter)
     InstallMethod(PrintObj, "(FR)", [filter], 2*SUM_FLAGS, function(x) Print(String(x)); end);
     InstallMethod(ViewObj, "(FR)", [filter], 2*SUM_FLAGS, function(x) Print(ViewString(x)); end);
     InstallMethod(Display, "(FR)", [filter], 2*SUM_FLAGS, function(x) Print(DisplayString(x)); end);
-end);
+end;
 #############################################################################
 
 #############################################################################
@@ -50,22 +50,22 @@ end);
 ##
 Fr.COLOURLIST :=
   ["red","blue","green","gray","yellow","cyan","orange","purple"];
-Fr.COLOURS := ( function(i)
+Fr.COLOURS := function(i)
     return Fr.COLOURLIST[(i-1) mod Length(Fr.COLOURLIST)+1];
-end);
+end;
 
-Fr.EXEC := ( rec());
+Fr.EXEC := rec();
 # If 1 argument is passed, search path to find appropriate executable.
 # If >1 arguments, the first is a generic name, such as "psviewer", and the
 #     other arguments are possibilities to be searched in sequence, in the
 #     form ["progname","arg1",...,"argn"]. If the last argument is true, then
 #     do not raise an error if nothing was found.
-Fr.CHECKEXEC := ( function(arg)
+Fr.CHECKEXEC := function(arg)
     local a, prog, command;
     prog := arg[1];
-
+    
     if IsBound(Fr.EXEC.(prog)) then return; fi;
-
+    
     if Length(arg)=1 then
         command := IO_FindExecutable(prog);
     else
@@ -78,21 +78,21 @@ Fr.CHECKEXEC := ( function(arg)
             fi;
         od;
     fi;
-
+    
     while command=fail do
-        Error("Could not find program \"",prog,"\" -- make sure it is installed, and/or set manually Fr.EXECFR.",prog);
+        Error("Could not find program \"",prog,"\" -- make sure it is installed, and/or set manually Fr.EXEC.",prog);
     od;
     Fr.EXEC.(prog) := command;
-end);
+end;
 
-Fr.OUTPUTTEXTSTRING := ( function(s)
+Fr.OUTPUTTEXTSTRING := function(s)
     local f;
     f := OutputTextString(s,false);
     SetPrintFormattingStatus(f,false);
     return f;
-end);
+end;
 
-Fr.STRINGGROUP := (
+Fr.STRINGGROUP :=
         function(O)
     local s, os;
     s := "";
@@ -100,9 +100,9 @@ Fr.STRINGGROUP := (
     PrintTo(os,O);
     CloseStream(os);
     return s;
-end);
+end;
 
-Fr.EXECINSHELL := ( function(input,command,detach)
+Fr.EXECINSHELL := function(input,command,detach)
     local tmp, outs, output;
     outs := "";
     output := Fr.OUTPUTTEXTSTRING(outs);
@@ -112,7 +112,7 @@ Fr.EXECINSHELL := ( function(input,command,detach)
         if IsString(input) then input := InputTextString(input); fi;
     else
 	tmp := Filename(DirectoryTemporary(), "stdin");
-
+ 
         if not IsString(input) then
 	    input := ReadAll(input);
         fi;
@@ -123,11 +123,11 @@ Fr.EXECINSHELL := ( function(input,command,detach)
     fi;
     Process(DirectoryCurrent(), Fr.EXEC.sh, input, output, ["-c", command]);
     return outs;
-end);
+end;
 
-Fr.DOT2DISPLAY := ( function(str,prog)
+Fr.DOT2DISPLAY := function(str,prog)
     local command;
-
+    
     Fr.CHECKEXEC(prog);
     Fr.CHECKEXEC("psviewer",["display","-flatten","-"],["gv","-"],true);
     if ValueOption("usesvg")<>fail or Fr.EXEC.psviewer=fail then
@@ -137,30 +137,30 @@ Fr.DOT2DISPLAY := ( function(str,prog)
         command := Concatenation(Fr.EXEC.(prog)," -Gbgcolor=white -Tps 2>/dev/null | ",Fr.EXEC.psviewer);
     fi;
     return Fr.EXECINSHELL(str,command,ValueOption("detach"));
-end);
+end;
 
-Fr.APPEND := ( function(arg)
+Fr.APPEND := function(arg)
     local i;
     for i in [2..Length(arg)] do
         Append(arg[1],String(arg[i]));
     od;
-end);
+end;
 
-Fr.CONCAT := ( function(arg)
+Fr.CONCAT := function(arg)
     local i, s;
     s := "";
     for i in arg do
         Append(s,String(i));
     od;
     return s;
-end);
+end;
 
 InstallGlobalFunction(WordGrowth, function(arg)
     local gpgens, gens, sphere, i, j, k, n, t, result, limit, keep, g, act,
           tile, point, draw, S, plotedge, plotvertex,
           trackgroup, trackgens, track, trackhom,
           group, options, optionnames;
-
+    
     optionnames := ["track","limit","draw","point","ball","sphere","balls",
                     "spheres","spheresizes","ballsizes","act","tile"];
     if Length(arg)=2 then
@@ -177,7 +177,7 @@ InstallGlobalFunction(WordGrowth, function(arg)
             fi;
         od;
     fi;
-
+    
     if IsInt(options) then
         options := rec(spheresizes := options);
     fi;
@@ -549,9 +549,9 @@ end);
 ##
 #H Draw order relations
 ##
-Fr.ORDER2DOT := ( function(R)
+Fr.ORDER2DOT := function(R)
     local i, j, succ, S;
-
+    
     if not IsBinaryRelationOnPointsRep(R) then
         R := AsBinaryRelationOnPoints(R);
     fi;
@@ -566,7 +566,7 @@ Fr.ORDER2DOT := ( function(R)
     for i in [1..DegreeOfBinaryRelation(R)] do
         Fr.APPEND(S,i," [shape=circle]\n");
     od;
-
+    
     succ := Successors(R);
 
     for i in [1..DegreeOfBinaryRelation(R)] do
@@ -576,7 +576,7 @@ Fr.ORDER2DOT := ( function(R)
     od;
     Append(S,"}\n");
     return S;
-end);
+end;
 
 InstallMethod(Draw, "(FR) for a binary relation",
         [IsBinaryRelation],
@@ -709,7 +709,7 @@ InstallGlobalFunction(CoefficientsInAbelianExtension, function(x,seq,G)
                    s->Product([1..Length(seq)],n->seq[n]^s[n])/x in G);
 end);
 
-Fr.MAPPEDWORD := ( function(arg)
+Fr.MAPPEDWORD := function(arg)
     local i, e, w, gens;
 
     w := arg[1];
@@ -734,7 +734,7 @@ Fr.MAPPEDWORD := ( function(arg)
     # can construct a word by concatenation and convert it once to a free
     # group element; if all gens are FR elements on the same machine, idem.
     # this would presumably speed up quite a lot the code.
-end);
+end;
 
 InstallGlobalFunction(MagmaEndomorphismByImagesNC, function(f,im)
     return MagmaHomomorphismByImagesNC(f,f,im);
@@ -798,7 +798,7 @@ end);
 ##
 #H ShortMonoidRelations
 ##
-Fr.FINDMONOIDRELATIONS := ( function(gens,n)
+Fr.FINDMONOIDRELATIONS := function(gens,n)
     local free, seen, reducible, i, iterate, result, freegens;
     free := FreeMonoid(Length(gens));
     freegens := GeneratorsOfMonoid(free);
@@ -825,7 +825,7 @@ Fr.FINDMONOIDRELATIONS := ( function(gens,n)
     result := [FreeMonoidNatHomByGeneratorsNC(free,MonoidByGenerators(gens))];
     for i in [1..n] do iterate(i,gens[1]^0,freegens[1]^0); od;
     return result;
-end);
+end;
 
 InstallMethod(ShortMonoidRelations, "for a monoid and a length",
         [IsMonoid,IsInt],
@@ -836,15 +836,15 @@ InstallMethod(ShortMonoidRelations, "for a list and a length",
         [IsListOrCollection,IsInt],
         Fr.FINDMONOIDRELATIONS);
 
-Fr.FINDGROUPRELATIONS_ADD := ( function(result,w)
+Fr.FINDGROUPRELATIONS_ADD := function(result,w)
     if Sum(ExponentSums(w))>=0 then
         Add(result,w);
     else
         Add(result,w^-1);
     fi;
-end);
+end;
 
-Fr.FINDGROUPRELATIONS := ( function(group,gens,n)
+Fr.FINDGROUPRELATIONS := function(group,gens,n)
     local freegens, pigens, freegensinv, pi, inv,
           i, j, k, m, mm, newf, newg, result, rws, seen, todo, x, y, z;
 
@@ -919,7 +919,7 @@ Fr.FINDGROUPRELATIONS := ( function(group,gens,n)
         od;
     od;
     return result;
-end);
+end;
 
 InstallMethod(ShortGroupRelations, "for a group and a length",
         [IsGroup,IsInt],
@@ -932,7 +932,7 @@ InstallMethod(ShortGroupRelations, "for a list and a length",
     return Fr.FINDGROUPRELATIONS(Group(g),g,n);
 end);
 
-Fr.SHORTWORDINSET := ( function(f,fgen,fone,ggen,gone,set,result,n)
+Fr.SHORTWORDINSET := function(f,fgen,fone,ggen,gone,set,result,n)
     local x, newfx, newlen, i, seen, forbidden, todo, justone, compare;
     if n<0 then
         n := -n;
@@ -944,7 +944,7 @@ Fr.SHORTWORDINSET := ( function(f,fgen,fone,ggen,gone,set,result,n)
         if IsFunction(set) then
             return set(elm);
         elif FamilyObj(elm)=FamilyObj(set) and elm=set then
-            return true;
+            return true;    
         elif IsListOrCollection(set) then
             return elm in set;
         fi;
@@ -982,7 +982,7 @@ Fr.SHORTWORDINSET := ( function(f,fgen,fone,ggen,gone,set,result,n)
         fi;
     od;
     return result;
-end);
+end;
 
 InstallMethod(ShortGroupWordInSet, "(FR) for a group, an object and an int",
         [IsGroup,IsObject,IsObject],
@@ -1093,17 +1093,17 @@ InstallGlobalFunction(ArtinRepresentation, function(n)
                                    S{[i+2..n]}))));
 end);
 
-Fr.ENDOISONE := ( function(x)
+Fr.ENDOISONE := function(x)
     return ForAll(GeneratorsOfGroup(Source(x)),s->s=s^x);
-end);
+end;
 
-Fr.ENDONORM := ( function(x)
+Fr.ENDONORM := function(x)
     if Fr.ENDOISONE(x) then
         return 0;
     else
         return LogInt(Maximum(List(GeneratorsOfGroup(Source(x)),s->Length(s^x)))^4,2);
     fi;
-end);
+end;
 #############################################################################
 
 #############################################################################
@@ -1170,7 +1170,7 @@ InstallMethod(ProductBOIIdeal, "for two ideals over ring with invertible basis",
     return c;
 end);
 
-Fr.DIMENSIONSERIES := ( function(A,n)
+Fr.DIMENSIONSERIES := function(A,n)
     local L, k, i;
     L := [AsTwoSidedIdeal(A,A)];
     i := AugmentationIdeal(A);
@@ -1181,7 +1181,7 @@ Fr.DIMENSIONSERIES := ( function(A,n)
         k := ProductBOIIdeal(k,i);
     od;
     return L;
-end);
+end;
 
 InstallMethod(DimensionSeries, "for an algebra with one",
         [IsAlgebra and HasAugmentationIdeal],
@@ -1340,9 +1340,9 @@ end);
 #############################################################################
 # Dirichlet series
 #############################################################################
-Fr.NEWDIRICHLETSERIES := ( function(arg)
+Fr.NEWDIRICHLETSERIES := function(arg)
     return Objectify(NewType(DS_FAMILY,IsDirichletSeries),arg);
-end);
+end;
 
 InstallMethod(DirichletSeries, [], function()
     return Fr.NEWDIRICHLETSERIES([],[],infinity);
@@ -1359,7 +1359,7 @@ end);
 InstallMethod(DirichletSeries, [IsList,IsList,IsInt], function(ind,coeff,n)
     return Fr.NEWDIRICHLETSERIES(ind,coeff,n);
 end);
-
+      
 InstallMethod(DirichletSeries, [IsDirichletSeries,IsInt],
         function(s,n)
     local p;
@@ -1412,12 +1412,12 @@ end);
 InstallMethod(\+, [IsDirichletSeries,IsDirichletSeries],
         function(s1,s2)
     local i, p, maxdeg, coeff, val;
-
+    
     maxdeg := Maximum(s1![3],s2![3]);
-
+    
     coeff := ShallowCopy(s1![1]);
     val := ShallowCopy(s1![2]);
-
+    
     for i in [1..Length(s2![1])] do
         p := PositionSorted(coeff,s2![1][i]);
         if p>Length(coeff) or coeff[p]<>s2![1][i] then
@@ -1457,12 +1457,12 @@ end);
 InstallMethod(\*, [IsDirichletSeries,IsDirichletSeries],
         function(s1,s2)
     local coeff, val, i, j, degree, p, maxdeg;
-
+    
     maxdeg := Maximum(s1![3],s2![3]);
 
     coeff := [];
     val := [];
-
+ 
     for i in [1..Length(s1![1])] do
         for j in [1..Length(s2![1])] do
             degree := s1![1][i]*s2![1][j];
@@ -1563,13 +1563,12 @@ InstallOtherMethod(Value, [IsDirichletSeries,IsRingElement],
 ##
 #F JenningsLieAlgebra
 ##
-Fr.LIEELEMENT := ( function(A,l)
+Fr.LIEELEMENT := function(A,l)
     return Objectify(A!.type,[A,l]);
-end);
+end;
 
-Fr.LIEEXTENDLCS := fail; # shut up warning
 
-Fr.LIECOMPUTEBASIS := ( function(A,d)
+Fr.LIECOMPUTEBASIS := function(A,d)
     local i, l;
 
     if IsBound(A!.basis[d]) then return; fi;
@@ -1583,9 +1582,9 @@ Fr.LIECOMPUTEBASIS := ( function(A,d)
     od;
     A!.transversal[d] := List(A!.pcp(Range(A!.hom[d])),
                               x->PreImagesRepresentativeNC(A!.hom[d],x));
-end);
+end;
 
-Fr.JENNINGSSERIES := ( function(G,p,d)
+Fr.JENNINGSSERIES := function(G,p,d)
     local n, L, C, T;
 
     L := [G];
@@ -1599,13 +1598,13 @@ Fr.JENNINGSSERIES := ( function(G,p,d)
         fi;
     od;
     return L;
-end);
+end;
 
 # a hack to shut up the GAP compiler warning
 if not IsBound(PqEpimorphism) then PqEpimorphism := ReturnFail; fi;
 if not IsBound(NqEpimorphismNilpotentQuotient) then NqEpimorphismNilpotentQuotient := ReturnFail; fi;
 
-Fr.LIEEXTENDLCS := ( function(A,d)
+Fr.LIEEXTENDLCS := function(A,d)
     local i;
 
     if d<=A!.degree then return; fi;
@@ -1625,7 +1624,7 @@ Fr.LIEEXTENDLCS := ( function(A,d)
         Unbind(A!.basis[i]);
         Fr.LIECOMPUTEBASIS(A,i);
     od;
-end);
+end;
 
 if PqEpimorphism=ReturnFail then Unbind(PqEpimorphism); fi;
 if NqEpimorphismNilpotentQuotient=ReturnFail then Unbind(NqEpimorphismNilpotentQuotient); fi;
@@ -1828,7 +1827,7 @@ InstallMethod(\*, "(FR) for an FP Lie algebra element and a scalar",
     return Fr.LIEELEMENT(X![1],X![2]*Y);
 end);
 
-Fr.PTHPOWER := ( function(X,A,p,s)
+Fr.PTHPOWER := function(X,A,p,s)
     local m, i, ii, j, t;
     m := [];
     for i in BoundPositions(X![2]) do
@@ -1855,7 +1854,7 @@ Fr.PTHPOWER := ( function(X,A,p,s)
         od;
     od;
     return m;
-end);
+end;
 
 InstallMethod(\^, "(FR) for an FR Lie algebra element and a p-power",
         [IsLieObject and IsLieFpElementRep,IsPosInt],
@@ -1900,7 +1899,7 @@ InstallMethod(ViewString, "(FR) for a FP Lie algebra element",
 end);
 Fr.INSTALLPRINTERS(IsLieObject and IsLieFpElementRep);
 
-Fr.LIE2VECTOR := ( function(dims,dim,x)
+Fr.LIE2VECTOR := function(dims,dim,x)
     local i, v;
     v := List([1..dim],i->Zero(x![1]!.ring));
     for i in BoundPositions(x![2]) do
@@ -1915,7 +1914,7 @@ Fr.LIE2VECTOR := ( function(dims,dim,x)
     ConvertToVectorRep(v);
     MakeImmutable(v);
     return v;
-end);
+end;
 
 InstallHandlingByNiceBasis("IsLieFpElementSpace", rec(
         detect := function(R,l,V,z)
@@ -1977,10 +1976,10 @@ end));
 InstallMethod(SolutionMatModN, [IsMatrix,IsVector,IsPosInt],
         function(mat,vec,N)
     local sol, i, p, s0, M, row;
-
+    
     sol := List(mat,row->0);
     if N=1 then return sol; fi; # bug with FactorsInt containing 1
-
+    
     mat := SmithNormalFormIntegerMatTransforms(mat);
     vec := vec*mat.coltrans;
     row := mat.rowtrans;
@@ -2002,14 +2001,14 @@ InstallMethod(SolutionMatModN, [IsMatrix,IsVector,IsPosInt],
         sol := sol + M*s0;
         M := M*p;
     od;
-
+    
     return sol*row;
 end);
 
-Fr.FRAC := ( function(x)
+Fr.FRAC := function(x)
     x := x-Int(x);
     if x>=0 then return x; else return x+1; fi;
-end);
+end;
 
 # solve rational linear equation in Q/Z.
 # for now, only treat integer matrix.
@@ -2018,7 +2017,7 @@ end);
 InstallMethod(SolutionMatMod1, [IsMatrix, IsVector],
         function(mat,vec)
     local sol, N, d, i, snf, row;
-
+    
     # non-optimal: should store the Smith normal form as an attribute
     snf := SmithNormalFormIntegerMatTransforms(mat);
     vec := vec*snf.coltrans;
@@ -2032,10 +2031,10 @@ InstallMethod(SolutionMatMod1, [IsMatrix, IsVector],
         else
             d := 0;
         fi;
-
+        
         if d=0 then
             if Fr.FRAC(vec[i])<>0 then return fail; fi; # no solution
-
+            
             if i<=Length(snf.normal) then
                 Add(sol,[0]); # infinite set of solutions, this is one
             fi;
@@ -2091,7 +2090,7 @@ InstallMethod(DegreeOfProjectiveRepresentation, [IsProjectiveRepresentation],
         function(rep)
     return Length(Image(rep,One(Source(rep))));
 end);
-
+        
 InstallMethod(Degree, [IsProjectiveRepresentation],
         DegreeOfProjectiveRepresentation);
 
@@ -2101,17 +2100,17 @@ InstallMethod(Degree, [IsProjectiveRepresentation],
 InstallMethod(ProjectiveExtension, [IsLinearRepresentation, IsGroup],
         function(rep, group)
     local n, rank, transversal, mat, res, t, g, P, m, a, b;
-
+     
     n := Source(rep);
-
+    
     if n=group then # special cases, which GAP doesn't handle well
         return rep;
     elif IsTrivial(n) then
         return LinearRepresentationByImages(group,Range(rep),GeneratorsOfGroup(group),List(GeneratorsOfGroup(group),x->One(Range(rep))));
     fi;
-
+    
     rank := Length(Image(rep,One(n)));
-
+ 
     res := [];
     transversal := List(RightTransversal(group,n),x->CanonicalRightCosetElement(n,x));
     for t in transversal do
@@ -2139,7 +2138,7 @@ InstallMethod(ProjectiveExtension, [IsLinearRepresentation, IsGroup],
         t := CanonicalRightCosetElement(n,x);
         return Image(rep,x/t)*res[Position(transversal,t)];
     end);
-end);
+end);    
 
 InstallMethod(ProjectiveExtension, [IsProjectiveRepresentation, IsGroup],
         function(rep, group)
@@ -2147,7 +2146,7 @@ InstallMethod(ProjectiveExtension, [IsProjectiveRepresentation, IsGroup],
     if Source(rep)=group then
         return rep;
     fi;
-
+    
     # don't bother
     TryNextMethod();
 end);
@@ -2157,10 +2156,10 @@ InstallMethod(ProjectiveQuotient, [IsProjectiveRepresentation,IsGroupHomomorphis
     return ProjectiveRepresentationByFunction(Image(epi),Range(rep),
                    x->CanonicalRightCosetElement(Kernel(epi),PreImagesRepresentativeNC(epi,x))^rep);
 end);
-
+        
 InstallMethod(CoboundaryMatrix, [IsGroup], function(G)
     local mat, i, j, k, m, elements;
-
+    
     elements := AsSortedList(G);
     mat := [];
     for i in [1..Length(elements)] do
@@ -2197,7 +2196,7 @@ end);
 InstallMethod(TensorProductOp, [IsLinearRepresentation,IsLinearRepresentation],
         function(r1,r2)
     local range, g, gens, img;
-
+    
     g := Source(r1);
     gens := GeneratorsOfGroup(g);
     img := List(gens,x->KroneckerProduct(x^r1,x^r2));
@@ -2208,10 +2207,10 @@ end);
 InstallMethod(TensorProductOp, [IsProjectiveRepresentation,IsProjectiveRepresentation],
         function(r1,r2)
     local range, g, img;
-
+    
     g := Source(r1);
     img := List(AsSortedList(g),x->KroneckerProduct(x^r1,x^r2));
-
+    
     return ProjectiveRepresentationByFunction(g,Group(img),x->KroneckerProduct(x^r1,x^r2));
 end);
 
@@ -2219,9 +2218,9 @@ end);
 InstallMethod(AreCohomologous, [IsList,IsList,IsGroup],
         function(c1,c2,Q)
     local elements, diff, i, j, k, m, denom;
-
+    
     if c1=c2 then return true; fi; # speedup
-
+    
     return SolutionMatMod1(CoboundaryMatrix(Q),c1-c2)<>fail;
 end);
 

@@ -38,7 +38,7 @@ InstallMethod(FRMachineRWS, "(FR) for an algebra machine",
     return rws;
 end);
 
-Fr.ALGEBRAISZERO := ( function(M,x)
+Fr.ALGEBRAISZERO := function(M,x)
     local rws, todo, i;
 
     rws := NewFRMachineRWS(M);
@@ -54,5 +54,5 @@ Fr.ALGEBRAISZERO := ( function(M,x)
     od;
     rws.commit();
     return true;
-end);
+end;
 

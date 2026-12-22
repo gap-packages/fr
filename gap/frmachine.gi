@@ -101,15 +101,15 @@ InstallOtherMethod(FRMachineNC, "(FR) for a family, a free monoid, a list of tra
     return M;
 end);
 
-Fr.COPYFRMACHINE := ( function(m)
+Fr.COPYFRMACHINE := function(m)
     return Objectify(NewType(FamilyObj(m), First([IsGroupFRMachine,IsMonoidFRMachine,IsSemigroupFRMachine],p->Tester(p)(m) and p(m)) and IsFRMachineStdRep),
                    rec(free := m!.free,
                        pack := m!.pack,
                        transitions := m!.transitions,
                        output := m!.output));
-end);
+end;
 
-Fr.ANY2OUT := ( function(x,n)
+Fr.ANY2OUT := function(x,n)
     if IsList(x) then
         return x;
     elif IsTransformation(x) then
@@ -117,9 +117,9 @@ Fr.ANY2OUT := ( function(x,n)
     elif IsPerm(x) then
         return ListPerm(x,n);
     fi;
-end);
+end;
 
-Fr.CHECKLENGTHSCONTENTS := ( function(t, transitions, output)
+Fr.CHECKLENGTHSCONTENTS := function(t, transitions, output)
     # check validity of arguments;
     # unpack FR elements contained in the transitions;
     # set t.F
@@ -179,7 +179,7 @@ Fr.CHECKLENGTHSCONTENTS := ( function(t, transitions, output)
             return fail;
         fi;
     od;
-end);
+end;
 
 InstallMethod(FRMachine, "(FR) for a list of transitions and a list of outputs",
         [IsList, IsList],
@@ -280,7 +280,7 @@ InstallMethod(String, "(FR) for an FR machine",
     return Fr.CONCAT("FRMachine(...,",M!.output,")");
 end);
 
-Fr.DISPLAYFRMACHINE := ( function(M)
+Fr.DISPLAYFRMACHINE := function(M)
     local a, i, j, g, alen, slen, glen, ablank, sblank, gblank, arule, grule, srule, StringId, s;
     a := AlphabetOfFRObject(M);
     g := GeneratorsOfFRMachine(M);
@@ -330,7 +330,7 @@ Fr.DISPLAYFRMACHINE := ( function(M)
     for i in [1..Length(a)] do Fr.APPEND(s,srule[i],arule,"+"); od;
     Fr.APPEND(s,"\n");
     return s;
-end);
+end;
 
 InstallMethod(DisplayString, "(FR) for an FR machine",
         [IsFRMachine and IsFRMachineStdRep],
@@ -361,22 +361,22 @@ InstallOtherMethod(ZeroOp, "(FR) for an FR machine",
 ##
 InstallTrueMethod(IsInvertible, IsGroupFRMachine);
 
-Fr.ISINVERTIBLE := ( function(l)
+Fr.ISINVERTIBLE := function(l)
     return Set(l)=[1..Length(l)];
-end);
+end;
 
-Fr.INVERSE := ( function(l) # inverse of transformation, given as list
+Fr.INVERSE := function(l) # inverse of transformation, given as list
     local r;
     r := [];
     r{l} := [1..Length(l)];
     return r;
-end);
+end;
 
-Fr.ISONE := ( function(l) # identity mapping, given as list
+Fr.ISONE := function(l) # identity mapping, given as list
     return l=[1..Length(l)];
-end);
+end;
 
-Fr.PREIMAGE := ( Position); # preimage of point under transformation
+Fr.PREIMAGE := Position; # preimage of point under transformation
 
 InstallMethod(InverseOp, "(FR) for a group FR machine",
         [IsGroupFRMachine],
@@ -408,15 +408,15 @@ end);
 ##
 #M Products
 ##
-Fr.SET_NAME := ( function(args,sep,obj)
+Fr.SET_NAME := function(args,sep,obj)
     local i, s, n;
     for i in args do if not HasName(i) then return; fi; od;
     s := ShallowCopy(Name(args[1]));
     for i in [2..Length(args)] do Append(s,sep); Append(s,Name(args[i])); od;
     SetName(obj,s);
-end);
+end;
 
-Fr.MAKENAMESUNIQUE := ( function(sgen)
+Fr.MAKENAMESUNIQUE := function(sgen)
     local i, j, nonunique;
     nonunique := Set(Filtered(Collected(Concatenation(sgen)),x->x[2]>1),x->x[1]);
     RemoveSet(nonunique,"<identity ...>");
@@ -427,9 +427,9 @@ Fr.MAKENAMESUNIQUE := ( function(sgen)
             fi;
         od;
     od;
-end);
+end;
 
-Fr.LARGESTDENOMINATOR := ( function(arg)
+Fr.LARGESTDENOMINATOR := function(arg)
     # returns homomorphisms from all its arguments' free stateset to
     # a free object of highest structure (group > monoid > semigroup).
     # the last entry in the returned list is a list of appropriate generators
@@ -498,9 +498,9 @@ Fr.LARGESTDENOMINATOR := ( function(arg)
     fi;
     Add(c,gen);
     return c;
-end);
+end;
 
-Fr.FRMSUM := ( function(arg)
+Fr.FRMSUM := function(arg)
     local c, gen, trans, out, i, j, sum;
 
     c := CallFuncList(Fr.LARGESTDENOMINATOR,arg);
@@ -518,15 +518,15 @@ Fr.FRMSUM := ( function(arg)
     SetCorrespondence(sum,c);
     Fr.SET_NAME(arg,"+",sum);
     return sum;
-end);
+end;
 
-Fr.FRMMINSUM := ( function(left,right)
+Fr.FRMMINSUM := function(left,right)
     local sum, r;
     sum := Fr.FRMSUM(left,right);
     r := Minimized(sum);
     r!.Correspondence := List(Correspondence(sum),x->x*Correspondence(r));
     return r;
-end);
+end;
 
 InstallMethod(\+, "(FR) for two FR machines",
         IsIdenticalObj,
@@ -885,7 +885,7 @@ InstallMethod(Transitions, "(FR) for an FR machine and a state expressed as an i
     fi;
 end);
 
-Fr.FRMTRANSITION := ( function(M,l,p)
+Fr.FRMTRANSITION := function(M,l,p)
     local w, i;
     if IsMonoid(M!.free) then
         w := One(M!.free);
@@ -910,7 +910,7 @@ Fr.FRMTRANSITION := ( function(M,l,p)
         fi;
     od;
     return w;
-end);
+end;
 
 InstallMethod(Transition, "(FR) for an FR machine, a state expressed as a list, and an input",
         [IsFRMachine and IsFRMachineStdRep, IsList, IsPosInt],
@@ -1292,7 +1292,7 @@ InstallMethod(AsGroupFRMachine, "(FR) for a group FR machine",
     return M;
 end);
 
-Fr.ASGROUPFRMACHINE := ( function(M)
+Fr.ASGROUPFRMACHINE := function(M)
     local f, N, h, s;
     if not ForAll(M!.output,Fr.ISINVERTIBLE) then return fail; fi;
     s := GeneratorsOfFRMachine(M);
@@ -1301,7 +1301,7 @@ Fr.ASGROUPFRMACHINE := ( function(M)
     N := FRMachineNC(FamilyObj(M),f,List(M!.transitions,r->List(r,w->w^h)),M!.output);
     SetCorrespondence(N,h);
     return N;
-end);
+end;
 InstallMethod(AsGroupFRMachine, "(FR) for a monoid FR machine",
         [IsMonoidFRMachine],
         Fr.ASGROUPFRMACHINE);
@@ -1416,15 +1416,15 @@ InstallMethod(AsSemigroupFRMachine, "(FR) for a semigroup FR machine",
     return M;
 end);
 
-Fr.HOM2MACHINE := ( function(f,tester,g)
+Fr.HOM2MACHINE := function(f,tester,g)
     local s;
     s := Source(f);
     if not tester(s) or s<>Range(f) then
         return fail;
     fi;
     return FRMachineNC(FRMFamily([1]),s,List(g(s),x->[x^f]),List(g(s),x->[1]));
-end);
-
+end;
+    
 InstallMethod(AsGroupFRMachine, "(FR) for a group homomorphism",
         [IsGroupHomomorphism],
         f->Fr.HOM2MACHINE(f,IsFreeGroup,GeneratorsOfGroup));
@@ -1442,7 +1442,7 @@ InstallMethod(AsSemigroupFRMachine, "(FR) for a semigroup homomorphism",
 ##
 #M Minimized(FRMachine)
 ##
-Fr.MINIMIZERWS_MAKERULES := ( function(rws,p)
+Fr.MINIMIZERWS_MAKERULES := function(rws,p)
     # p is a tuple [generators,inverses,isone?,rules]
     # this command recomputes the rules
     local i, l;
@@ -1460,9 +1460,9 @@ Fr.MINIMIZERWS_MAKERULES := ( function(rws,p)
             Add(p[4],[[l,l],[]]);
         fi;
     fi;
-end);
+end;
 
-Fr.MINIMIZERWS := ( function(M)
+Fr.MINIMIZERWS := function(M)
     local rws, gens, h, i, j, si, p, part, newpart, changed;
 
     rws := NewFRMachineRWS(M);
@@ -1531,7 +1531,7 @@ Fr.MINIMIZERWS := ( function(M)
     rws.commit();
     rws.partition := part;
     return rws;
-end);
+end;
 
 InstallMethod(Minimized, "(FR) for a group/monoid/semigroup FR machine",
         [IsFRMachine and IsFRMachineStdRep],
@@ -1655,7 +1655,7 @@ end);
 
 ################################################################
 # change basis of FR machine
-Fr.CHANGEFRMACHINEBASIS := ( function(M,l,p)
+Fr.CHANGEFRMACHINEBASIS := function(M,l,p)
     local trans, i, d, newM;
     d := Size(AlphabetOfFRObject(M));
     while Length(l)<>d or not ForAll(l,x->x in StateSet(M)) do
@@ -1670,18 +1670,18 @@ Fr.CHANGEFRMACHINEBASIS := ( function(M,l,p)
     od;
     newM := FRMachineNC(FamilyObj(M),StateSet(M),trans,List(M!.output,r->ListPerm(PermList(r)^p,d)));
     return newM;
-end);
+end;
 
 InstallMethod(ChangeFRMachineBasis, "(FR) for a group FR machine and a list",
         [IsGroupFRMachine, IsCollection],
         function(M,l)
     return ChangeFRMachineBasis(M,l,());
-end);
+end);	
 InstallMethod(ChangeFRMachineBasis, "(FR) for a group FR machine and a permutation",
         [IsGroupFRMachine, IsPerm],
         function(M,p)
     return ChangeFRMachineBasis(M,List(AlphabetOfFRObject(M),x->One(StateSet(M))),p);
-end);
+end);	
 InstallMethod(ChangeFRMachineBasis, "(FR) for a group FR machine, a list and a permutation",
         [IsGroupFRMachine, IsCollection, IsPerm],
     Fr.CHANGEFRMACHINEBASIS);
@@ -1690,7 +1690,7 @@ InstallMethod(ChangeFRMachineBasis, "(FR) for an FR machine",
         [IsGroupFRMachine],
         function(M)
     local cycles, basis, s, t, u, v;
-
+    
     # gather all permutation cycles
     cycles := [];
     for s in GeneratorsOfFRMachine(M) do
@@ -1700,7 +1700,7 @@ InstallMethod(ChangeFRMachineBasis, "(FR) for an FR machine",
             fi;
         od;
     od;
-
+    
     basis := [];
     while cycles<>[] do
         # first cycle connected to the partial basis
@@ -1725,20 +1725,20 @@ InstallMethod(ChangeFRMachineBasis, "(FR) for an FR machine",
     return ChangeFRMachineBasis(M,basis,());
 end);
 
-Fr.RIGHTACTMACHINE := ( function(M,f)
+Fr.RIGHTACTMACHINE := function(M,f)
     local S;
     S := StateSet(M);
     if S<>Source(f) or S<>Range(f) then
         Error("\*: source, range and stateset must be the same\n");
     fi;
     return FRMachineNC(FamilyObj(M),S,List(M!.transitions,r->List(r,x->x^f)),M!.output);
-end);
+end;
 
 InstallMethod(\*, "(FR) for an FR machine and a mapping",
         [IsFRMachine and IsFRMachineStdRep, IsMapping],
         Fr.RIGHTACTMACHINE);
 
-Fr.LEFTACTMACHINE := ( function(f,M)
+Fr.LEFTACTMACHINE := function(f,M)
     local S, trans, out, i, pi, x;
     S := StateSet(M);
     if S<>Source(f) or S<>Range(f) then
@@ -1747,20 +1747,20 @@ Fr.LEFTACTMACHINE := ( function(f,M)
     pi := WreathRecursion(M);
     trans := [];
     out := [];
-
+    
     for i in [1..Length(M!.output)] do
         x := pi(GeneratorsOfFRMachine(M)[i]^f);
         Add(trans,x[1]);
         Add(out,x[2]);
     od;
     return FRMachineNC(FamilyObj(M),S,trans,out);
-end);
+end;
 
 InstallMethod(\*, "(FR) for a mapping and an FR machine",
         [IsMapping, IsFRMachine and IsFRMachineStdRep],
         Fr.LEFTACTMACHINE);
 
-Fr.CONJACTMACHINE := ( function(M,f)
+Fr.CONJACTMACHINE := function(M,f)
     local S, newS, trans, out, i, pi, x, finv;
     S := StateSet(M);
     if S<>Source(f) then
@@ -1778,7 +1778,7 @@ Fr.CONJACTMACHINE := ( function(M,f)
         Add(out,x[2]);
     od;
     return FRMachineNC(FamilyObj(M),newS,trans,out);
-end);
+end;
 
 InstallMethod(\^, "(FR) for a group FR machine and a mapping",
         [IsFRMachine and IsFRMachineStdRep, IsMapping],
