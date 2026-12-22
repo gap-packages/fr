@@ -633,9 +633,9 @@ neither positive nor negative, could be found; however, the cases
 where the calculation actually terminates have been most useful.
 
 <P/> The number of words to consider in the search is
-controlled by the variable <C>SEARCH@FR.volume</C> (initially 5000),
+controlled by the variable <C>Fr.SEARCH.volume</C> (initially 5000),
 and the maximal depth of the tree in which to search is controlled by
-the variable <C>SEARCH@FR.depth</C> (initially 6). These limits can be
+the variable <C>Fr.SEARCH.depth</C> (initially 6). These limits can be
 modified in any function call using &GAP;'s options mechanism, e.g. in
 <C>Index(G,H:FRdepth:=5,FRvolume:=100)</C>.
 
@@ -1316,7 +1316,7 @@ gap> Inverse(bacher(5));
     <Package>FR</Package>.
   </Description>
 </ManSection>
-<#Include Label="SEARCH@">
+<#Include Label="Fr.SEARCH">
 </Section>
 
 </Chapter>
