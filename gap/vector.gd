@@ -51,7 +51,7 @@ DeclareSynonym("IsTransitionTensor", IsList);
 ## <#GAPDoc Label="IsVectorFRMachineRep">
 ## <ManSection>
 ##   <Filt Name="IsVectorFRMachineRep" Arg="obj"/>
-##   <Returns><K>true</K> if <A>obj</A> is a vector machine</Returns>
+##   <Returns><K>true</K> if <A>obj</A> is a vector machine.</Returns>
 ##   <Description>
 ##     A <E>vector machine</E> is a representation of a linear machine by
 ##     a finite-dimensional vector space (implicit in the structure), a
@@ -84,7 +84,7 @@ DeclareHandlingByNiceBasis("IsLinearFRElementSpace",
 ##     This function returns the state reached by <A>m</A> when
 ##     started in state <A>s</A> and performing output <M>a\to b</M>.
 ## <Example><![CDATA[
-## gap> M := AsVectorMachine(Rationals,FRMachine(GuptaSidkiGroup.2));
+## gap> M := AsVectorMachine(Rationals,UnderlyingFRMachine(GuptaSidkiGroup.2));
 ## <Linear machine on alphabet Rationals^3 with 4-dimensional stateset>
 ## gap> Transition(M,[1,0,0,0],[1,0,0],[1,0,0]);
 ## [ 0, 1, 0, 0 ]
@@ -102,14 +102,14 @@ DeclareHandlingByNiceBasis("IsLinearFRElementSpace",
 ##
 ## <ManSection>
 ##   <Oper Name="Transitions" Arg="m, s, a"/>
-##   <Returns>An vector of elements of <A>m</A>'s stateset.</Returns>
+##   <Returns>A vector of elements of <A>m</A>'s stateset.</Returns>
 ##   <Description>
 ##     This function returns the state reached by <A>m</A> when
 ##     started in state <A>s</A> and receiving input <A>a</A>.
 ##     The output is a vector, indexed by the alphabet's basis, of output
 ##     states.
 ## <Example><![CDATA[
-## gap> M := AsVectorMachine(Rationals,FRMachine(GuptaSidkiGroup.2));
+## gap> M := AsVectorMachine(Rationals,UnderlyingFRMachine(GuptaSidkiGroup.2));
 ## <Linear machine on alphabet Rationals^3 with 4-dimensional stateset>
 ## gap> Transitions(M,[1,0,0,0],[1,0,0]);
 ## [ [ 0, 1, 0, 0 ], [ 0, 0, 0, 0 ], [ 0, 0, 0, 0 ] ]
@@ -124,7 +124,7 @@ DeclareHandlingByNiceBasis("IsLinearFRElementSpace",
 ## <ManSection>
 ##   <Oper Name="NestedMatrixState" Arg="e, i, j"/>
 ##   <Oper Name="NestedMatrixCoefficient" Arg="e, i, j"/>
-##   <Returns>A coefficent of an iterated decomposition of <A>e</A>.</Returns>
+##   <Returns>A coefficient of an iterated decomposition of <A>e</A>.</Returns>
 ##   <Description>
 ##     The first form returns the entry at position <M>(i,j)</M> of
 ##     <A>e</A>'s decomposition. Both of <A>i,j</A> are lists. The second
@@ -202,7 +202,7 @@ DeclareHandlingByNiceBasis("IsLinearFRElementSpace",
 ## <Example><![CDATA[
 ## gap> n := 3;;
 ## gap> shift := VectorElement(CyclotomicField(n), [[[[1,0],[0,0]],
-##      [[0,0],[0,1]]],[[[0,1],[0,0]],[[1,0],[0,0]]]],[1,E(n)],[1,0]);
+## >    [[0,0],[0,1]]],[[[0,1],[0,0]],[[1,0],[0,0]]]],[1,E(n)],[1,0]);
 ## <Linear element on alphabet CF(3)^2 with 2-dimensional stateset>
 ## gap> IsConvergent(shift);
 ## true
@@ -239,7 +239,7 @@ DeclareHandlingByNiceBasis("IsLinearFRElementSpace",
 ## <Example><![CDATA[
 ## gap> n := 3;;
 ## gap> shift := VectorElement(CyclotomicField(n), [[[[1,0],[0,0]],
-##      [[0,0],[0,1]]],[[[0,1],[0,0]],[[1,0],[0,0]]]],[1,E(n)],[1,0]);
+## >    [[0,0],[0,1]]],[[[0,1],[0,0]],[[1,0],[0,0]]]],[1,E(n)],[1,0]);
 ## <Linear element on alphabet CF(3)^2 with 2-dimensional stateset>
 ## gap> Display(Activity(shift,2));
 ## [ [     1,     0,     0,     0 ],
@@ -272,11 +272,11 @@ DeclareHandlingByNiceBasis("IsLinearFRElementSpace",
 ##     triangular, <M>D</M> is diagonal, and <M>U</M> is upper triangular
 ##     (see <Ref Prop="IsLowerTriangularFRElement"/> etc.).
 ##
-##     <P/> The result is returned thas a list with entries <M>L,D,U</M>.
+##     <P/> The result is returned as a list with entries <M>L,D,U</M>.
 ##     Note that it is not guaranteed to succeed. For more examples, see
 ##     Section <Ref Label="bacher"/>.
 ## <Example><![CDATA[
-## gap> List([0..7],s->List([0..7],t->E(4)^ValuationInt(Binomial(s+t,s),2)));;
+## gap> List([0..7],s->List([0..7],t->E(4)^PadicValuation(Binomial(s+t,s),2)));;
 ## gap> A := GuessVectorElement(last);
 ## <Linear element on alphabet GaussianRationals^2 with 2-dimensional stateset>
 ## gap> LDU := LDUDecompositionFRElement(A);
@@ -310,7 +310,7 @@ DeclareHandlingByNiceBasis("IsLinearFRElementSpace",
 ## <Example><![CDATA[
 ## gap> n := 3;;
 ## gap> shift := VectorElement(CyclotomicField(n), [[[[1,0],[0,0]],
-##      [[0,0],[0,1]]],[[[0,1],[0,0]],,[[1,0],[0,0]]]],[1,E(n)],[1,0]);;
+## >    [[0,0],[0,1]]],[[[0,1],[0,0]],[[1,0],[0,0]]]],[1,E(n)],[1,0]);
 ## <Linear element on alphabet CF(3)^2 with 2-dimensional stateset>
 ## gap> GuessVectorElement(Activity(shift,3)); last=shift;
 ## <Linear element on alphabet CF(3)^2 with 2-dimensional stateset>
@@ -358,9 +358,9 @@ DeclareOperation("LDUDecompositionFRElement", [IsLinearFRElement]);
 ## <#GAPDoc Label="VectorMachine">
 ## <ManSection>
 ##   <Oper Name="VectorMachine" Arg="domain, transitions, output"/>
-##   <Oper Name="VectorElement" Arg="domain, transitions, output, init"/>
+##   <Oper Name="VectorElement" Arg="domain, transitions, output, init[, category]"/>
 ##   <Oper Name="VectorMachineNC" Arg="fam, transitions, output"/>
-##   <Oper Name="VectorElementNC" Arg="fam, transitions, output, init, category"/>
+##   <Oper Name="VectorElementNC" Arg="fam, transitions, output, init"/>
 ##   <Returns>A new vector machine/element.</Returns>
 ##   <Description>
 ##     This function constructs a new linear machine or element, of vector type.
@@ -484,7 +484,7 @@ DeclareAttribute("AssociativeObject",IsObject);
 ## ---+-----+-----+
 ## gap> A := AsLinearMachine(Rationals,I4Machine);
 ## <Linear machine on alphabet Rationals^2 with 3-dimensional stateset>
-## Correspondence(A);
+## gap> Correspondence(A);
 ## [ [ 1, 0, 0 ], [ 0, 1, 0 ], [ 0, 0, 1 ] ]
 ## gap> Display(A);
 ##  Rationals |   1   |   2   |
@@ -563,8 +563,11 @@ DeclareAttribute("AssociativeObject",IsObject);
 ## gap> B := AsAlgebraElement(A);
 ## <Rationals^2|(1)*x.1>
 ## gap> C := AsVectorElement(B);
+## <Linear element on alphabet Rationals^2 with 2-dimensional stateset>
 ## gap> A=B; B=C;
+## #I  \=: converting first argument to algebra element
 ## true
+## #I  \=: converting second argument to algebra element
 ## true
 ## ]]></Example>
 ##   </Description>
@@ -583,6 +586,7 @@ DeclareAttribute("AssociativeObject",IsObject);
 ## gap> AsAlgebraElement(A)=AsAlgebraElement(Rationals,I4Monoid.1);
 ## true
 ## gap> A=AsAlgebraElement(A);
+## #I  \=: converting first argument to algebra element
 ## true
 ## ]]></Example>
 ##   </Description>
@@ -611,7 +615,7 @@ DeclareOperation("AsAlgebraElement", [IsLinearFRElement]);
 ## <#GAPDoc Label="IsAlgebraFRMachineRep">
 ## <ManSection>
 ##   <Filt Name="IsAlgebraFRMachineRep" Arg="obj"/>
-##   <Returns><K>true</K> if <A>obj</A> is an algebra machine</Returns>
+##   <Returns><K>true</K> if <A>obj</A> is an algebra machine.</Returns>
 ##   <Description>
 ##     An <E>algebra machine</E> is a representation of a linear machine by
 ##     a finitely generated free algebra, a tensor of transitions, indexed
@@ -641,8 +645,8 @@ DeclareRepresentation("IsAlgebraFRMachineRep",
 ##
 ## <#GAPDoc Label="AlgebraMachine">
 ## <ManSection>
-##   <Oper Name="AlgebraMachine" Arg="[domain] ring, transitions, output"/>
-##   <Oper Name="AlgebraElement" Arg="[domain] ring, transitions, output, init"/>
+##   <Oper Name="AlgebraMachine" Arg="[domain, ]ring, transitions, output"/>
+##   <Oper Name="AlgebraElement" Arg="[domain, ]ring, transitions, output, init"/>
 ##   <Oper Name="AlgebraMachineNC" Arg="fam, ring, transitions, output"/>
 ##   <Oper Name="AlgebraElementNC" Arg="fam, ring, transitions, output, init"/>
 ##   <Returns>A new algebra machine/element.</Returns>

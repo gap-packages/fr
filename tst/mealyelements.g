@@ -11,7 +11,7 @@
 ##  during a GAP session.
 #############################################################################
 
-# We input the elements corresponding to the states of the machines of mealyelachines.g
+# We input the elements corresponding to the states of the machines of mealymachines.g
 
 Read(Filename(DirectoriesPackageLibrary("fr","tst"),"mealymachines.g"));
 mealyel := [];
@@ -49,7 +49,7 @@ end;
 Add(mealyel[1], List(["e","a","b","c","d"], i -> MealyElement(Domain(["e","a","b","c","d"]), Domain(["x","y"]), trans, out, i)));
 Add(mealyel[1], mealym[1][1]{[1..5]});
 
-# m2 : Grigorchuk group (on a 8-ary tree)
+# m2 : Grigorchuk group (on an 8-ary tree)
 
 Add(mealyel, []);
 e := ListWithIdenticalEntries(8, 4);

@@ -768,7 +768,7 @@ BindGlobal("RattaggiGroup",
                    2_70 := VHGroup([1,1,-1,-2],[1,2,-2,-1],[1,3,-2,1],
                            [1,-3,2,3],[1,-2,-2,-3],[2,1,-2,2]),
                    
-                   # PROP 3.27: (PGL(2,13),PGL(2,17)), virtually simplex
+                   # PROP 3.27: (PGL(2,13),PGL(2,17)), virtually simple
                    # if V=<1+2i+2j+2k,3+2i,1+4j,3+2i+2j>, then group is V/ZV
                    3_26 := VHGroup([1,1,3,3],[1,2,2,1],[1,3,4,2],
                            [1,4,6,8],[1,5,7,-1],[1,6,5,4],

@@ -6,7 +6,7 @@
 ##
 #############################################################################
 ##
-##  This file declares the category of elements of functionally recursive
+##  This file declares the category of functionally recursive
 ##  elements, i.e. machines with a distinguished state.
 ##
 #############################################################################
@@ -56,10 +56,10 @@
 ## <#GAPDoc Label="FREFamily">
 ## <ManSection>
 ##   <Oper Name="FREFamily" Arg="obj"/>
-##   <Returns>the family of FR elements on alphabet <A>obj</A>.</Returns>
+##   <Returns>The family of FR elements on alphabet <A>obj</A>.</Returns>
 ##   <Description>
 ##     The family of an FR object is the arity of the tree on which
-##     elements cat act; in other words, there is one family for each
+##     elements can act; in other words, there is one family for each
 ##     alphabet.
 ##
 ##     <P/> The argument may be an FR machine, an alphabet, or a family
@@ -107,7 +107,7 @@ DeclareProperty("IsInvertible", IsFRElement);
 ##   <Oper Name="AsGroupFRElement" Arg="e"/>
 ##   <Oper Name="AsMonoidFRElement" Arg="e"/>
 ##   <Oper Name="AsSemigroupFRElement" Arg="e"/>
-##   <Returns>An FR element isomorphic to <A>m</A>, with a free group/monoid/semigroup as stateset.</Returns>
+##   <Returns>An FR element isomorphic to <A>e</A>, with a free group/monoid/semigroup as stateset.</Returns>
 ##   <Description>
 ##     This function constructs, from the FR element <A>e</A>, an isomorphic
 ##     FR element <C>f</C> with a free group/monoid/semigroup as stateset.
@@ -203,8 +203,8 @@ DeclareOperation("InitialState", [IsFRElement]);
 ##   <Description>
 ##     This function constructs a new FR element, belonging to family
 ##     <A>fam</A>. It has stateset the free group/semigroup/monoid
-##     <A>free</A>, and transitions described by <A>states</A> and
-##     <A>outputs</A>, and initial states <A>init</A>.
+##     <A>free</A>, and transitions described by <A>transitions</A> and
+##     <A>outputs</A>, and initial state <A>init</A>.
 ##
 ##     <P/> <A>transitions</A> is a list of lists;
 ##     <A>transitions</A>[<A>s</A>][<A>x</A>] is a word in <A>free</A>,
@@ -212,7 +212,7 @@ DeclareOperation("InitialState", [IsFRElement]);
 ##     <A>s</A> and fed input <A>x</A>.
 ##
 ##     <P/> <A>outputs</A> is a list of lists;
-##     <A>outputs</A>[<A>s</A>][<A>x</A>] is a output letter of the machine
+##     <A>outputs</A>[<A>s</A>][<A>x</A>] is the output letter of the machine
 ##     when it receives input <A>x</A> in state <A>s</A>.
 ##
 ##     <P/> <A>init</A> is a word in <A>free</A>.
@@ -220,7 +220,7 @@ DeclareOperation("InitialState", [IsFRElement]);
 ## gap> f := FreeGroup(2);
 ## <free group on the generators [ f1, f2 ]>
 ## gap> e := FRElementNC(FREFamily([1,2]),f,[[One(f),f.1],[One(f),f.2^-1]],
-##                       [[2,1],[2,1]],f.1);
+## >                     [[2,1],[2,1]],f.1);
 ## <2|f1>
 ## ]]></Example>
 ##   </Description>
@@ -245,7 +245,7 @@ DeclareOperation("InitialState", [IsFRElement]);
 ##     word, or a list of integers or FR elements describing the state
 ##     reached by the machine when started in state <A>s</A> and fed input
 ##     <A>x</A>. Positive integers indicate a generator, negative
-##     integers its inverse, the empty list in the identity state, and
+##     integers its inverse, the empty list the identity state, and
 ##     lists of length greater than one indicate a product of states.
 ##     If an entry is an FR element, then its machine is incorporated into
 ##     the newly constructed element.
@@ -255,14 +255,14 @@ DeclareOperation("InitialState", [IsFRElement]);
 ##     activity of state <A>s</A>.
 ##
 ##     <P/> <A>init</A> is either an associative word, an integer, or a list
-##     of integers describing the inital state of the machine.
+##     of integers describing the initial state of the machine.
 ## <Example><![CDATA[
 ## gap> tau := FRElement(["tau"],[[[],[1]]],[(1,2)],[1]);
 ## <2|tau>
 ## gap> tau1 := FRElement(["tau1","tau"],[[[],[2]],[[],[2]]],[(),(1,2)],1);
 ## <2|tau1>
 ## gap> (tau/tau1)^2;
-## <2|tau1*tau2^-1*tau1*tau2^-1>
+## <2|(tau*tau1^-1)^2>
 ## gap> IsOne(last);
 ## true
 ## ]]></Example>
@@ -274,7 +274,7 @@ DeclareOperation("InitialState", [IsFRElement]);
 ## gap> tau1 := FRElement(f,[[One(f),f.1],[One(f),f.1]],[(1,2),()],f.2);
 ## <2|tau1>
 ## gap> (tau/tau1)^2;
-## <2|tau1*tau2^-1*tau1*tau2^-1>
+## <2|(tau*tau1^-1)^2>
 ## gap> IsOne(last);
 ## true
 ## gap> tauX := FRElement(f,[[One(f),f.1],[One(f),f.1]],[(1,2),()],1);;
@@ -383,41 +383,41 @@ DeclareOperation("InitialState", [IsFRElement]);
 ## gap> e := FRElement([[[],[],[1]]],[(1,2,3)],[1]);
 ## <3|f1>
 ## gap> Display(e);
-##     |     1        2      3
+##  G  |     1        2      3
 ## ----+--------+--------+------+
 ##  f1 | <id>,2   <id>,3   f1,1
 ## ----+--------+--------+------+
 ## Initial state: f1
 ## gap> Display(DiagonalElement(0,e));
-##     |     1        2        3
+##  G  |     1        2        3
 ## ----+--------+--------+--------+
 ##  f1 |   f2,1   <id>,2   <id>,3
 ##  f2 | <id>,2   <id>,3     f2,1
 ## ----+--------+--------+--------+
 ## Initial state: f1
 ## gap> Display(DiagonalElement(1,e));
-##     |     1         2        3
+##  G  |     1         2        3
 ## ----+--------+---------+--------+
 ##  f1 |   f2,1   f2^-1,2   <id>,3
 ##  f2 | <id>,2    <id>,3     f2,1
 ## ----+--------+---------+--------+
 ## Initial state: f1
 ## gap> Display(DiagonalElement(2,e));
-##     |     1         2      3
+##  G  |     1         2      3
 ## ----+--------+---------+------+
 ##  f1 |   f2,1   f2^-2,2   f2,3
 ##  f2 | <id>,2    <id>,3   f2,1
 ## ----+--------+---------+------+
 ## Initial state: f1
 ## gap> Display(DiagonalElement(-1,e));
-##     |     1        2      3
+##  G  |     1        2      3
 ## ----+--------+--------+------+
 ##  f1 |   f2,1     f2,2   f2,3
 ##  f2 | <id>,2   <id>,3   f2,1
 ## ----+--------+--------+------+
 ## Initial state: f1
 ## gap> DiagonalElement(-1,e)=DiagonalElement(2,e);
-## true
+## false
 ## gap> Display(DiagonalElement([0,-1],e));
 ##  G  |     1        2        3
 ## ----+--------+--------+--------+
@@ -471,15 +471,14 @@ DeclareOperation("ComposeElement", [IsFRElementCollection, IsObject]);
 ##   <Description>
 ##     This function returns the transformation of <A>e</A>'s
 ##     alphabet, i.e. the action on strings of length 1 over the alphabet.
-##     This transformation is a permutation if <A>machine</A> is a group
-##     machine, and a transformation otherwise.
+##     This transformation is returned as a list of images.
 ## <Example><![CDATA[
 ## gap> tau := FRElement(["tau"],[[[],[1]]],[(1,2)],[1]);;
 ## gap> Output(tau);
-## (1,2)
-## zap := FRElement(["zap"],[[[],[1]]],[[1,1]],[1]);;
+## [ 2, 1 ]
+## gap> zap := FRElement(["zap"],[[[],[1]]],[[1,1]],[1]);;
 ## gap> Output(zap);
-## <1,1>
+## [ 1, 1 ]
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -506,8 +505,8 @@ DeclareOperation("ComposeElement", [IsFRElementCollection, IsObject]);
 ##     group elements) or a <Ref Func="Transformation" BookName="ref"/>
 ##     (for other elements). In the second form, it returns the
 ##     unique integer <C>i</C> such that the transformation <A>e</A> acts
-##     on <C>[1..Length(AlphabetOfFRObject(e))&circum;n]</C> as adding
-##     <C>i</C> in base <C>Length(alphabet(e))</C>, or
+##     on <C>[1..Length(AlphabetOfFRObject(e))&circum;l]</C> as adding
+##     <C>i</C> in base <C>Length(AlphabetOfFRObject(e))</C>, or
 ##     <K>fail</K> if no such <C>i</C> exists. In the third form, it returns
 ##     a &GAP; transformation. In the fourth form, it returns a permutation,
 ##     or <K>fail</K> if <A>e</A> is not invertible.
@@ -527,14 +526,14 @@ DeclareOperation("ComposeElement", [IsFRElementCollection, IsObject]);
 ## gap> Output(zap);
 ## [ 1, 1 ]
 ## gap> Activity(zap,3);
-## <1,1,1,2,1,2,3,4>
+## Transformation( [ 1, 1, 1, 2, 1, 2, 3, 4 ] )
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
 ##
 ## <ManSection>
 ##   <Oper Name="Transition" Arg="e,i" Label="FR element,input"/>
-##   <Returns>An element of <A>machine</A>'s stateset.</Returns>
+##   <Returns>An element of <A>e</A>'s stateset.</Returns>
 ##   <Description>
 ##     This function returns the state reached by <A>e</A> when
 ##     fed input <A>i</A>. This
@@ -553,7 +552,7 @@ DeclareOperation("ComposeElement", [IsFRElementCollection, IsObject]);
 ##
 ## <ManSection>
 ##   <Oper Name="Transitions" Arg="e" Label="FR element"/>
-##   <Returns>A list of elements of <A>machine</A>'s stateset.</Returns>
+##   <Returns>A list of elements of <A>e</A>'s stateset.</Returns>
 ##   <Description>
 ##     This function returns the states reached by <A>e</A> when
 ##     fed the alphabet as input.
@@ -561,7 +560,7 @@ DeclareOperation("ComposeElement", [IsFRElementCollection, IsObject]);
 ## gap> tau := FRElement(["tau"],[[[],[1]]],[(1,2)],[1]);;
 ## gap> Transitions(tau);
 ## [ <identity ...>, tau ]
-## gap> Transition(tau^2);
+## gap> Transitions(tau^2);
 ## [ tau, tau ]
 ## ]]></Example>
 ##   </Description>
@@ -575,22 +574,22 @@ DeclareOperation("ComposeElement", [IsFRElementCollection, IsObject]);
 ##   <Returns>A nested list describing the action of <A>e</A>.</Returns>
 ##   <Description>
 ##     This function returns a sequence of <M>l+1</M> lists; the <M>i</M>th
-##     list in the sequence is an <A>i-1</A>-fold nested list. The entry at
+##     list in the sequence is an <M>(i-1)</M>-fold nested list. The entry at
 ##     position <M>(x_1,\ldots,x_i)</M> is the transformation of the alphabet
 ##     induced by <A>e</A> under vertex <M>x_1\ldots x_i</M>.
 ##
 ##     <P/> The difference between the commands is the following:
 ##     <C>Portrait</C> returns transformations, <C>PortraitPerm</C> returns
-##     permutations, and and <C>PortraitInt</C> returns integers,
+##     permutations, and <C>PortraitInt</C> returns integers,
 ##     the power of the cycle <M>x\mapsto x+1</M> that represents the transformation,
 ##     as for the function <Ref Oper="ActivityInt"/>.
 ## <Example><![CDATA[
 ## gap> tau := FRElement(["tau"],[[[],[1]]],[(1,2)],[1]);;
 ## gap> Portrait(tau,0);
-## [ <2,1> ]
+## [ (1,2) ]
 ## gap> Portrait(tau,3);
-## [ <2,1>, [ <>, <2,1> ], [ [ <>, <> ], [ <>, <2,1> ] ],
-##   [ [ [ <>, <> ], [ <>, <> ] ], [ [ <>, <> ], [ <>, <2,1> ] ] ] ]
+## [ (1,2), [ (), (1,2) ], [ [ (), () ], [ (), (1,2) ] ],
+##   [ [ [ (), () ], [ (), () ] ], [ [ (), () ], [ (), (1,2) ] ] ] ]
 ## gap> PortraitPerm(tau,0);
 ## [ (1,2) ]
 ## gap> PortraitInt(tau,0);
@@ -604,7 +603,7 @@ DeclareOperation("ComposeElement", [IsFRElementCollection, IsObject]);
 ## </ManSection>
 ##
 ## <ManSection>
-##   <Oper Name="DecompositionOfFRElement" Arg="e [,n]"/>
+##   <Oper Name="DecompositionOfFRElement" Arg="e[,n]"/>
 ##   <Returns>A list describing the action and transitions of <A>e</A>.</Returns>
 ##   <Description>
 ##     This function returns a list. The second coordinate is the action of
@@ -616,7 +615,7 @@ DeclareOperation("ComposeElement", [IsFRElementCollection, IsObject]);
 ##     <P/> If a second argument <A>n</A> is supplied, the decomposition is
 ##     iterated <A>n</A> times.
 ##
-##     <P/> This FR element has same underlying machine as <A>e</A>,
+##     <P/> This FR element has the same underlying machine as <A>e</A>,
 ##     and initial state given by <Ref Oper="Transition" Label="FR element,input"/>.
 ## <Example><![CDATA[
 ## gap> tau := FRElement(["tau"],[[[],[1]]],[(1,2)],[1]);;
@@ -681,8 +680,8 @@ DeclareOperation("DecompositionOfFRElement", [IsFRElement, IsInt]);
 ##   <Oper Name="State" Arg="e,v"/>
 ##   <Returns>An FR element describing the action of <A>e</A> at vertex <A>v</A>.</Returns>
 ##   <Description>
-##     This function returns the FR element with same underlying machine as
-##     <A>e</A>, acting on the binary tree as <A>e</A> acts on the subtree
+##     This function returns the FR element with the same underlying machine as
+##     <A>e</A>, acting on the tree as <A>e</A> acts on the subtree
 ##     below <A>v</A>.
 ##
 ##     <P/> <A>v</A> is either an integer or a list. This function returns
@@ -769,7 +768,7 @@ DeclareOperation("DecompositionOfFRElement", [IsFRElement, IsInt]);
 ##
 ## <ManSection>
 ##   <Oper Name="LimitStates" Arg="e"/>
-##   <Returns>A set of FR element describing the recurring actions of <A>e</A> on all subtrees.</Returns>
+##   <Returns>A set of FR elements describing the recurring actions of <A>e</A> on all subtrees.</Returns>
 ##   <Description>
 ##     This function computes the <Ref Oper="States"/> <M>S</M> of <A>e</A>,
 ##     and then repeatedly removes elements that are not
@@ -825,8 +824,8 @@ DeclareOperation("DecompositionOfFRElement", [IsFRElement, IsInt]);
 ##   <Description>
 ##     This function computes the <E>nucleus</E> of the machine <A>m</A>.
 ##     It is the minimal set <C>N</C> of states such that, for every word
-##     <A>s</A> in the states of <A>m</A>, all states of <A>s</A> of
-##     at large enough depth belong to <C></C>.
+##     <A>s</A> in the states of <A>m</A>, all states of <A>s</A>
+##     at large enough depth belong to <C>N</C>.
 ##
 ##     <P/> It may also be characterized as the minimal set <C>N</C>
 ##     of states that contains the limit states of <A>m</A> and is such that
@@ -837,7 +836,7 @@ DeclareOperation("DecompositionOfFRElement", [IsFRElement, IsInt]);
 ##
 ##     <P/> This command is not guaranteed to terminate; though it will,
 ##     if the semigroup generated by <A>m</A> is contracting. If the minimal
-##     such <C>N</C> is infinite, this command either returns <A>K</A>
+##     such <C>N</C> is infinite, this command either returns <K>fail</K>
 ##     or runs forever.
 ## <Example><![CDATA[
 ## gap> m := FRMachine(["a","b"],[[[],[2]],[[],[1]]],[(1,2),()]);;
@@ -897,7 +896,7 @@ DeclareAttribute("NucleusOfFRMachine", IsFRMachine);
 ## [ 2, 1 ]
 ## gap> [2,2,2]^tau;
 ## [ 1, 1, 1 ]
-## gap List([0..5],i->PeriodicList([],[2])^(tau^i));
+## gap> List([0..5],i->PeriodicList([],[2])^(tau^i));
 ## [ [/ 2 ], [/ 1 ], [ 2, / 1 ], [ 1, 2, / 1 ], [ 2, 2, / 1 ],
 ##   [ 1, 1, 2, / 1 ] ]
 ## ]]></Example>
@@ -918,7 +917,7 @@ DeclareAttribute("NucleusOfFRMachine", IsFRMachine);
 ##     In case the machine of <A>m</A>
 ##     embeds in the machine of <A>n</A>, the machine of the product is the
 ##     machine of <A>n</A>. Otherwise the machine of the product is the product
-##     of the machines of <A>m</A> and <A>n</A> (See <Ref Meth="\*"/>).
+##     of the machines of <A>m</A> and <A>n</A> (see <Ref Meth="\*"/>).
 ## <Example><![CDATA[
 ## gap> tau := FRElement(["tau"],[[[],[1]]],[(1,2)],[1]);;
 ## gap> tau*tau; tau^2;

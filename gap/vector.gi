@@ -792,7 +792,7 @@ InstallMethod(VectorElement, "(FR) for lists of transitions, output and input",
                    One(r)*transitions,One(r)*output,One(r)*input,0,false);
 end);
 
-InstallMethod(VectorElement, "(FR) for lists of transitions, output and input, nd a category",
+InstallMethod(VectorElement, "(FR) for lists of transitions, output, input and a category",
         [IsRing,IsTransitionTensor,IsVector,IsVector,IsOperation],
         function(r,transitions,output,input,cat)
     local fam;

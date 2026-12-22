@@ -27,7 +27,7 @@ Add(frel[1], List(GeneratorsOfGroup(f), g -> FRElement(f, [[f.1, f.1], [f.1, f.1
 m := FRMachine(f, [[f.1, f.1], [f.1, f.1], [f.2, f.4], [f.2, f.5], [f.1, f.3]], [(), (1,2), (), (), ()]);
 Add(frel[1], List([1..5], i -> FRElement(m, [i])));
 
-# m2 : Grigorchuk group (on a 8-ary tree)
+# m2 : Grigorchuk group (on an 8-ary tree)
 
 Add(frel, []);
 f := FreeGroup(3);

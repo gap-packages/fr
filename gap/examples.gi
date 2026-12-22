@@ -7,7 +7,7 @@
 ##
 #############################################################################
 ##
-##  All interesting examples of Mealy machines and groups I came through
+##  All interesting examples of Mealy machines and groups I came across
 ##
 #############################################################################
 
@@ -204,7 +204,7 @@ BinaryAddingGroup!.Name := "BinaryAddingGroup";
 #E FiniteDepthBinaryGroup(l)
 #E FinitaryBinaryGroup
 #E BoundedBinaryGroup
-#E PolynomialStateGrowthBinaryGroup
+#E PolynomialGrowthBinaryGroup
 #E FiniteStateBinaryGroup
 #E FullBinaryGroup
 ##

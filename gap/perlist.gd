@@ -7,7 +7,7 @@
 ##
 #############################################################################
 ##
-##  This file declares periodic lists and FIFO's
+##  This file declares periodic lists and FIFOs
 ##
 #############################################################################
 
@@ -46,9 +46,9 @@
 ##     <A>i</A>.
 ##
 ##     <P/> The third command creates a list by applying function <A>f</A>
-##     to all elements of <A>l</A>.
+##     to all elements of <A>list</A>.
 ##
-##     <P/> The fourth and fifth command compress the newly created
+##     <P/> The fourth and fifth commands compress the newly created
 ##     periodic list, see <Ref Oper="CompressPeriodicList"/>.
 ##
 ##     <P/> The sixth and seventh commands return respectively the preperiod
@@ -83,7 +83,7 @@
 ## <ManSection>
 ##   <Oper Name="CompressPeriodicList" Arg="l"/>
 ##   <Description>
-##     This function compresses a periodic list, in replacing the
+##     This function compresses a periodic list, by replacing the
 ##     period by a minimal period, and shortening the preperiod. No
 ##     value is returned, but the list <A>l</A> is modified. It remains
 ##     equal (under <C>=</C>) to the original list.
@@ -119,7 +119,7 @@
 ##
 ## <ManSection>
 ##   <Oper Name="ConfinalityClass" Arg="l"/>
-##   <Returns>The strictly periodic list with same tail as <A>l</A>.</Returns>
+##   <Returns>The strictly periodic list with the same tail as <A>l</A>.</Returns>
 ##   <Description>
 ##     There exists a unique periodic list, with no preperiod, which is
 ##     confinal (see <Ref Oper="IsConfinal"/>) to <A>l</A>. This strictly
@@ -187,13 +187,13 @@ DeclareOperation("LargestCommonPrefix",[IsList]);
 ##     to the FIFO.
 ##
 ##     <P/> Elements are removed via <C>NextIterator(f)</C>, and the
-##     FIFO is tested for emptyness via <C>IsDoneIterator(f)</C>. Thus,
+##     FIFO is tested for emptiness via <C>IsDoneIterator(f)</C>. Thus,
 ##     a typical use is the following code, which tests in breadth-first
-##     manner that all numbers in <C>[1..1000]</C> have a successor which is
+##     manner that all numbers in <C>[1..10000]</C> have a successor which is
 ##     prime:
 ## <Example><![CDATA[
 ## gap> f := NewFIFO([1..10000]);
-## <iterator>
+## <FIFO iterator of size 10000>
 ## gap> for i in f do if not IsPrime(i) then Add(f,i+1); fi; od;
 ## ]]></Example>
 ##   </Description>

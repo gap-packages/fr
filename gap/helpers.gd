@@ -112,12 +112,12 @@ DeclareOperation("ArgumentOfCyclotomic", [IsCyc]);
 ## </ManSection>
 ##
 ## <ManSection>
-##   <Oper Name="ProjectiveRepresentationByFunction" Arg="group matrixgroup function"/>
+##   <Oper Name="ProjectiveRepresentationByFunction" Arg="group, matrixgroup, function"/>
 ##   <Returns>A projective representation of <A>group</A>.</Returns>
 ## </ManSection>
 ##
 ## <ManSection>
-##   <Oper Name="LinearRepresentationByImages" Arg="group matrixgroup src dst"/>
+##   <Oper Name="LinearRepresentationByImages" Arg="group, matrixgroup, src, dst"/>
 ##   <Returns>A linear representation of <A>group</A>.</Returns>
 ## </ManSection>
 ##
@@ -127,12 +127,12 @@ DeclareOperation("ArgumentOfCyclotomic", [IsCyc]);
 ## </ManSection>
 ##
 ## <ManSection>
-##   <Oper Name="ProjectiveExtension" Arg="rep group"/>
+##   <Oper Name="ProjectiveExtension" Arg="rep, group"/>
 ##   <Returns>A projective representation of <A>group</A> whose restriction to <A>Source(rep)</A> (which is a subgroup of <A>group</A>) is <A>rep</A>.</Returns>
 ## </ManSection>
 ##
 ## <ManSection>
-##   <Oper Name="ProjectiveQuotient" Arg="rep hom"/>
+##   <Oper Name="ProjectiveQuotient" Arg="rep, hom"/>
 ##   <Returns>A projective representation of <A>Image(hom)</A> that comes from <A>rep</A>.</Returns>
 ## </ManSection>
 ## <#/GAPDoc>
@@ -172,7 +172,7 @@ DeclareAttribute("EpimorphismSchurCover@", IsGroup);
 ##   <Func Name="Sphere" Arg="g,radius"/>
 ##   <Returns>The word growth of the semigroup <A>g</A>.</Returns>
 ##   <Description>
-##     This function computes the first terms of growth series associated
+##     This function computes the first terms of the growth series associated
 ##     with the semigroup <A>g</A>. The argument <A>g</A> can actually be
 ##     a group/monoid/semigroup, or a list representing that semigroup's
 ##     generating set.
@@ -187,17 +187,17 @@ DeclareAttribute("EpimorphismSchurCover@", IsGroup);
 ##       <C>limit</C>, in which case the value is ignored;</Item>
 ##     <Mark><C>spheres:=maxradius</C></Mark> <Item> to return the list
 ##       of spheres of radius between 0 and the specified limit;</Item>
-##     <Mark><C>spheresizes:=maxradius</C></Mark> <Item> to return the list
+##     <Mark><C>spheresizes:=maxradius</C></Mark> <Item> to return the list of
 ##       sizes of spheres of radius between 0 and the specified limit;</Item>
 ##     <Mark><C>ball:=radius</C></Mark> <Item> to return the ball
 ##       of the specified radius;</Item>
 ##     <Mark><C>balls:=maxradius</C></Mark> <Item> to return the list
 ##       of balls of radius between 0 and the specified limit;</Item>
-##     <Mark><C>ballsizes:=maxradius</C></Mark> <Item> to return the list
+##     <Mark><C>ballsizes:=maxradius</C></Mark> <Item> to return the list of
 ##       sizes of balls of radius between 0 and the specified limit;</Item>
 ##     <Mark><C>indet:=z</C></Mark> <Item> to return the
 ##       <C>spheresizes</C>, as a polynomial in <C>z</C> (or the first
-##       indeterminate if <C>z</C> is not a polynomial;</Item>
+##       indeterminate if <C>z</C> is not a polynomial);</Item>
 ##     <Mark><C>draw:=filename</C></Mark> <Item> to create a
 ##       rendering of the Cayley graph of <A>g</A>. Edges are
 ##       given colours according to the cyclic ordering "red", "blue",
@@ -237,15 +237,18 @@ DeclareAttribute("EpimorphismSchurCover@", IsGroup);
 ##     <P/> <C>WordGrowth(...,rec(draw:=true))</C> may be abbreviated as
 ##     <C>Draw(...)</C>; <C>WordGrowth(...,rec(ball:=n))</C> may be
 ##     abbreviated as <C>Ball(...,n)</C>; <C>WordGrowth(...,rec(sphere:=n))</C>
-##     may be abbreviated as <C>Sphere(...,n)</C>;
+##     may be abbreviated as <C>Sphere(...,n)</C>.
 ## <Example><![CDATA[
 ## gap> WordGrowth(GrigorchukGroup,4);
 ## [ 1, 4, 6, 12, 17 ]
 ## gap> WordGrowth(GrigorchukGroup,rec(limit:=4,indet:=true));
 ## 17*x_1^4+12*x_1^3+6*x_1^2+4*x_1+1
 ## gap> WordGrowth(GrigorchukGroup,rec(limit:=1,spheres:=true));
-## [ [ <Mealy element on alphabet [ 1, 2 ] with 1 state, initial state 1> ],
-##   [ d, b, c, a ] ]
+## [ [ <Trivial Mealy element on alphabet [ 1 .. 2 ]> ],
+##   [ <Mealy element on alphabet [ 1 .. 2 ] with 5 states>,
+##       <Mealy element on alphabet [ 1 .. 2 ] with 5 states>,
+##       <Mealy element on alphabet [ 1 .. 2 ] with 5 states>,
+##       <Mealy element on alphabet [ 1 .. 2 ] with 2 states> ] ]
 ## gap> WordGrowth(GrigorchukGroup,rec(point:=[2,2,2]));
 ## [ 1, 1, 1, 1, 1, 1, 1, 1 ]
 ## gap> OrbitGrowth(GrigorchukGroup,[1,1,1]);
@@ -255,7 +258,8 @@ DeclareAttribute("EpimorphismSchurCover@", IsGroup);
 ##   [ [ 2, 1, 1, / 2 ] ] ]
 ## gap> WordGrowth([(1,2),(2,3)],rec(spheres:=infinity,track:=true));
 ## [ [ [  ], [ (2,3), (1,2) ], [ (), (1,2,3), (1,3,2) ], [ (1,3) ] ],
-##   MappingByFunction( <free semigroup on the generators [ s1, s2 ]>, <group>, function( w ) ... end ),
+##   MappingByFunction( <free semigroup on the generators [ s1, s2 ]>,
+##     <semigroup with 2 generators>, function( w ) ... end ),
 ##   [ [  ], [ s2, s1 ], [ s2^2, s2*s1, s1*s2 ], [ s2*s1*s2 ] ] ]
 ## ]]></Example>
 ##     Note that the orbit growth of <C>[/2]</C> is constant 1, while
@@ -280,7 +284,7 @@ DeclareAttribute("EpimorphismSchurCover@", IsGroup);
 ##       \includegraphics[height=5cm,keepaspectratio=true]{basilica-ball.jpg}
 ##     ]]></Alt>
 ##     <Alt Only="HTML"><![CDATA[
-##       <img alt="Nucleus" src="basilica-ball.jpg">
+##       <img alt="Ball" src="basilica-ball.jpg">
 ##     ]]></Alt>
 ##   </Description>
 ## </ManSection>
@@ -382,7 +386,7 @@ DeclareOperation("ForwardOrbit", [IsMultiplicativeElement,IsObject]);
 ##   <Func Name="MagmaEndomorphismByImagesNC" Arg="f,im"/>
 ##   <Returns>An endomorphism of <A>f</A>.</Returns>
 ##   <Description>
-##     This function constructs an endomorphism of the group,monoid or
+##     This function constructs an endomorphism of the group, monoid or
 ##     semigroup <A>f</A> specified by sending generator number <M>i</M>
 ##     to the <M>i</M>th entry in <A>im</A>. It is a shortcut for a call
 ##     to <C>GroupHomomorphismByImagesNC</C> or
@@ -392,9 +396,9 @@ DeclareOperation("ForwardOrbit", [IsMultiplicativeElement,IsObject]);
 ##
 ## <ManSection>
 ##   <Func Name="MagmaHomomorphismByImagesNC" Arg="f,g,im"/>
-##   <Returns>An homomorphism from <A>f</A> to <A>g</A>.</Returns>
+##   <Returns>A homomorphism from <A>f</A> to <A>g</A>.</Returns>
 ##   <Description>
-##     This function constructs a homomorphism of the group,monoid or
+##     This function constructs a homomorphism of the group, monoid or
 ##     semigroup <A>f</A> specified by sending generator number <M>i</M>
 ##     to the <M>i</M>th entry in <A>im</A>. It is a shortcut for a call
 ##     to <C>GroupHomomorphismByImagesNC</C> or
@@ -424,7 +428,7 @@ DeclareGlobalFunction("MagmaHomomorphismByImagesNC");
 ##   <Returns>A list of relations between words over <A>g</A>, of length at most <A>n</A>.</Returns>
 ##   <Description>
 ##     This function assumes that <A>g</A> is a list of monoid elements.
-##     it searches for products of at most <A>n</A> elements over <A>g</A>
+##     It searches for products of at most <A>n</A> elements over <A>g</A>
 ##     that are equal.
 ##
 ##     <P/> In its first form, it returns a list of words in a free group
@@ -447,9 +451,9 @@ DeclareGlobalFunction("MagmaHomomorphismByImagesNC");
 ##     generated by] <A>g</A>.
 ## <Example><![CDATA[
 ## gap> ShortGroupRelations(GrigorchukGroup,10);
-## [ [ x1, x2, x3, x4 ] -> [ a, b, c, d ],
-##   x1^2, x2^2, x3^2, x4^2, x2*x3*x4, x4*x1*x4*x1*x4*x1*x4*x1,
-##   x3*x1*x3*x1*x3*x1*x3*x1*x3*x1*x3*x1*x3*x1*x3*x1 ]
+## [ MappingByFunction( <free group on the generators
+##     [ a, b, c, d ]>, GrigorchukGroup, function( w ) ... end ), a^2, b^2,
+##   c^2, d^2, d*c*b, (a*d)^4, (a*c)^8 ]
 ## gap> ShortGroupRelations(GuptaSidkiGroup,9);
 ## [ [ x1, x2 ] -> [ x, gamma ],
 ##   x1^3, x2^3, x2*x1^-1*x2*x1^-1*x2*x1^-1*x2*x1^-1*x2*x1^-1*x2*x1^-1*
@@ -479,17 +483,18 @@ DeclareGlobalFunction("MagmaHomomorphismByImagesNC");
 ##     homomorphism from the free group/monoid/semigroup to <A>g</A>.
 ## <Example><![CDATA[
 ## gap> l := ShortMonoidWordInSet(Group((1,2),(2,3),(3,4)),
-##             [(1,2,3,4),(4,3,2,1)],-3);
-## [ MappingByFunction( <free monoid on the generators [ m1, m2, m3 ]>, Group(
-##     [ (1,2), (2,3), (3,4) ]), function( w ) ... end ), m3*m2*m1, m1*m2*m3 ]
+## >            [(1,2,3,4),(4,3,2,1)],-3);
+## [ MappingByFunction( <free monoid on the generators
+##     [ m1, m2, m3 ]>, Group([ (1,2), (2,3), (3,4)
+##      ]), function( w ) ... end ), m1*m2*m3, m3*m2*m1 ]
 ## gap> f := Remove(l,1);;
 ## gap> List(l,x->x^f);
-## [ (1,2,3,4), (1,4,3,2) ]
+## [ (1,4,3,2), (1,2,3,4) ]
 ## gap> ShortMonoidWordInSet(GrigorchukGroup,
-##        [Comm(GrigorchukGroup.1,GrigorchukGroup.2)],4);
-## [ MappingByFunction( <free monoid on the generators [ m1, m2, m3, m4
-##      ]>, <self-similar monoid over [ 1 .. 2 ] with
-##     4 generators>, function( w ) ... end ), m1*m2*m1*m2 ]
+## >       [Comm(GrigorchukGroup.1,GrigorchukGroup.2)],4);
+## [ MappingByFunction( <free monoid on the generators
+##     [ m1, m2, m3, m4, m5, m6, m7, m8
+##      ]>, GrigorchukGroup, function( w ) ... end ), (m1*m2)^2 ]
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -546,7 +551,7 @@ DeclareOperation("ShortSemigroupWordInSet",[IsSemigroup,IsObject,IsObject]);
 ##   <Func Name="ArtinRepresentation" Arg="n"/>
 ##   <Returns>The braid group's representation on <C>FreeGroup(n)</C>.</Returns>
 ##   <Description>
-##     This function creates a Artin's representatin, a homomorphism from the
+##     This function creates Artin's representation, a homomorphism from the
 ##     braid group on <A>n</A> strands (on the disc) into the automorphism
 ##     group of a free group of rank <A>n</A>.
 ##   </Description>
@@ -628,7 +633,7 @@ fi;
 ## <ManSection>
 ##   <Func Name="ProductIdeal" Arg="a,b"/>
 ##   <Func Name="ProductBOIIdeal" Arg="a,b"/>
-##   <Returns>the product of the ideals <A>a</A> and <A>b</A>.</Returns>
+##   <Returns>The product of the ideals <A>a</A> and <A>b</A>.</Returns>
 ##   <Description>
 ##     The first command computes the product of the left ideal <A>a</A> and
 ##     the right ideal <A>b</A>. If they are not appropriately-sided ideals,
@@ -652,19 +657,26 @@ fi;
 ##     terms to put in the series.
 ## <Example><![CDATA[
 ## gap> a := ThinnedAlgebraWithOne(GF(2),GrigorchukGroup);
-## <self-similar algebra-with-one on alphabet GF(2)^2 with 4 generators>
+## <self-similar algebra-with-one on alphabet GF(2)^2 with 8 generators>
 ## gap> q := MatrixQuotient(a,3);
-## <algebra-with-one of dimension 22 over GF(2)>
+## <algebra-with-one over GF(2), with 8 generators>
 ## gap> l := DimensionSeries(q);
-## [ <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>, (5 generators)>,
-##   <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>, (dimension 21)>,
-##   <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>, (dimension 18)>,
-##   <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>, (dimension 14)>,
-##   <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>, (dimension 10)>,
-##   <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>, (dimension 6)>,
-##   <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>, (dimension 3)>,
-##   <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>, (dimension 1)>,
-##   <algebra of dimension 0 over GF(2)> ]
+## [ <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>,
+##       (9 generators)>,
+##   <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>,
+##       (dimension 21)>,
+##   <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>,
+##       (dimension 18)>,
+##   <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>,
+##       (dimension 14)>,
+##   <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>,
+##       (dimension 10)>,
+##   <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>,
+##       (dimension 6)>,
+##   <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>,
+##       (dimension 3)>,
+##   <two-sided ideal in <algebra-with-one of dimension 22 over GF(2)>,
+##       (dimension 1)>, <algebra of dimension 0 over GF(2)> ]
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -681,7 +693,7 @@ DeclareOperation("DimensionSeries",[IsAlgebra,IsInt]);
 ## <ManSection>
 ##   <Oper Name="DirichletSeries" Arg="" Label="0"/>
 ##   <Oper Name="DirichletSeries" Arg="maxdeg" Label="md"/>
-##   <Oper Name="DirichletSeries" Arg="indices, coeffs [maxdeg]" Label="ic"/>
+##   <Oper Name="DirichletSeries" Arg="indices, coeffs[, maxdeg]" Label="ic"/>
 ##   <Oper Name="DirichletSeries" Arg="series, maxdeg" Label="sm"/>
 ##   <Description>
 ##     Creates a new Dirichlet series, namely, a formal power series
@@ -692,32 +704,32 @@ DeclareOperation("DimensionSeries",[IsAlgebra,IsInt]);
 ## </ManSection>
 ##
 ## <ManSection>
-##   <Attr Name="DegreeDirichletSeries" Arg="f"/>
+##   <Attr Name="DegreeOfDirichletSeries" Arg="f"/>
 ##   <Returns>The maximal degree of a non-zero coefficient of <A>f</A>.</Returns>
 ## </ManSection>
 ##
 ## <ManSection>
-##   <Attr Name="SpreadDirichletSeries" Arg="f,n"/>
+##   <Oper Name="SpreadDirichletSeries" Arg="f,n"/>
 ##   <Returns>The series <M>f(ns)</M>.</Returns>
 ## </ManSection>
 ##
 ## <ManSection>
-##   <Attr Name="ShiftDirichletSeries" Arg="s,n"/>
+##   <Oper Name="ShiftDirichletSeries" Arg="f,n"/>
 ##   <Returns>The series <M>n^{-s}f(s)</M>.</Returns>
 ## </ManSection>
 ##
 ## <ManSection>
-##   <Attr Name="ShrunkDirichletSeries" Arg="f"/>
+##   <Oper Name="ShrunkDirichletSeries" Arg="f"/>
 ##   <Returns>The series <A>f</A>, with maximal precision set to its maximal degree.</Returns>
 ## </ManSection>
 ##
 ## <ManSection>
-##   <Attr Name="ZetaSeriesOfGroup" Arg="G"/>
-##   <Returns>The series <A>\sum_{\chi\in\widehat G}(\dim G)^{-s}</A>.</Returns>
+##   <Oper Name="ZetaSeriesOfGroup" Arg="G"/>
+##   <Returns>The series <M>\sum_{\chi\in\widehat G}(\dim \chi)^{-s}</M>.</Returns>
 ## </ManSection>
 ##
 ## <ManSection>
-##   <Attr Name="ValueOfDirichletSeries" Arg="f, s"/>
+##   <Oper Name="ValueDirichletSeries" Arg="f, s"/>
 ##   <Returns>The evaluation of <A>f</A> at <A>s</A>. Synonym for <C>Value</C>.</Returns>
 ## </ManSection>
 ##
@@ -766,14 +778,14 @@ DeclareOperation("ValueDirichletSeries", [IsDirichletSeries,IsRingElement]);
 ## <free group on the generators [ f1, f2, f3, f4 ]>
 ## gap> surfacegp := f/[Comm(f.1,f.2)*Comm(f.3,f.4)];
 ## <fp group of size infinity on the generators [ f1, f2, f3, f4 ]>
-## gap> j := JenningsLieAlgebra(Rationals,surfgp);
+## gap> j := JenningsLieAlgebra(Rationals,surfacegp);
 ## <FP Lie algebra over Rationals>
 ## gap> List([1..4],Grading(j).hom_components);
 ## [ <vector space over Rationals, with 4 generators>,
 ##   <vector space over Rationals, with 5 generators>,
 ##   <vector space over Rationals, with 16 generators>,
 ##   <vector space over Rationals, with 45 generators> ]
-## gap> B := Basis(Grading(j).hom_components(1));
+## gap> B := Basis(Grading(j).hom_components(1));;
 ## gap> B[1]*B[2]+B[3]*B[4];
 ## <zero Lie element>
 ## ]]></Example>

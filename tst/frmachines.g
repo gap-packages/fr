@@ -68,7 +68,7 @@ Add(msiu[1], m);
 m := FRMachine(f, [[f.1, f.1], [f.1, f.1], [f.1, f.1], [f.2, f.6], [f.3, f.7], [f.2, f.8], [f.3, f.9], [f.1, f.4], [f.1, f.5]], [id, Transformation([2,1]), Transformation([2,1]), id, id, id, id, id, id]);
 Add(msiu[1], m);
 
-# m2 : Grigorchuk group (on a 8-ary tree)
+# m2 : Grigorchuk group (on an 8-ary tree)
 
 Add(mg, []);
 Add(mm, []);

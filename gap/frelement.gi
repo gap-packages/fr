@@ -701,25 +701,25 @@ PORTRAIT@ := function(g,n,act)
 end;
 MakeReadOnlyGlobal("PORTRAIT@");
 
-InstallMethod(Portrait, "(FR) for an FR element an a maximal level",
+InstallMethod(Portrait, "(FR) for an FR element and a maximal level",
         [IsFRElement, IsInt],
         function(E,l)
     return List([0..l],i->PORTRAIT@(E,i,Activity));
 end);
 
-InstallMethod(PortraitPerm, "(FR) for an FR element an a maximal level",
+InstallMethod(PortraitPerm, "(FR) for an FR element and a maximal level",
         [IsFRElement, IsInt],
         function(E,l)
     return List([0..l],i->PORTRAIT@(E,i,ActivityPerm));
 end);
 
-InstallMethod(PortraitTransformation, "(FR) for an FR element an a maximal level",
+InstallMethod(PortraitTransformation, "(FR) for an FR element and a maximal level",
         [IsFRElement, IsInt],
         function(E,l)
     return List([0..l],i->PORTRAIT@(E,i,ActivityTransformation));
 end);
 
-InstallMethod(PortraitInt, "(FR) for an FR element an a maximal level",
+InstallMethod(PortraitInt, "(FR) for an FR element and a maximal level",
         [IsFRElement, IsInt],
         function(E,l)
     return List([0..l],i->PORTRAIT@(E,i,ActivityInt));
@@ -1088,7 +1088,7 @@ InstallMethod(LimitStates, "(FR) for a list of FR elements",
         FRLIMITSTATES@);
 
 BindGlobal("MAYBE_ORDER@", function(e,limit)
-    # does the element e have provable infinite order, within raising to power
+    # does the element e have provably infinite order, within raising to power
     # 'limit'?
     local testing, found, recur;
     testing := NewDictionary(e,true); # current order during recursion

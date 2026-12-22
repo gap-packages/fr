@@ -73,7 +73,7 @@ DeclareCategory("IsMealyElement", IsFRElement and IsAssociativeElement);
 ##     with <C>transitions(s,x)</C> the transition from state <C>s</C> with
 ##     input <C>x</C>, its output is a function with <C>output(s,x)</C> the
 ##     output from input <C>x</C> in state <C>s</C>,
-##     and its initial state is an elemnent of <C>states</C>.
+##     and its initial state is an element of <C>states</C>.
 ##   </Description>
 ## </ManSection>
 ## <#/GAPDoc>
@@ -95,7 +95,7 @@ DeclareRepresentation("IsMealyMachineDomainRep",
 #O MealyMachineNC(MealyFamily, Transitions, Output)
 #O MealyElement(Transitions, Output, Init)
 #O MealyElement(Alphabet, Transitions, Output, Init)
-#O MealyElement(Stateset, Alphabet, Transitions, Output)
+#O MealyElement(Stateset, Alphabet, Transitions, Output, Init)
 #O MealyElementNC(MealyFamily, Transitions, Output, Init)
 #O FRElement(MealyMachine, Init)
 ##
@@ -116,16 +116,16 @@ DeclareRepresentation("IsMealyMachineDomainRep",
 ##     permutation, a transformation describing the activity of state
 ##     <A>s</A>, or a list describing the images of the transformation.
 ##
-##     <P/> <A>alphabet</A> is an optional domain given as first argument;
+##     <P/> <A>alphabet</A> is an optional domain given as first argument.
 ##     When present, it is assumed to be a finite domain, mapped bijectively
-##     to <C>[1..n]</C> by its enumerator. The indices "<C>[s]</C>" above
+##     to <C>[1..n]</C> by its enumerator. The indices "<C>[x]</C>" above
 ##     are then understood with respect to this enumeration.
 ##
 ##     <P/> <A>init</A> is an integer describing the initial state the
 ##     newly created Mealy element should be in.
 ## <Example><![CDATA[
 ## gap> b := MealyMachine([[3,2],[3,1],[3,3]],[(1,2),(),()]);
-## <Mealy machine on alphabet [ 1, 2 ] with 3 states>
+## <Mealy machine on alphabet [ 1 .. 2 ] with 3 states>
 ## gap> Display(b);
 ##    |  1     2
 ## ---+-----+-----+
@@ -145,7 +145,7 @@ DeclareRepresentation("IsMealyMachineDomainRep",
 ## ]]></Example>
 ## <Example><![CDATA[
 ## gap> tau := MealyElement([[2,1],[2,2]],[(1,2),()],1);
-## <Mealy machine on alphabet [ 1, 2 ] with 2 states, initial state 1>
+## <Mealy element on alphabet [ 1 .. 2 ] with 2 states>
 ## gap> Display(tau);
 ##    |  1     2
 ## ---+-----+-----+
@@ -153,10 +153,10 @@ DeclareRepresentation("IsMealyMachineDomainRep",
 ##  b | b,1   b,2
 ## ---+-----+-----+
 ## Initial state:  a
-## gap> [1,1]^tau; [[1]]^tau; [[2]]^tau;
+## gap> [1,1]^tau; PeriodicList([],[1])^tau; PeriodicList([],[2])^tau;
 ## [ 2, 1 ]
-## [ 2, [ 1 ] ]
-## [ [ 1 ] ]
+## [ 2, / 1 ]
+## [/ 1 ]
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -174,19 +174,20 @@ DeclareRepresentation("IsMealyMachineDomainRep",
 ##     <P/> <A>transitions</A> is a function; it takes as
 ##     arguments a state and an alphabet letter, and returns a state.
 ##
-##     <P/> <A>output</A> is either a function, accepting as arguments a
+##     <P/> <A>output</A> is a function, accepting as arguments a
 ##     state and a letter, and returning a letter.
 ##
 ##     <P/> <A>init</A> is an element of <A>stateset</A> describing the
 ##     initial state the newly created Mealy element should be in.
 ## <Example><![CDATA[
 ## gap> g := Group((1,2));; n := MealyMachine(g,g,\*,\*);
-## <Mealy machine on alphabet [ (), (1,2) ] with states Group( [ (1,2) ] )>
+## <Mealy machine on alphabet Group( [ (1,2) ] ) with states Group( [ (1,2) ]
+##   )>
 ## gap> [(1,2),()]^FRElement(n,());
 ## [ (1,2), (1,2) ]
 ## gap> a := MealyElement(g,g,\*,\*,());
-## <Mealy machine on alphabet [ (), (1,2) ] with states Group(
-## [ (1,2) ] ), initial state ()>
+## <Mealy element on alphabet Group( [ (1,2) ] ) with states Group( [ (1,2) ]
+##   ), initial state ()>
 ## gap> [(1,2),()]^a;
 ## [ (1,2), (1,2) ]
 ## ]]></Example>
@@ -213,21 +214,21 @@ DeclareRepresentation("IsMealyMachineDomainRep",
 ##     which is the state reached by the machine when started in state
 ##     <A>s</A> and fed input <A>x</A>.
 ##
-##     <P/> <A>output</A> is a list; at position <A>s</A> it contains a
-##     permutation or a transformation describing the activity of state
+##     <P/> <A>output</A> is a list; at position <A>s</A> it contains the
+##     list of images of the transformation describing the activity of state
 ##     <A>s</A>.
 ##
 ##     <P/> <A>init</A> is an integer describing the initial state the
 ##     newly created Mealy element should be in.
 ## <Example><![CDATA[
 ## gap> taum := MealyMachine([[2,1],[2,2]],[(1,2),()]);
-## <Mealy machine on alphabet [ 1, 2 ] with 2 states>
-## gap> tauminv := MealyMachineNC(FamilyObj(taum),[[1,2],[2,2]],[(1,2),()]);
-## <Mealy machine on alphabet [ 1, 2 ] with 2 states>
+## <Mealy machine on alphabet [ 1 .. 2 ] with 2 states>
+## gap> tauminv := MealyMachineNC(FamilyObj(taum),[[1,2],[2,2]],[[2,1],[1,2]]);
+## <Mealy machine on alphabet [ 1 .. 2 ] with 2 states>
 ## gap> tau := MealyElement([[2,1],[2,2]],[(1,2),()],1);
-## <Mealy machine on alphabet [ 1, 2 ] with 2 states, initial state 1>
-## gap> tauinv := MealyElementNC(FamilyObj(n),[[1,2],[2,2]],[(1,2),()],1);
-## <Mealy machine on alphabet [ 1, 2 ] with 2 states, initial state 1>
+## <Mealy element on alphabet [ 1 .. 2 ] with 2 states>
+## gap> tauinv := MealyElementNC(FamilyObj(tau),[[1,2],[2,2]],[[2,1],[1,2]],1);
+## <Mealy element on alphabet [ 1 .. 2 ] with 2 states>
 ## gap> tau=FRElement(taum,1); tauinv=FRElement(tauminv,1);
 ## true
 ## true
@@ -273,23 +274,18 @@ DeclareOperation("MealyElementNC", [IsFamily, IsList, IsList, IsInt]);
 ##     <Package>display</Package> is used.
 ##
 ##     <P/> A circle is displayed for every state of <A>m</A>, and there is
-##     an edge for every transition in <A>m</A>. It has label of the form
+##     an edge for every transition in <A>m</A>. It has a label of the form
 ##     <M>x/y</M>, where <M>x</M> is the input symbol and <M>y</M> is the
 ##     corresponding output. Edges are coloured according to the input symbol,
 ##     in the order "red", "blue", "green", "gray", "yellow", "cyan", "orange",
 ##     "purple". If <A>m</A> has an initial state, it is indicated
 ##     as a doubly circled state.
 ##
-##     <P/> If <A>m</A> is a FR machine, <C>Draw</C> first attempts to convert
+##     <P/> If <A>m</A> is an FR machine, <C>Draw</C> first attempts to convert
 ##     it to a Mealy machine (see <Ref Attr="AsMealyMachine" Label="FR machine"/>).
 ##
 ##     <P/> The optional value "detach" detaches the drawing subprocess after
 ##     it is started, in the syntax <C>Draw(M:detach)</C>.
-##
-##     <P/> It is assumed that <Package>graphviz</Package>
-##     and <Package>display</Package>/<Package>rsvg-view</Package> are properly
-##     installed on the system. The option <K>usesvg</K> requests the use of
-##     <Package>rsvg-view</Package>; by default, <Package>display</Package> is used.
 ##
 ##     <P/> For example, the command
 ##     <C>Draw(NucleusMachine(BasilicaGroup));</C> produces (in a new
@@ -350,9 +346,9 @@ DeclareOperation("Draw", [IsMealyElement, IsString]);
 ## 20
 ## gap> Filtered(l,x->VertexTransformationsFRMachine(DualMachine(x))=SymmetricGroup(3)
 ## >                     and Size(StateSet(Minimized(x)))=3);
-## [ <Mealy machine on alphabet [ 1, 2 ] with 3 states>,
-##   <Mealy machine on alphabet [ 1, 2 ] with 3 states> ]
-##  gap> Display(last[1]);
+## [ <Mealy machine on alphabet [ 1 .. 2 ] with 3 states>,
+##   <Mealy machine on alphabet [ 1 .. 2 ] with 3 states> ]
+## gap> Display(last[1]);
 ##    |  1     2
 ## ---+-----+-----+
 ##  a | a,1   b,2
@@ -383,34 +379,35 @@ DeclareGlobalFunction("AllMealyMachines");
 ##   <Oper Name="Minimized" Arg="m" Label="Mealy machine"/>
 ##   <Returns>A minimized machine equivalent to <A>m</A>.</Returns>
 ##   <Description>
-##     This function contructs the minimized Mealy machine <C>r</C>
+##     This function constructs the minimized Mealy machine <C>r</C>
 ##     corresponding to <A>m</A>, by identifying isomorphic states;
 ##     and, if <A>m</A> is initial, by removing inaccessible states.
 ##
 ##     <P/> If <A>m</A> is initial, the minimized automaton is such that
 ##     its states are numbered first by distance to the initial state, and
-##     then lexicographically by input letter. (in particular, the initial
+##     then lexicographically by input letter (in particular, the initial
 ##     state is 1). This makes comparison of minimized automata efficient.
 ##
-##     <P/> Furthermore, <C>Correspondence(r)</C> is a list describing,
+##     <P/> Furthermore, <C>Correspondence(r)</C> is a transformation describing,
 ##     for each (accessible) state of <A>m</A>, its corresponding state
 ##     in <C>r</C>; see <Ref Attr="Correspondence" Label="FR machine"/>.
 ## <Example><![CDATA[
-## gap> GrigorchukMachine := MealyMachine([[2,3],[4,4],[2,5],[4,4],[4,1]],
-##                                        [(),(1,2),(),(),()]);
-## <Mealy machine on alphabet [ 1, 2 ] with 5 states>
-## gap> g2 := GrigorchukMachine^2;
-## <Mealy machine on alphabet [ 1, 2 ] with 25 states>
+## gap> m := MealyMachine([[2,3],[4,4],[2,5],[4,4],[4,1]],
+## >                     [(),(1,2),(),(),()]);
+## <Mealy machine on alphabet [ 1 .. 2 ] with 5 states>
+## gap> g2 := m^2;
+## <Mealy machine on alphabet [ 1 .. 2 ] with 25 states>
 ## gap> Minimized(g2);
-## <Mealy machine on alphabet [ 1, 2 ] with 11 states, minimized>
+## <Mealy machine on alphabet [ 1 .. 2 ] with 11 states>
 ## gap> Correspondence(last);
-## [ 2, 1, 4, 11, 9, 1, 2, 5, 7, 6, 4, 3, 2, 9, 11, 11, 10, 9, 2, 4, 9, 8, 11, 4, 2 ]
+## Transformation( [ 2, 3, 9, 4, 11, 5, 2, 7, 1, 6, 9, 10, 2, 11, 4, 4, 1,
+##   11, 2, 9, 11, 8, 4, 9, 2 ] )
 ## gap> e := FRElement(g2,11);
-## <Mealy element on alphabet [ 1, 2 ] with 25 states, initial state 11>
+## <Mealy element on alphabet [ 1 .. 2 ] with 5 states>
 ## gap> Minimized(e);
-## <Mealy element on alphabet [ 1, 2 ] with 5 states, initial state 1, minimized>
+## <Mealy element on alphabet [ 1 .. 2 ] with 5 states>
 ## gap> Correspondence(last);
-## [ 3, 2, 1, 4, 5, 2, 3,,,, 1,, 3, 5, 4, 4,, 5, 3, 1, 5,, 4, 1, 3 ]
+## IdentityTransformation
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -432,14 +429,13 @@ DeclareGlobalFunction("AllMealyMachines");
 ##     switched.
 ## <Example><![CDATA[
 ## gap> b := MealyMachine([[3,2],[3,1],[3,3]],[(1,2),(),()]);
-## <Mealy machine on alphabet [ 1, 2 ] with 3 states>
-## gap> d := DualMachine(b)^4);
-## <Mealy machine on alphabet [ 1, 2, 3 ] with 16 states>
+## <Mealy machine on alphabet [ 1 .. 2 ] with 3 states>
+## gap> d := DualMachine(b)^4;
+## <Mealy machine on alphabet [ 1 .. 3 ] with 16 states>
 ## gap> Draw(d); # action on 2^4 points
 ## gap> DualMachine(d);
-## <Mealy machine on alphabet [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
-##  ] with 3 states>
-## gap> Output(last,1)=Activity(FRElement(b,1),4);
+## <Mealy machine on alphabet [ 1 .. 16 ] with 3 states>
+## gap> PermList(Output(last,1))=Activity(FRElement(b,1),4);
 ## true
 ## ]]></Example>
 ##   </Description>
@@ -456,6 +452,7 @@ DeclareGlobalFunction("AllMealyMachines");
 ## gap> IsReversible(MealyMachine([[1,2],[2,2]],[(1,2),()]));
 ## false
 ## gap> IsReversible(MealyMachine([[1,2],[2,1]],[(),(1,2)]));
+## true
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -465,18 +462,18 @@ DeclareGlobalFunction("AllMealyMachines");
 ##   <Returns><K>true</K> if <A>m</A> is a minimized Mealy machine.</Returns>
 ##   <Description>
 ##     This function tests whether <A>m</A> is <E>minimized</E>, i.e.
-##     whether nono of its states can be removed or coalesced. All Mealy
+##     whether none of its states can be removed or coalesced. All Mealy
 ##     elements are automatically minimized.
 ## <Example><![CDATA[
 ## gap> AllMealyMachines(2, 2, IsBireversible,EquivalenceClasses);
-## [ <Mealy machine on alphabet [ 1, 2 ] with 2 states>,
-##   <Mealy machine on alphabet [ 1, 2 ] with 2 states>,
-##   <Mealy machine on alphabet [ 1, 2 ] with 2 states>,
-##   <Mealy machine on alphabet [ 1, 2 ] with 2 states>,
-##   <Mealy machine on alphabet [ 1, 2 ] with 2 states>,
-##   <Mealy machine on alphabet [ 1, 2 ] with 2 states>,
-##   <Mealy machine on alphabet [ 1, 2 ] with 2 states>,
-##   <Mealy machine on alphabet [ 1, 2 ] with 2 states> ]
+## [ <Mealy machine on alphabet [ 1 .. 2 ] with 2 states>,
+##   <Mealy machine on alphabet [ 1 .. 2 ] with 2 states>,
+##   <Mealy machine on alphabet [ 1 .. 2 ] with 2 states>,
+##   <Mealy machine on alphabet [ 1 .. 2 ] with 2 states>,
+##   <Mealy machine on alphabet [ 1 .. 2 ] with 2 states>,
+##   <Mealy machine on alphabet [ 1 .. 2 ] with 2 states>,
+##   <Mealy machine on alphabet [ 1 .. 2 ] with 2 states>,
+##   <Mealy machine on alphabet [ 1 .. 2 ] with 2 states> ]
 ## gap> List(last,IsMinimized);
 ## [ false, true, false, false, false, false, true, false ]
 ## ]]></Example>
@@ -550,7 +547,7 @@ DeclareProperty("IsMinimized", IsFRElement);
 ##     function is computed with respect to the initial state of <A>m</A>.
 ## <Example><![CDATA[
 ## gap> b := MealyMachine([[3,2],[3,1],[3,3]],[(1,2),(),()]);
-## <Mealy machine on alphabet [ 1, 2 ] with 3 states>
+## <Mealy machine on alphabet [ 1 .. 2 ] with 3 states>
 ## gap> StateGrowth(b,Indeterminate(Rationals));
 ## (2)/(-x_1+1)
 ## gap> StateGrowth(FRElement(b,1),Indeterminate(Rationals));
@@ -573,14 +570,16 @@ DeclareProperty("IsMinimized", IsFRElement);
 ##     <Cite Key="MR1774362"/>.
 ## <Example><![CDATA[
 ## gap> m := MealyMachine([[2,1],[3,2],[3,3]],[(),(1,2),()]);
-## <Mealy machine on alphabet [ 1, 2 ] with 3 states>
+## <Mealy machine on alphabet [ 1 .. 2 ] with 3 states>
 ## gap> StateGrowth(m,Indeterminate(Rationals));
 ## (-x_1+2)/(x_1^2-2*x_1+1)
 ## gap> List(StateSet(m),i->Degree(FRElement(m,i)));
 ## [ 2, 1, -1 ]
 ## gap> a := MealyMachine(Group((1,2)),Group((1,2)),\*,\*);
-## <Mealy machine on alphabet [ (), (1,2) ] with states Group( [ (1,2) ] )>
+## <Mealy machine on alphabet Group( [ (1,2) ] ) with states Group( [ (1,2) ]
+##   )>
 ## gap> Degree(a);
+## #I  Degree: converting to Mealy machine
 ## infinity
 ## ]]></Example>
 ##   </Description>
@@ -607,7 +606,7 @@ DeclareProperty("IsMinimized", IsFRElement);
 ## ---+-----+-----+-----+
 ## gap> Filtered(StateSet(m),i->IsFinitaryFRElement(FRElement(m,i)));
 ## [ 1, 2, 3 ]
-## gap> IsFinitaryFRElement(m);
+## gap> IsFinitaryFRMachine(m);
 ## false
 ## ]]></Example>
 ##   </Description>
@@ -619,14 +618,14 @@ DeclareProperty("IsMinimized", IsFRElement);
 ##   <Attr Name="DepthOfFRElement" Arg="m"/>
 ##   <Returns>The depth of the finitary Mealy machine or element <A>m</A>.</Returns>
 ##   <Description>
-##     This function computes the maximal level at which the <A>m</A> has an
+##     This function computes the maximal level at which <A>m</A> has a
 ##     non-trivial state. In particular the identity has depth 0, and
 ##     FR elements acting only at the root vertex have depth 1.
 ##     The value <K>infinity</K> is returned if <A>m</A>
 ##     is not finitary (see <Ref Prop="IsFinitaryFRElement"/>).
 ## <Example><![CDATA[
 ## gap> m := MealyMachine([[2,1],[3,3],[4,4],[4,4]],[(),(),(1,2),()]);
-## <Mealy machine on alphabet [ 1, 2 ] with 4 states>
+## <Mealy machine on alphabet [ 1 .. 2 ] with 4 states>
 ## gap> DepthOfFRMachine(m);
 ## infinity
 ## gap> List(StateSet(m),i->DepthOfFRElement(FRElement(m,i)));
@@ -638,7 +637,7 @@ DeclareProperty("IsMinimized", IsFRElement);
 ## <ManSection>
 ##   <Prop Name="IsBoundedFRElement" Arg="e"/>
 ##   <Prop Name="IsBoundedFRMachine" Arg="e"/>
-##   <Returns><K>true</K> if <A>e</A> is a finitary element.</Returns>
+##   <Returns><K>true</K> if <A>e</A> is a bounded element.</Returns>
 ##   <Description>
 ##     This function tests whether <A>e</A> is a bounded element.
 ##     These are by definition the elements of growth degree at most <M>1</M>.
@@ -730,7 +729,7 @@ DeclareOperation("Depth", [IsFRObject]);
 ## gap> GuessMealyElement(Activity(GrigorchukGroup.2,5),2,5);
 ## fail
 ## gap> ComposeElement([GrigorchukGroup.2,One(GrigorchukGroup)],());
-## <Mealy element on alphabet [ 1, 2 ] with 6 states>
+## <Mealy element on alphabet [ 1 .. 2 ] with 6 states>
 ## gap> last=GuessMealyElement(Activity(GrigorchukGroup.2,6),2,7);
 ## true
 ## ]]></Example>
@@ -783,7 +782,7 @@ DeclareOperation("GuessMealyElement", [IsTransformation, IsPosInt, IsInt]);
 ##     <C>VertexTransformationsFRMachine(UnderlyingFRMachine(e))</C>.
 ## <Example><![CDATA[
 ## gap> m := MealyMachine([[1,3,2],[3,2,1],[2,1,3]],[(2,3),(1,3),(1,2)]);
-## <Mealy machine on alphabet [ 1, 2 ] with 3 states>
+## <Mealy machine on alphabet [ 1 .. 3 ] with 3 states>
 ## gap> VertexTransformationsFRMachine(m);
 ## Group([ (2,3), (1,3), (1,2) ])
 ## ]]></Example>
@@ -800,7 +799,7 @@ DeclareOperation("GuessMealyElement", [IsTransformation, IsPosInt, IsInt]);
 ##     such ray exists.
 ## <Example><![CDATA[
 ## gap> m := MealyMachine([[1,3,2],[3,2,1],[2,1,3]],[(2,3),(1,3),(1,2)]);
-## <Mealy machine on alphabet [ 1, 2 ] with 3 states>
+## <Mealy machine on alphabet [ 1 .. 3 ] with 3 states>
 ## gap> FixedRay(FRElement(m,1));
 ## [/ 1 ]
 ## gap> last^FRElement(m,1);
@@ -832,8 +831,7 @@ DeclareOperation("GuessMealyElement", [IsTransformation, IsPosInt, IsInt]);
 ##  a | a,1   a,2   a,3
 ##  b | a,2   a,3   b,1
 ## ---+-----+-----+-----+
-## Initial state:  b
-## gap> IsLevelTransitiveFRElement(m);
+## gap> IsLevelTransitiveFRElement(m[2]);
 ## true
 ## gap> IsLevelTransitiveFRElement(Product(UnderlyingFRMachine(GrigorchukOverGroup){[2..5]}));
 ## true
@@ -880,13 +878,13 @@ DeclareOperation("FixedRay",[IsFRElement]);
 ## gap> n := FRMachine(["tau","mu"],[[[],[1]],[[],[-2]]],[(1,2),(1,2)]);
 ## <FR machine with alphabet [ 1 .. 2 ] on Group( [ tau, mu ] )>
 ## gap> Display(n);
-##      |     1         2
+##  G   |     1         2
 ## -----+--------+---------+
 ##  tau | <id>,2     tau,1
 ##   mu | <id>,2   mu^-1,1
 ## -----+--------+---------+
 ## gap> AsMealyMachine(n);
-## <Mealy machine on alphabet [ 1, 2 ] with 4 states>
+## <Mealy machine on alphabet [ 1 .. 2 ] with 4 states>
 ## gap> Display(last);
 ##    |  1     2
 ## ---+-----+-----+
@@ -896,7 +894,8 @@ DeclareOperation("FixedRay",[IsFRElement]);
 ##  d | b,2   c,1
 ## ---+-----+-----+
 ## gap> Correspondence(last);
-## [ 1, 2 ]
+## MappingByFunction( <free group on the generators
+## [ tau, mu ]>, Integers, function( g ) ... end )
 ## ]]></Example>
 ##   </Description>
 ## </ManSection>
@@ -915,13 +914,12 @@ DeclareOperation("FixedRay",[IsFRElement]);
 ##
 ##     <P/> This function returns <K>fail</K> if <A>l</A> is not state-closed.
 ## <Example><![CDATA[
-## gap>  mu := FRElement([[[],[-1]]],[(1,2)],[1]);
+## gap> mu := FRElement([[[],[-1]]],[(1,2)],[1]);
 ## <2|f1>
-## gap>
 ## gap> States(mu);
 ## [ <2|f1>, <2|identity ...>, <2|f1^-1> ]
 ## gap> AsMealyMachine(last);
-## <Mealy machine on alphabet [ 1, 2 ] with 3 states>
+## <Mealy machine on alphabet [ 1 .. 2 ] with 3 states>
 ## gap> Display(last);
 ##    |  1     2
 ## ---+-----+-----+
@@ -949,9 +947,9 @@ DeclareOperation("FixedRay",[IsFRElement]);
 ## gap> mu := FRElement([[[],[-1]]],[(1,2)],[1]);
 ## <2|f1>
 ## gap> AsMealyElement(mu);
-## <Mealy machine on alphabet [ 1, 2 ] with 3 states, initial state 1>
-## gap> [[2,1]]^last;
-## [ [ 1, 2 ] ]
+## <Mealy element on alphabet [ 1 .. 2 ] with 3 states>
+## gap> PeriodicList([],[2,1])^last;
+## [/ 1, 2 ]
 ## gap> [2,1,2,1]^mu;
 ## [ 1, 2, 1, 2 ]
 ## ]]></Example>
@@ -972,7 +970,8 @@ DeclareOperation("FixedRay",[IsFRElement]);
 ##     have finite states, then it will loop forever.
 ## <Example><![CDATA[
 ## gap> g := Group((1,2));; n := MealyMachine(g,g,\*,\*);
-## <Mealy machine on alphabet [ (), (1,2) ] with states Group( [ (1,2) ] )>
+## <Mealy machine on alphabet Group( [ (1,2) ] ) with states Group( [ (1,2) ]
+##   )>
 ## gap> Display(n);
 ##        |      ()            (1,2)
 ## -------+-------------+-------------+
@@ -980,7 +979,7 @@ DeclareOperation("FixedRay",[IsFRElement]);
 ##  (1,2) | (1,2),(1,2)      (),()
 ## -------+-------------+-------------+
 ## gap> AsIntMealyMachine(n);
-## <Mealy machine on alphabet [ 1, 2 ] with 2 states>
+## <Mealy machine on alphabet [ 1 .. 2 ] with 2 states>
 ## gap> Display(last);
 ##    |  1     2
 ## ---+-----+-----+
@@ -1000,16 +999,16 @@ DeclareOperation("FixedRay",[IsFRElement]);
 ##     This function constructs a Mealy machine <C>r</C>, which acts as
 ##     <A>p</A> on the first letter of sequences and fixes the other letters.
 ##     The argument <A>n</A> is the size of the alphabet of <C>r</C>; if it
-##     is ommitted, then it is assumed to be the degree of the transformation
-##     <A>p</A>, or the largest moved point of the permutation or trans
+##     is omitted, then it is assumed to be the degree of the transformation
+##     <A>p</A>, or the largest moved point of the permutation
 ##     <A>p</A>.
 ## <Example><![CDATA[
 ## gap> a := TopElement((1,2));
-## <Mealy element on alphabet [ 1, 2 ] with 2 states>
+## <Mealy element on alphabet [ 1 .. 2 ] with 2 states>
 ## gap> last=GrigorchukGroup.1;
 ## true
 ## gap> a := TopElement((1,2),3);
-## <Mealy element on alphabet [ 1, 2, 3 ] with 2 states>
+## <Mealy element on alphabet [ 1 .. 3 ] with 2 states>
 ## gap> last in GuptaSidkiGroup;
 ## false
 ## ]]></Example>
@@ -1042,7 +1041,7 @@ DeclareOperation("TopElement", [IsTransformation,IsInt]);
 ##   <Description>
 ##     If <A>e</A> is a bounded element (see <Ref Prop="IsBoundedFRElement"/>),
 ##     there are finitely many infinite sequences that have confinality
-##     class larger that one; i.e. ultimately periodic sequences that
+##     class larger than one; i.e. ultimately periodic sequences that
 ##     are mapped by <A>e</A> to a sequence with different period. This
 ##     function returns a list of equivalence classes of periodic lists, see
 ##     <Ref Oper="PeriodicList"/>, which are
@@ -1053,7 +1052,7 @@ DeclareOperation("TopElement", [IsTransformation,IsInt]);
 ## <Example><![CDATA[
 ## gap> g := FRGroup("t=<,,t>(2,3)","u=<u,,>(1,2)","v=<u,t,>");;
 ## gap> ConfinalityClasses(g.1);
-## [ {PeriodicList([  ],[ 2 ])} ]
+## [ {PeriodicList([  ],[ 3 ])} ]
 ## gap> List(GeneratorsOfGroup(g),x->Elements(ConfinalityClasses(x)[1]));
 ## [ [ [/ 2 ], [/ 3 ] ],
 ##   [ [/ 1 ], [/ 2 ] ],
@@ -1184,7 +1183,7 @@ DeclareProperty("IsWeaklyFinitaryFRElement", IsFRElement);
 ##     command returns <A>m</A>.
 ## <Example><![CDATA[
 ## gap> m := MealyMachine([[2,1,1],[2,2,2]],[(1,2,3),()]);
-## <Mealy machine on alphabet [ 1, 2, 3 ] with 2 states>
+## <Mealy machine on alphabet [ 1 .. 3 ] with 2 states>
 ## gap> Display(m);
 ##    |  1     2     3
 ## ---+-----+-----+-----+
@@ -1192,13 +1191,13 @@ DeclareProperty("IsWeaklyFinitaryFRElement", IsFRElement);
 ##  b | b,1   b,2   b,3
 ## ---+-----+-----+-----+
 ## gap> NucleusMachine(m);
-## <Mealy machine on alphabet [ 1, 2, 3 ] with 3 states>
+## <Mealy machine on alphabet [ 1 .. 3 ] with 3 states>
 ## gap> Display(last);
 ##    |  1     2     3
 ## ---+-----+-----+-----+
-##  a | a,1   a,2   a,3
-##  b | c,3   b,1   c,2
-##  c | a,2   c,3   c,1
+##  a | c,3   a,1   c,2
+##  b | b,1   b,2   b,3
+##  c | b,2   c,3   c,1
 ## ---+-----+-----+-----+
 ## ]]></Example>
 ##   </Description>
