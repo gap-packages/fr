@@ -34,6 +34,7 @@
   <mrnumber>MR1981466 (2004c:20051)</mrnumber>
   <mrclass>20F05</mrclass>
   <mrreviewer>Stephen P. Humphries</mrreviewer>
+  <doi>10.1016/S1631-073X(03)00131-6</doi>
   <other type="fjournal">Comptes Rendus Mathématique. Académie des
       Sciences. Paris</other>
 </article></entry>
@@ -53,6 +54,7 @@
   <mrnumber>MR2176547 (2006h:43001)</mrnumber>
   <mrclass>43A07 (20P05 60G50)</mrclass>
   <mrreviewer>Vydas Čekanavičius</mrreviewer>
+  <doi>10.1215/S0012-7094-05-13012-5</doi>
   <other type="coden">DUMJAO</other>
   <other type="fjournal">Duke Mathematical Journal</other>
 </article></entry>
@@ -73,6 +75,7 @@
   <mrnumber>MR2091700 (2005h:20056)</mrnumber>
   <mrclass>20E08 (05B45 20F65 28A80 37F50)</mrclass>
   <mrreviewer>Richard Kenyon</mrreviewer>
+  <doi>10.1007/978-3-0348-8014-5_2</doi>
 </incollection></entry>
 
 <entry id="MR2035113"><incollection>
@@ -90,6 +93,7 @@
   <mrnumber>MR2035113 (2005f:20046)</mrnumber>
   <mrclass>20E08 (05C25 20F10 20F65 22D10 37B05 43A07 68Q70)</mrclass>
   <mrreviewer>Tullio G. Ceccherini-Silberstein</mrreviewer>
+  <doi>10.1016/s1570-7954(03)80078-5</doi>
 </incollection></entry>
 
 <entry id="MR1856923"><article>
@@ -108,6 +112,7 @@
   <mrnumber>MR1856923 (2002i:20040)</mrnumber>
   <mrclass>20E08 (05C25 20F65)</mrclass>
   <mrreviewer>S. Andreadakis</mrreviewer>
+  <doi>10.1081/AGB-100106794</doi>
   <other type="coden">COALDM</other>
   <other type="fjournal">Communications in Algebra</other>
 </article></entry>
@@ -126,6 +131,7 @@
   <mrnumber>MR2009317 (2004h:20044)</mrnumber>
   <mrclass>20F05</mrclass>
   <mrreviewer>Ilya Kapovich</mrreviewer>
+  <doi>10.1016/S0021-8693(03)00268-0</doi>
   <other type="coden">JALGA4</other>
   <other type="fjournal">Journal of Algebra</other>
 </article></entry>
@@ -167,6 +173,7 @@
   <mrnumber>MR2194959 (2006i:68060)</mrnumber>
   <mrclass>68Q45 (20M35 68Q70)</mrclass>
   <mrreviewer>K. G. Peeva</mrreviewer>
+  <doi>10.1016/j.jalgebra.2004.08.040</doi>
   <other type="coden">JALGA4</other>
   <other type="fjournal">Journal of Algebra</other>
 </article></entry>
@@ -193,6 +200,7 @@
   <mrnumber>MR0142635 (26 #204)</mrnumber>
   <mrclass>20.99</mrclass>
   <mrreviewer>B. H. Neumann</mrreviewer>
+  <doi>10.1090/S0002-9904-1962-10745-9</doi>
 </article></entry>
 
 <entry id="MR2043362"><article>
@@ -209,6 +217,7 @@
   <mrnumber>MR2043362 (2005a:20052)</mrnumber>
   <mrclass>20F36</mrclass>
   <mrreviewer>Darren D. Long</mrreviewer>
+  <doi>10.1016/j.jalgebra.2003.12.009</doi>
   <other type="coden">JALGA4</other>
   <other type="fjournal">Journal of Algebra</other>
 </article></entry>
@@ -233,6 +242,7 @@
   <mrnumber>3004256</mrnumber>
   <mrclass>60G50 (28A80 60J60)</mrclass>
   <mrreviewer>Ren{\'e} L. Schilling</mrreviewer>
+  <doi>10.1080/10586458.2012.715542</doi>
   <other type="fjournal">Experimental Mathematics</other>
 </article></entry>
 
@@ -253,6 +263,7 @@
   <mrnumber>MR1149891 (93h:58128)</mrnumber>
   <mrclass>58F23 (30D05)</mrclass>
   <mrreviewer>Feliks Przytycki</mrreviewer>
+  <doi>10.1090/s0894-0347-1992-1149891-3</doi>
   <other type="fjournal">Journal of the American Mathematical Society</other>
 </article></entry>
 
@@ -273,6 +284,7 @@
   <mrnumber>MR1656573 (99m:20054)</mrnumber>
   <mrclass>20E08</mrclass>
   <mrreviewer>Olympia Talelli</mrreviewer>
+  <doi>10.1006/jabr.1998.7579</doi>
   <other type="coden">JALGA4</other>
   <other type="fjournal">Journal of Algebra</other>
 </article></entry>
@@ -292,6 +304,7 @@
   <mrnumber>MR1314589 (95k:20055)</mrnumber>
   <mrclass>20F32 (20F10 20F36)</mrclass>
   <mrreviewer>Susan Hermiller</mrreviewer>
+  <doi>10.1007/BF01446631</doi>
   <other type="coden">MAANA</other>
   <other type="fjournal">Mathematische Annalen</other>
 </article></entry>
@@ -311,6 +324,7 @@
   <mrnumber>MR2140091 (2006b:20037)</mrnumber>
   <mrclass>20E08</mrclass>
   <mrreviewer>Laurent Bartholdi</mrreviewer>
+  <doi>10.1090/conm/372/06887</doi>
 </incollection></entry>
 
 <entry id="MR762431"><book>
@@ -366,6 +380,7 @@
   <mrnumber>MR2144977 (2006d:20072)</mrnumber>
   <mrclass>20F65 (20F05 20P05 60G50)</mrclass>
   <mrreviewer>Anders Karlsson</mrreviewer>
+  <doi>10.4007/annals.2004.160.1183</doi>
   <other type="coden">ANMAAH</other>
   <other type="fjournal">Annals of Mathematics. Second Series</other>
 </article></entry>
@@ -466,6 +481,7 @@
   <mrnumber>MR1902367 (2003c:20048)</mrnumber>
   <mrclass>20F69 (20E08 68Q70)</mrclass>
   <mrreviewer>Laurent Bartholdi</mrreviewer>
+  <doi>10.1142/S0218196702001000</doi>
   <other type="fjournal">International Journal of Algebra and
       Computation</other>
 </article></entry>
@@ -486,6 +502,7 @@
   <issn>1631-073X</issn>
   <mrnumber>MR2217913</mrnumber>
   <mrclass>20E08</mrclass>
+  <doi>10.1016/j.crma.2006.02.001</doi>
   <other type="fjournal">Comptes Rendus Mathématique. Académie des
       Sciences. Paris</other>
 </article></entry>
@@ -509,6 +526,7 @@
   <mrnumber>MR1902367 (2003c:20048)</mrnumber>
   <mrclass>20F69 (20E08 68Q70)</mrclass>
   <mrreviewer>Laurent Bartholdi</mrreviewer>
+  <doi>10.1142/S0218196702001000</doi>
   <other type="fjournal">International Journal of Algebra and
       Computation</other>
 </article></entry>
@@ -545,6 +563,7 @@
   <mrnumber>MR696534 (84g:20075)</mrnumber>
   <mrclass>20F50</mrclass>
   <mrreviewer>Seymour Bachmuth</mrreviewer>
+  <doi>10.1007/BF01179757</doi>
   <other type="coden">MAZEAX</other>
   <other type="fjournal">Mathematische Zeitschrift</other>
 </article></entry>
@@ -565,6 +584,7 @@
   <mrnumber>MR1415237 (97j:60014)</mrnumber>
   <mrclass>60B15 (60J15)</mrclass>
   <mrreviewer>Donald I. Cartwright</mrreviewer>
+  <doi>10.1214/aop/1041903214</doi>
   <other type="coden">APBYAE</other>
   <other type="fjournal">The Annals of Probability</other>
 </article></entry>
@@ -637,6 +657,7 @@
   <mrnumber>MR2162164 (2006e:20047)</mrnumber>
   <mrclass>20E08 (20F65 37B15 37F10)</mrclass>
   <mrreviewer>Laurent Bartholdi</mrreviewer>
+  <doi>10.1090/surv/117</doi>
   <other type="pages">xii+231</other>
 </book></entry>
 
@@ -655,6 +676,7 @@
   <mrnumber>MR840129 (88a:20039)</mrnumber>
   <mrclass>20E15 (20E22)</mrclass>
   <mrreviewer>John S. Wilson</mrreviewer>
+  <doi>10.1215/ijm/1256044639</doi>
   <other type="coden">IJMTAW</other>
   <other type="fjournal">Illinois Journal of Mathematics</other>
 </article></entry>
@@ -683,6 +705,7 @@
   <issn>0218-1967</issn>
   <mrnumber>MR2197829</mrnumber>
   <mrclass>20F65 (68Q70)</mrclass>
+  <doi>10.1142/S0218196705002761</doi>
   <other type="fjournal">International Journal of Algebra and
       Computation</other>
 </article></entry>
@@ -771,6 +794,7 @@
   <mrnumber>MR1839488 (2002i:20041)</mrnumber>
   <mrclass>20E08</mrclass>
   <mrreviewer>Alexander Lubotzky</mrreviewer>
+  <doi>10.1007/BF02698915</doi>
   <other type="coden">PMIHA6</other>
   <other type="fjournal">Institut des Hautes Études Scientifiques.
       Publications Mathématiques</other>
@@ -790,6 +814,7 @@
   <mrnumber>MR1839489 (2002i:20042)</mrnumber>
   <mrclass>20E08 (22E40)</mrclass>
   <mrreviewer>Alexander Lubotzky</mrreviewer>
+  <doi>10.1007/BF02698916</doi>
   <other type="coden">PMIHA6</other>
   <other type="fjournal">Institut des Hautes Études Scientifiques.
       Publications
@@ -810,6 +835,7 @@
   <mrnumber>MR2155175 (2006g:20112)</mrnumber>
   <mrclass>20M35 (20E08 20F05 37B10 37B15)</mrclass>
   <mrreviewer>Alain Valette</mrreviewer>
+  <doi>10.1007/s10711-004-1815-2</doi>
   <other type="coden">GEMDAT</other>
   <other type="fjournal">Geometriae Dedicata</other>
 </article></entry>
@@ -826,6 +852,7 @@
   <issn>0046-5755</issn>
   <mrnumber>MR2318546</mrnumber>
   <mrclass>20E08 (20E18 20F50 20F69)</mrclass>
+  <doi>10.1007/s10711-006-9106-8</doi>
   <other type="coden">GEMDAT</other>
   <other type="fjournal">Geometriae Dedicata</other>
 </article></entry>
@@ -840,6 +867,7 @@
   <volume>13</volume>
   <pages>73--116 and 333</pages>
   <note>(= Collected works, vol. I, pages 599--643)</note>
+  <doi>10.4064/fm-13-1-73-116</doi>
 </article></entry>
 
 <entry id="MR1446574"><article>
@@ -857,6 +885,7 @@
   <mrnumber>MR1446574 (98g:20041)</mrnumber>
   <mrclass>20E08 (20E32)</mrclass>
   <mrreviewer>Olympia Talelli</mrreviewer>
+  <doi>10.1016/S0764-4442(97)86938-8</doi>
   <other type="coden">CASMEI</other>
   <other type="fjournal">Comptes Rendus de l'Académie des Sciences. Série
       I. Mathématique</other>
@@ -877,6 +906,7 @@
   <issn>1072-3374</issn>
   <mrnumber>MR1774362 (2002g:05100)</mrnumber>
   <mrclass>05C25 (05C45 68Q45)</mrclass>
+  <doi>10.1007/BF02677504</doi>
   <other type="coden">JMTSEW</other>
   <other type="fjournal">Journal of Mathematical Sciences (New York)</other>
 </article></entry>
@@ -896,6 +926,7 @@
   <mrnumber>MR1995624 (2004g:20038)</mrnumber>
   <mrclass>20E08 (20E22)</mrclass>
   <mrreviewer>Vincent Guirardel</mrreviewer>
+  <doi>10.1007/s00013-003-0812-2</doi>
   <other type="coden">ACVMAL</other>
   <other type="fjournal">Archiv der Mathematik</other>
 </article></entry>
@@ -915,6 +946,7 @@
   <mrnumber>MR2197828 (2007f:20048)</mrnumber>
   <mrclass>20E08 (20E22 20F10)</mrclass>
   <mrreviewer>Armando Martino</mrreviewer>
+  <doi>10.1142/S0218196705002554</doi>
   <other type="fjournal">International Journal of Algebra and
       Computation</other>
 </article></entry>
@@ -933,6 +965,7 @@
   <issn>1435-9855</issn>
   <mrnumber>MR2390328</mrnumber>
   <mrclass>17B65</mrclass>
+  <doi>10.4171/JEMS/114</doi>
   <other type="fjournal">Journal of the European Mathematical Society
       (JEMS)</other>
 </article></entry>
@@ -951,6 +984,7 @@
   <mrnumber>MR2293788 (2008b:17029)</mrnumber>
   <mrclass>17B50 (17B40)</mrclass>
   <mrreviewer>Marin{\^e}s Guerreiro</mrreviewer>
+  <doi>10.1016/j.jalgebra.2005.09.005</doi>
   <other type="coden">JALGA4</other>
   <other type="fjournal">Journal of Algebra</other>
 </article></entry>
@@ -969,6 +1003,7 @@
   <issn>0098-3500</issn>
   <mrnumber>MR1672176</mrnumber>
   <mrclass>65Y15</mrclass>
+  <doi>10.1145/275323.275329</doi>
   <other type="coden">ACMSCU</other>
   <other type="fjournal">Association for Computing Machinery. Transactions on
 	      Mathematical Software</other>
@@ -990,6 +1025,7 @@
   <address>Providence, RI</address>
   <mrnumber>MR1315537</mrnumber>
   <mrclass>58F23 (30D05)</mrclass>
+  <doi>10.1090/psapm/049/1315537</doi>
 </incollection></entry>
 
 <entry id="Rattaggi"><phdthesis>
@@ -1014,6 +1050,7 @@
   <mrnumber>MR2254535 (2007k:20051)</mrnumber>
   <mrclass>20E08 (16S34 17B50)</mrclass>
   <mrreviewer>Tullio G. Ceccherini-Silberstein</mrreviewer>
+  <doi>10.1007/BF02773601</doi>
   <other type="coden">ISJMAP</other>
   <other type="fjournal">Israel Journal of Mathematics</other>
 </article></entry>
@@ -1033,6 +1070,7 @@
   <issn>0218-1967</issn>
   <mrnumber>MR2394721 (2009b:68087)</mrnumber>
   <mrclass>68Q45 (68Q42)</mrclass>
+  <doi>10.1142/S0218196708004287</doi>
   <other type="fjournal">International Journal of Algebra and
       Computation</other>
 </article></entry>
@@ -1052,6 +1090,7 @@
   <mrnumber>MR1423285 (97m:16006)</mrnumber>
   <mrclass>16D60 (16S34 20F50)</mrclass>
   <mrreviewer>Edmund R. Puczy{\l}owski</mrreviewer>
+  <doi>10.1112/S0024610796004644</doi>
   <other type="coden">JLMSAK</other>
   <other type="fjournal">Journal of the London Mathematical Society. Second
       Series</other>
@@ -1073,6 +1112,7 @@
   <issn>0218-1967</issn>
   <mrnumber>MR2483125</mrnumber>
   <mrclass>20-04 (20F18)</mrclass>
+  <doi>10.1142/S0218196708004871</doi>
   <other type="fjournal">International Journal of Algebra and
       Computation</other>
 </article></entry>
@@ -1093,6 +1133,7 @@
   <mrnumber>MR2422072 (2009c:15006)</mrnumber>
   <mrclass>15A15 (11B65)</mrclass>
   <mrreviewer>Ravindra B. Bapat</mrreviewer>
+  <doi>10.1142/S021819670800455X</doi>
   <other type="fjournal">International Journal of Algebra and
       Computation</other>
 </article></entry>
