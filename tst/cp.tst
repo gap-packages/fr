@@ -4,7 +4,7 @@
 ##
 #############################################################################
 gap> START_TEST("frcp");
-gap> n := InfoLevel(InfoFR);;
+gap> infolevel := InfoLevel(InfoFR);;
 gap> sc_grps := [];;
 gap> for alph in [[1,2],[1..3]] do
 > 	for fil in [IsFRElement,IsFiniteStateFRElement,IsBoundedFRElement,IsFinitaryFRElement] do
@@ -97,5 +97,5 @@ gap> IsConjugate(GuptaSidkiGroup,GuptaSidkiGroup.1^GuptaSidkiGroup.2,GuptaSidkiG
 true
 
 #
-gap> SetInfoLevel(InfoFR,n);
+gap> SetInfoLevel(InfoFR,infolevel);
 gap> STOP_TEST( "cp.tst", 15*10^8 );
