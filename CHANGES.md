@@ -1,11 +1,19 @@
 This file describes changes in the fr package.
 
-## Unreleased
+## 2.4.14 (2026-12-24)
 
 - Fix `JenningsLieAlgebra` for fp groups: computing the zero of an element
   or a basis of a homogeneous component raised an error (#73)
-- Fix LaTeX errors when building the manual, and complete some bibliography
-  entries (#65)
+- Fix comparing elements of FP Lie algebras with zero components: `=`,
+  `IsZero` and `Set` could raise an error, and `<` was inconsistent; the
+  order of some elements over the rationals changes (#76)
+- Fix `Dimension`, `Size` and membership tests for spaces of FP Lie algebra
+  elements whose generators are all zero (#77)
+- Correct many typos, stale statements and outdated example outputs in the
+  manual (#79)
+- Fix broken links in the bibliography and add DOIs (#80)
+- Fix LaTeX errors when building the manual (#65), and generate its title
+  page from `PackageInfo.g` (#71)
 - Drop the unneeded dependency on GAPDoc
 - Update Laurent Bartholdi's contact data and add the GAP Team as
   co-maintainer (#74)
