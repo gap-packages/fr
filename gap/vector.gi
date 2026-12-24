@@ -24,6 +24,7 @@ BindGlobal("FRJFAMILY@",
     for i in FR_FAMILIES do
         if fam in i{[2..Length(i)]} then
             if IsBound(i[4]) then return i[4]; fi;
+            FREFamily(i[2]); # make sure that i[3] is bound
             f := NewFamily(Concatenation("FRElement(",String(i[1]),")"), IsFRElement and IsJacobianElement);
             f!.alphabet := i[1];
 	    if IsVectorSpace(i[1]) then # so LieObject works
