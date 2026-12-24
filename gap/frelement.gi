@@ -188,7 +188,7 @@ InstallMethod(FRElement, "(FR) for a free group/semigroup/monoid, a list of tran
         function(free,transitions,output,init)
     local M;
     M := FRMachine(free,transitions,output);
-    return FRElement(FREFamily(M),M,M!.pack([init]));
+    return FRElementNC(FREFamily(M),M,M!.pack([init]));
 end);
 
 InstallMethod(FRElement, "(FR) for a FR element and an initial word",

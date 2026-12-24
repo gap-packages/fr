@@ -365,6 +365,10 @@ BindGlobal("ISINVERTIBLE@", function(l)
     return Set(l)=[1..Length(l)];
 end);
 
+InstallMethod(IsInvertible, "(FR) for an FR machine",
+        [IsFRMachine and IsFRMachineStdRep],
+        M->ForAll(M!.output,ISINVERTIBLE@));
+
 BindGlobal("INVERSE@", function(l) # inverse of transformation, given as list
     local r;
     r := [];

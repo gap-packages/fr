@@ -2429,6 +2429,7 @@ InstallOtherMethod(GuessMealyElement, "(FR) for a perm/trans, degree and depth",
         function(perm,d,n)
     local trans, out, level, s, i, j, k, x, dec;
 
+    if IsPerm(perm) then perm := AsTransformation(perm); fi;
     trans := [];
     out := [];
     level := [n];

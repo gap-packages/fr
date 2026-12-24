@@ -106,7 +106,9 @@ InstallMethod(ViewString, "for a VH group",
     t := String(VHStructure(G).h);
     return Concatenation("<VH group on the generators ",s{[1..Length(s)-1]},"|",t{[2..Length(t)]},">");
 end);
-INSTALLPRINTERS@(IsVHGroup);
+InstallMethod(ViewObj, "for a VH group",
+        [IsVHGroup], 2*SUM_FLAGS,
+        function(G) Print(ViewString(G)); end);
 
 InstallMethod(FpElementNFFunction, "for a VH group",
         [IsElementOfFpGroupFamily and HasVHStructure],
