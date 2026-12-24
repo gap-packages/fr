@@ -19,9 +19,9 @@ if not IsBound( PreImagesRepresentativeNC ) then
 fi; 
 
 #############################################################################
-POSTHOOK@fr := []; # to be processed at the end
+BindGlobal("Fr", rec()); # a record to store locals in the package
 
-BindGlobal("@", rec()); # a record to store locals in the package
+Fr.POSTHOOK := []; # to be processed at the end
 
 #############################################################################
 ##
@@ -47,12 +47,12 @@ ReadPackage("fr", "gap/bisets.gd");
 ReadPackage("fr", "gap/examples.gd");
 ReadPackage("fr", "gap/cp.gd");
 
-@.nql := IsBound(IsLpGroup);
+Fr.nql := IsBound(IsLpGroup);
 
-if not @.nql then # shut up warnings in case LpGroups is not present
+if not Fr.nql then # shut up warnings in case LpGroups is not present
     Perform(["IsLpGroup","IsElementOfLpGroup","LPresentedGroup",
             "ElementOfLpGroup","SetEmbeddingOfAscendingSubgroup"], function(w)
         BindGlobal(w, fail);
-        Add(POSTHOOK@fr,function() MakeReadWriteGlobal(w); UnbindGlobal(w); end);
+        Add(Fr.POSTHOOK,function() MakeReadWriteGlobal(w); UnbindGlobal(w); end);
     end);
 fi;

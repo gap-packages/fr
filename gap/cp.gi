@@ -19,7 +19,7 @@
 #--     The Lists, which are joined by the dependencies      ---
 #--            have to be of the same length	               ---	
 #---------------------------------------------------------------
-BindGlobal("DEP_CARTESIAN@", function(L,dep)
+Fr.DEP_CARTESIAN := function(L,dep)
 	local res_list, temp_cart, container, al, d, i ,j,a;
 	res_list := [];
 	temp_cart := [];
@@ -45,14 +45,14 @@ BindGlobal("DEP_CARTESIAN@", function(L,dep)
 		Add(res_list,container);
 	od;
 	return res_list;
-end);
+end;
 
 #--------------------------------------------------------------
 #------             LEVEL_PERM_CONJ                     -------
 #------  Takes two FRElements and computes a list of    -------
 #------  conjugators of the action on the first level.  -------
 #--------------------------------------------------------------
-BindGlobal("LEVEL_PERM_CONJ@", function(arg)
+Fr.LEVEL_PERM_CONJ := function(arg)
 	local G, pi_x, pi_y, c;
 	if Length(arg) < 3 then
 		G:=SymmetricGroup(AlphabetOfFRObject(arg[1]));
@@ -69,7 +69,7 @@ BindGlobal("LEVEL_PERM_CONJ@", function(arg)
  		return [];
  	fi;
  	return c*List(Centralizer(G,pi_y));
-end);
+end;
 ##################################################################
 #````````````````````````````````````````````````````````````````#
 #```````````````````    OrbitSignalizer   ```````````````````````#
@@ -114,21 +114,21 @@ end
 #`````````````````````                  `````````````````````````#
 #````````````````````````````````````````````````````````````````#
 ##################################################################
-BindGlobal("CONJUGATOR_GRAPH@", function(a,b)
+Fr.CONJUGATOR_GRAPH := function(a,b)
 	local Alph, Vertices, Edges, c, d, p, v_id, e_id, v, orbits, orb_repr, i, new_con_pair, new_v, w, change, found, e, all_found;
 	
 	Alph := AlphabetOfFRObject(a);
 	Vertices := [];
 	Edges := [];
 	#--------------------- Save some work, in easy cases--------
-	if Size(LEVEL_PERM_CONJ@(a,b))=0 then
+	if Size(Fr.LEVEL_PERM_CONJ(a,b))=0 then
 		return [[],[]];
 	fi;
 	#--------------------- Generate the Vertex list ------------
 	v_id := 1;
 	for c in OrbitSignalizer(a) do
 		for d in OrbitSignalizer(b) do
-			for p in LEVEL_PERM_CONJ@(c,d) do
+			for p in Fr.LEVEL_PERM_CONJ(c,d) do
 				Add(Vertices,rec(	id:= v_id,
 													conj_pair := [c,d],
 													action := p));
@@ -147,7 +147,7 @@ BindGlobal("CONJUGATOR_GRAPH@", function(a,b)
 		orb_repr := List(orbits,Minimum);
 		for i in [1..Length(orbits)] do
 			new_con_pair := [State(c^Length(orbits[i]),orb_repr[i]),State(d^Length(orbits[i]),orb_repr[i]^v.action)];
-			for p in LEVEL_PERM_CONJ@(new_con_pair[1],new_con_pair[2]) do
+			for p in Fr.LEVEL_PERM_CONJ(new_con_pair[1],new_con_pair[2]) do
 				new_v := 0;
 				for w in Vertices do
 					if w.conj_pair = new_con_pair and w.action = p then;
@@ -207,9 +207,9 @@ BindGlobal("CONJUGATOR_GRAPH@", function(a,b)
 	od;
 	#Print("Dead Vertices removed\n");
 	return [Vertices,Edges];
-end);
+end;
 
-BindGlobal("DRAW_GRAPH@",function(Vertices,Edges)
+Fr.DRAW_GRAPH := function(Vertices,Edges)
 	local v,S,e;
 	for v in Vertices do
 		Print("ID: ",v.id," Name: (",v.conj_pair[1]![2],",",v.conj_pair[2]![2],")\n");
@@ -245,11 +245,11 @@ BindGlobal("DRAW_GRAPH@",function(Vertices,Edges)
 	od;
 	Append(S,"}");
 	Print(S);
-	DOT2DISPLAY@(S,"dot");
-end);
+	Fr.DOT2DISPLAY(S,"dot");
+end;
 ##################################################################
 #````````````````````````````````````````````````````````````````#
-#```````````````````  MEALY_FROM_STATES@  ```````````````````````#
+#```````````````````  Fr.MEALY_FROM_STATES  ```````````````````````#
 #````````````````                            ````````````````````#
 #`````````````````  Computes a mealy machine ````````````````````#
 #````````````````     with Stateset  L and   ````````````````````#
@@ -257,7 +257,7 @@ end);
 #````````````````````````````````````````````````````````````````#
 ##################################################################
 #Computes a mealy machine with stateset L and given activity act.
-BindGlobal("MEALY_FROM_STATES@", function(L,act)
+Fr.MEALY_FROM_STATES := function(L,act)
 		local m,tran,out,i,j;
 		#Force L to contain elements and not lists of elements.
 		for i in [1..Size(L)] do
@@ -282,7 +282,7 @@ BindGlobal("MEALY_FROM_STATES@", function(L,act)
 		  j := j+1;
 		od;
 		return MealyElement(tran,out,1);
-	end);
+	end;
 ##################################################################
 #````````````````````````````````````````````````````````````````#
 #`````````````````````                  `````````````````````````#
@@ -290,7 +290,7 @@ BindGlobal("MEALY_FROM_STATES@", function(L,act)
 #`````````````````````                  `````````````````````````#
 #````````````````````````````````````````````````````````````````#
 ##################################################################
-BindGlobal("CONJUGATORS_FINITE_STATE_WRAPPER@",function(start,CG)
+Fr.CONJUGATORS_FINITE_STATE_WRAPPER := function(start,CG)
 	local v,AS,to_visit, Alph, new_v, i, found, e, Tran, Act, c,d, orbit;
 			#--------- Choose one subgraph, as automaton  ---------
 			AS := [start.id]; #Contains IDs of vertices, which build the subgraph
@@ -337,7 +337,7 @@ BindGlobal("CONJUGATORS_FINITE_STATE_WRAPPER@",function(start,CG)
 				fi;
 			od;
 			return FRElement(Tran,Act,[1]);
-end);
+end;
 ##################################################################
 #````````````````````````````````````````````````````````````````#
 #`````````````````````                  `````````````````````````#
@@ -345,7 +345,7 @@ end);
 #`````````````````````                  `````````````````````````#
 #````````````````````````````````````````````````````````````````#
 ##################################################################
-BindGlobal("CONJUGATORS_FINITARY_WRAPPER@",function(v,Graph,Seen,Known_vertex_conjugator)
+Fr.CONJUGATORS_FINITARY_WRAPPER := function(v,Graph,Seen,Known_vertex_conjugator)
 	local CONJUGATORS_FINITARY_REK;
 	CONJUGATORS_FINITARY_REK := function(v,Graph,Seen,Known_vertex_conjugator)
 		local Vertices,Edges,sons,starts,conj_cand,conjugators_found,son,x,NewSeen,a,b,e,son_conj,son_conjs,tempo_conj, htemp,tempoconj,err,Indices,diction,pos,real_conj,real_conjugators,i,j,ip,son_orbit_size,Alph,action,
@@ -419,7 +419,7 @@ BindGlobal("CONJUGATORS_FINITARY_WRAPPER@",function(v,Graph,Seen,Known_vertex_co
 		#Test if we have enough partial conjugators
 		if IsDenseList(conjugators_found) and Size(conjugators_found) = Size(Alph) then
 			#puzzle them together!	
-			Conjs := DEP_CARTESIAN@(conj_cand,Orbits(Group(a),Alph));
+			Conjs := Fr.DEP_CARTESIAN(conj_cand,Orbits(Group(a),Alph));
 			for con in Conjs do
 				Add(real_conjugators,FRElement([con],[action],[1]));
 			od;
@@ -428,7 +428,7 @@ BindGlobal("CONJUGATORS_FINITARY_WRAPPER@",function(v,Graph,Seen,Known_vertex_co
 		return real_conjugators;
 	end;
 	return CONJUGATORS_FINITARY_REK(v,Graph,Seen,Known_vertex_conjugator);
-end);
+end;
 ##################################################################
 #````````````````````````````````````````````````````````````````#
 #`````````````````````                  `````````````````````````#
@@ -436,7 +436,7 @@ end);
 #`````````````````````                  `````````````````````````#
 #````````````````````````````````````````````````````````````````#
 ##################################################################
-BindGlobal("CONJUGATORS_BOUNDED_WRAPPER@",function(v,Graph,Seen,readwrite_path,Known_vertex_conjugator)
+Fr.CONJUGATORS_BOUNDED_WRAPPER := function(v,Graph,Seen,readwrite_path,Known_vertex_conjugator)
 	local CONJUGATORS_BOUNDED_REK;
 	CONJUGATORS_BOUNDED_REK := function(v,Graph,Seen,readwrite_path,Known_vertex_conjugator)
 		local Vertices,Edges,sons,starts,conj_cand,conjugators_found,son,x,NewSeen,a,b,e,son_conj,son_conjs,tempo_conj, htemp,tempoconj,err,Indices,diction,pos,real_conj,real_conjugators,conj_cand_aux,i,j,ip,son_orbit_size,Alph,Alph_num,action, alph,beta,Conj_elm,read,write,orb_size,Conj_Tran,Conj_act,m,read_path,write_path,action_path,New_read_path, New_write_path,New_action_path,Conj_Tran_el,Conjs,circle_length,New_Seen,X,con, check_need ;
@@ -494,7 +494,7 @@ BindGlobal("CONJUGATORS_BOUNDED_WRAPPER@",function(v,Graph,Seen,readwrite_path,K
 						son_conjs:= [];
 						#Here there is already one circle, so the other states have to be finitary
 						for son in sons do
-								Conjs :=CONJUGATORS_FINITARY_WRAPPER@(son,Graph,New_Seen,Known_vertex_conjugator);
+								Conjs :=Fr.CONJUGATORS_FINITARY_WRAPPER(son,Graph,New_Seen,Known_vertex_conjugator);
 								Append(son_conjs,Conjs);
 						od;		
 						for son_conj in son_conjs do
@@ -515,7 +515,7 @@ BindGlobal("CONJUGATORS_BOUNDED_WRAPPER@",function(v,Graph,Seen,readwrite_path,K
 				for x in Alph_num do
 					Conj_elm[x] := Set(Conj_elm[x]);
 				od;
-				Conj_elm := DEP_CARTESIAN@(Conj_elm,Orbits(Group(alph),Alph)); #puzzle the conjugators together
+				Conj_elm := Fr.DEP_CARTESIAN(Conj_elm,Orbits(Group(alph),Alph)); #puzzle the conjugators together
 				Add(Conj_act,action_path[i]);
 				Add(Conj_Tran,Conj_elm);
 			od;
@@ -574,7 +574,7 @@ BindGlobal("CONJUGATORS_BOUNDED_WRAPPER@",function(v,Graph,Seen,readwrite_path,K
 		#Test if we have enough partial conjugators
 		if IsDenseList(conjugators_found) and Size(conjugators_found) = Size(Alph) then
 			#puzzle them together!	
-			Conjs := DEP_CARTESIAN@(conj_cand,Orbits(Group(a),Alph));
+			Conjs := Fr.DEP_CARTESIAN(conj_cand,Orbits(Group(a),Alph));
 			for con in Conjs do
 				Add(real_conjugators,FRElement([con],[action],[1]));
 			od;
@@ -583,7 +583,7 @@ BindGlobal("CONJUGATORS_BOUNDED_WRAPPER@",function(v,Graph,Seen,readwrite_path,K
 		return real_conjugators;
 	end;
 	return CONJUGATORS_BOUNDED_REK(v,Graph,Seen,readwrite_path,Known_vertex_conjugator);
-end);
+end;
 ##################################################################
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%#
 # %%%%%%%%%%%%%%%%%%%%      IsConjugate        %%%%%%%%%%%%%%%%%%%#
@@ -602,7 +602,7 @@ InstallMethod(IsConjugate,
   	if a = b then #Spare Computing Time in trivial case.
   	 return true; 
   	fi; 
-  	Graph := CONJUGATOR_GRAPH@(a,b);
+  	Graph := Fr.CONJUGATOR_GRAPH(a,b);
   	if FullSCFilter(G) = IsFRElement or FullSCFilter(G) = IsFiniteStateFRElement then
 		#In these cases the conjugacy problems are equivalent,
 		#----------------------FiniteState-----------------;
@@ -622,7 +622,7 @@ InstallMethod(IsConjugate,
 				fi;
 			od;
 			for v in starts do;
-				if Size(CONJUGATORS_FINITARY_WRAPPER@(v,Graph,[],[]))>0 then
+				if Size(Fr.CONJUGATORS_FINITARY_WRAPPER(v,Graph,[],[]))>0 then
 					return true;
 				fi;
 			od;
@@ -636,7 +636,7 @@ InstallMethod(IsConjugate,
 				fi;
 			od;
 			for v in starts do
-				if Size(CONJUGATORS_BOUNDED_WRAPPER@(v,Graph,[],[[],[],[]],[]))>0 then
+				if Size(Fr.CONJUGATORS_BOUNDED_WRAPPER(v,Graph,[],[[],[],[]],[]))>0 then
 					return true;
 				fi;
 			od;
@@ -660,7 +660,7 @@ InstallOtherMethod(RepresentativeActionOp,
   	if a=b then
   	 return One(G); 
   	fi;
-  	CG := CONJUGATOR_GRAPH@(a,b);
+  	CG := Fr.CONJUGATOR_GRAPH(a,b);
   	if FullSCFilter(G) = IsFRElement or FullSCFilter(G) = IsFiniteStateFRElement then
 		#In these cases the conjugacy problems are equivalent,
 		#----------------------FiniteState-----------------;
@@ -674,7 +674,7 @@ InstallOtherMethod(RepresentativeActionOp,
 			if not IsBound(start) then
 				return fail;
 			fi;
-			return CONJUGATORS_FINITE_STATE_WRAPPER@(start,CG);
+			return Fr.CONJUGATORS_FINITE_STATE_WRAPPER(start,CG);
 		elif FullSCFilter(G) = IsFinitaryFRElement then
 		#----------------------Finitary--------------------;
 			start := [];
@@ -684,7 +684,7 @@ InstallOtherMethod(RepresentativeActionOp,
 				fi;
 			od;
 			for v in start do
-				Conjugators :=CONJUGATORS_FINITARY_WRAPPER@(v,CG,[],[]);
+				Conjugators :=Fr.CONJUGATORS_FINITARY_WRAPPER(v,CG,[],[]);
 				if Size(Conjugators)>0 then
 					return Conjugators[1];
 				fi;
@@ -699,7 +699,7 @@ InstallOtherMethod(RepresentativeActionOp,
 				fi;
 			od;
 			for v in start do
-				Conjugators :=CONJUGATORS_BOUNDED_WRAPPER@(v,CG,[],[[],[],[]],[]);
+				Conjugators :=Fr.CONJUGATORS_BOUNDED_WRAPPER(v,CG,[],[[],[],[]],[]);
 				if Size(Conjugators)>0 then
 					return Conjugators[1];
 				fi;
@@ -735,16 +735,16 @@ InstallMethod(FRBranchGroupConjugacyData,
 		init := rec(initial_conj_dic:=NewDictionary([One(G),One(G)],true),
 								Branchstructure:=BranchStructure(G),
 								RepSystem:=List(~.Branchstructure.group,x->PreImagesRepresentativeNC(~.Branchstructure.quo,x)));
-		N := TORSIONNUCLEUS@(G);
+		N := Fr.TORSIONNUCLEUS(G);
 		if N = fail then return fail;fi;
-		SEARCH@.INIT(G);
+		Fr.SEARCH.INIT(G);
 		for g in N do
 			for h in N do
 				#Find one conjugator b
 				repeat 
-				 	b := SEARCH@.CONJUGATE(G,g,h);
-				 	while b=fail and SEARCH@.EXTEND(G)=fail do
-            SEARCH@.ERROR(G,"RepresentativeAction");
+				 	b := Fr.SEARCH.CONJUGATE(G,g,h);
+				 	while b=fail and Fr.SEARCH.EXTEND(G)=fail do
+            Fr.SEARCH.ERROR(G,"RepresentativeAction");
         	od;
         	Info(InfoFR, 3, "RepresentativeAction: searching at level ",G!.FRData.level," and in sphere of radius ",G!.FRData.radius);
         until b<>fail;
@@ -753,9 +753,9 @@ InstallMethod(FRBranchGroupConjugacyData,
 		    	i := 1;
 		    	for c in init.Branchstructure.group do
 		    		repeat
-        			b := SEARCH@.CONJUGATE_COSET(G,c,g,h);
-				    	while b=fail and SEARCH@.EXTEND(G)=fail do
-				        SEARCH@.ERROR(G,"RepresentativeAction");
+        			b := Fr.SEARCH.CONJUGATE_COSET(G,c,g,h);
+				    	while b=fail and Fr.SEARCH.EXTEND(G)=fail do
+				        Fr.SEARCH.ERROR(G,"RepresentativeAction");
 				    	od;
 				    until b<>fail;
 				    if b <> false then
@@ -777,7 +777,7 @@ InstallMethod(FRBranchGroupConjugacyData,
 #`````````````````````                  `````````````````````````#
 #````````````````````````````````````````````````````````````````#
 ##################################################################	
-BindGlobal("CONJUGATORS_BRANCH@",function(G,g,h)
+Fr.CONJUGATORS_BRANCH := function(G,g,h)
 	local CP_init, Start, B, BS, Con_dic, saved_quo, quo, Alph, Conjugators_branch_rek,l,k,rek_count;
 	CP_init := FRBranchGroupConjugacyData(G);
 	if CP_init = fail then
@@ -830,7 +830,7 @@ BindGlobal("CONJUGATORS_BRANCH@",function(G,g,h)
 		orb_repr := List(orbits,Minimum);
 		CT := []; # Resulting Conjugator Tuple
 		Info(InfoFR,3,"Computing g,h=",Name(g),",",Name(h),"     Orbit: ",orbits);
-		for p in LEVEL_PERM_CONJ@(g,h,BS.top) do
+		for p in Fr.LEVEL_PERM_CONJ(g,h,BS.top) do
 			Info(InfoFR,3,"Computing g,h=",Name(g),",",Name(h),"     Try a conjugator with activity ",p);
 			L := [];
 			L_Pos := []; #Stores the position at which the conjugator tuples are defined.
@@ -856,14 +856,14 @@ BindGlobal("CONJUGATORS_BRANCH@",function(G,g,h)
 				Add(dep,orbits[i]);
 			od; 
 			if Size(L)>0 then
-				Con := DEP_CARTESIAN@(L,dep);
-				Pos_Con := DEP_CARTESIAN@(L_Pos,dep);
+				Con := Fr.DEP_CARTESIAN(L,dep);
+				Pos_Con := Fr.DEP_CARTESIAN(L_Pos,dep);
 				for i in [1..Size(Con)] do #Now possible Conjugators.
 					c:= Product([1..Size(Pos_Con[i])],x->(quo(Con[i][x][1])*B[Pos_Con[i][x]]*quo(Con[i][x][3]))^Embedding(BS.wreath,x));
 					c:= (c*p^Embedding(BS.wreath,Size(Alph)+1))^BS.epi;;	
 					if c <> fail then #Con is a valid element with representative c;
 						Info(InfoFR,3,"Computing g,h=",Name(g),",",Name(h),"     Conjugator found. Add to conjugator tuple ");
-						CT[Position(B,c)] := MEALY_FROM_STATES@(Con[i],p);
+						CT[Position(B,c)] := Fr.MEALY_FROM_STATES(Con[i],p);
 						#CT[Position(B,c)] := FRElement([Con[i]],[p],[1]);
 					fi;
 				od;	
@@ -873,7 +873,7 @@ BindGlobal("CONJUGATORS_BRANCH@",function(G,g,h)
 		return CT;				
 	end;
 	return Conjugators_branch_rek(g,h);
-end);
+end;
 
 ##################################################################
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%#
@@ -888,7 +888,7 @@ InstallOtherMethod(RepresentativeActionOp,
 		local con;
 		if f <> OnPoints then TryNextMethod(); fi;
 		Info(InfoFR,2,"Try method for branch groups.");
-		con := CONJUGATORS_BRANCH@(G,g,h);
+		con := Fr.CONJUGATORS_BRANCH(G,g,h);
 		if con <> fail then
 			if Size(con)>0 then
 				return Representative(con);
@@ -904,7 +904,7 @@ InstallMethod(IsConjugate,
   function(G,g,h)
   	local con;
 		Info(InfoFR,2,"Try method for branch groups.");
-  	con := CONJUGATORS_BRANCH@(G,g,h);
+  	con := Fr.CONJUGATORS_BRANCH(G,g,h);
 		if con <> fail then
 			if Size(con)>0 then
 				return true;
@@ -973,7 +973,7 @@ InstallMethod(IsConjugate,
 ################################################################*
 ################################################################* 
 #****************************************************************
-BindGlobal("GRIG_CON@",function(G,g,h)
+Fr.GRIG_CON := function(G,g,h)
 local f,gw,hw,Gen,a, b, c, d, Fam, aw, dw, ae, be, ce, de, Alph, x_1, x_2, K_repr, K_repr_words, D, ConTup_a, Check, alternating_a_form, shorten_word, compute_conjugates, compute_conjugates_of_word, L_Decomp, Compute_K_rep, L_word_to_Grig, Merge_Ls, conjugators_grig_rek, Res, r, Join_to_first;
 
 ############   Spare Computing Time in trivial case.     #########
@@ -1339,7 +1339,7 @@ local f,gw,hw,Gen,a, b, c, d, Fam, aw, dw, ae, be, ce, de, Alph, x_1, x_2, K_rep
 						if L1[i]=ImageElm(f,K_repr_words[i]) and L2[x]=ImageElm(f,K_repr_words[x]) then
 							res_Con[Position(K_repr_words,Compute_K_rep(dw_w*D[i]*aw_w))] := ImageElm(f,dw_w*D[i]*aw_w);
 						else #Could always compute the words as generators, but seems unnecessary
-							res_Con[Position(K_repr_words,Compute_K_rep(dw_w*D[i]*aw_w))] := MEALY_FROM_STATES@([L1[i],L2[x]],aw_t);
+							res_Con[Position(K_repr_words,Compute_K_rep(dw_w*D[i]*aw_w))] := Fr.MEALY_FROM_STATES([L1[i],L2[x]],aw_t);
 						fi;
 					fi;
 				od;
@@ -1475,8 +1475,8 @@ local f,gw,hw,Gen,a, b, c, d, Fam, aw, dw, ae, be, ce, de, Alph, x_1, x_2, K_rep
 		return fail;
 	fi;
 	return Representative(Res);
-end);
-SetFRConjugacyAlgorithm(GrigorchukGroup,GRIG_CON@);
+end;
+SetFRConjugacyAlgorithm(GrigorchukGroup,Fr.GRIG_CON);
 #################################################################
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%#
 # %%%%%%%%%%%%%%%%%%%%      IsConjugate        %%%%%%%%%%%%%%%%%%#

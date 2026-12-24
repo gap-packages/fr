@@ -21,7 +21,7 @@ group:
   * Exponent, IsSolvable, IsNilpotent, IsSimple
   * smarter IsTorsion, IsTorsionFree, HasCongruenceProperty
   * SubexponentialGrowth
-  * SEARCH@.BALL should not compute full balls if #gens is large (>100)
+  * Fr.SEARCH.BALL should not compute full balls if #gens is large (>100)
   * complex of groups covering contracting group
 
 vhgroup:

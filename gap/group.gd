@@ -275,11 +275,11 @@ DeclareOperation("VirtualEndomorphism",[IsFRGroup,IsObject]);
 
 #############################################################################
 ##
-#O SEARCH@
+#O Fr.SEARCH
 ##
-## <#GAPDoc Label="SEARCH@">
+## <#GAPDoc Label="Fr.SEARCH">
 ## <ManSection>
-##   <Var Name="SEARCH@"/>
+##   <Var Name="Fr.SEARCH"/>
 ##   <Description>
 ##     This variable controls the search mechanism in FR groups. It is
 ##     a record with in particular entries <C>volume</C> and <C>depth</C>.
@@ -308,7 +308,7 @@ DeclareOperation("VirtualEndomorphism",[IsFRGroup,IsObject]);
 ## </ManSection>
 ## <#/GAPDoc>
 ##
-BindGlobal("SEARCH@", rec(depth := 6, volume := 5000));
+Fr.SEARCH := rec(depth := 6, volume := 5000);
 #############################################################################
 
 #############################################################################
