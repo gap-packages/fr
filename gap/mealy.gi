@@ -215,6 +215,9 @@ end);
 InstallOtherMethod(\^, "(FR) for an integer and a Mealy element",
         [IsObject, IsMealyElement and IsMealyMachineDomainRep],
         function(p,E)
+    if IsList(p) and not p in AlphabetOfFRObject(E) then
+        TryNextMethod(); # p is a sequence of letters
+    fi;
     return E!.output(E!.initial,p);
 end);
 
@@ -639,8 +642,10 @@ BindGlobal("MEALYMACHINEDOM@", function(alphabet, transitions, output, has_init,
             newa := F!.a2n(a);
             if IsFunction(output[s]) then
                 newa := output[s](newa);
-            else
+            elif IsList(output[s]) then
                 newa := output[s][newa];
+            else
+                newa := newa^output[s];
             fi;
             return F!.n2a(newa);
         end;
@@ -785,6 +790,14 @@ end);
 InstallMethod(UnderlyingFRMachine, "(FR) for a Mealy element",
         [IsMealyElement and IsMealyMachineIntRep],
         E->MealyMachineNC(FRMFamily(E), E!.transitions, E!.output));
+
+InstallMethod(UnderlyingFRMachine, "(FR) for a Mealy element",
+        [IsMealyElement and IsMealyMachineDomainRep],
+        E->Objectify(NewType(FRMFamily(E), IsMealyMachine and
+                IsMealyMachineDomainRep),
+                rec(states := E!.states,
+                    transitions := E!.transitions,
+                    output := E!.output)));
 #############################################################################
 
 #############################################################################
@@ -933,6 +946,7 @@ BindGlobal("DOMAINTOPERMTRANS@", function(X)
     else
         i := Objectify(NewType(FRMFamily([1..Length(a)]),
                      IsMealyMachine and IsMealyMachineIntRep),i);
+        SetCorrespondence(i,[1..Length(s)]);
     fi;
     return i;
 end);
