@@ -35,10 +35,16 @@ InstallMethod(\in,
           ReturnTrue,
          [IsFRElement, IsFRSemigroup], 1000,
    function ( g, G )
-     if   g = One(G)
-       or (IsFinite(GeneratorsOfGroup(G)) and g in GeneratorsOfGroup(G))
-     then return true;
-     else TryNextMethod(); fi;
+     local gens;
+     if IsMagmaWithOne(G) and IsOne(g) then return true; fi;
+     if HasFullSCVertex(G) then TryNextMethod(); fi; # may have no generators
+     if IsGroup(G) then
+         gens := GeneratorsOfGroup(G);
+     else
+         gens := GeneratorsOfSemigroup(G);
+     fi;
+     if IsFinite(gens) and g in gens then return true; fi;
+     TryNextMethod();
 end );
 
 # added because ViewString cannot print ideals
