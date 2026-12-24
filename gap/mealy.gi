@@ -1965,18 +1965,27 @@ InstallMethod(\*, "(FR) for two Mealy elements", IsIdenticalObj,
     return a;
 end);
 
+BindGlobal("ASFRELEMENT@", function(E,F)
+    # convert Mealy element E so that it can be combined with FR element F
+    if IsGroupFRElement(F) and IsInvertible(E) then
+        return AsGroupFRElement(E);
+    else
+        return AsSemigroupFRElement(E);
+    fi;
+end);
+
 InstallMethod(\*, "(FR) for an FR element and a Mealy element",
         [IsFRElement, IsMealyElement],
         function(M,N)
     Info(InfoFR, 1, "\\*: converting second argument to FR element");
-    return M*AsSemigroupFRElement(N);
+    return M*ASFRELEMENT@(N,M);
 end);
 
 InstallMethod(\*, "(FR) for a Mealy element and an FR element",
         [IsMealyElement, IsFRElement],
         function(M,N)
     Info(InfoFR, 1, "\\*: converting first argument to FR element");
-    return AsSemigroupFRElement(M)*N;
+    return ASFRELEMENT@(M,N)*N;
 end);
 ############################################################################
 
@@ -1988,28 +1997,28 @@ InstallMethod(\<, "(FR) for an FR element and a Mealy element",
         [IsFRElement, IsMealyElement],
         function(M,N)
     Info(InfoFR, 1, "\\<: converting second argument to FR element");
-    return M<AsSemigroupFRElement(N);
+    return M<ASFRELEMENT@(N,M);
 end);
 
 InstallMethod(\<, "(FR) for a Mealy element and an FR element",
         [IsMealyElement, IsFRElement],
         function(M,N)
     Info(InfoFR, 1, "\\<: converting first argument to FR element");
-    return AsSemigroupFRElement(M)<N;
+    return ASFRELEMENT@(M,N)<N;
 end);
 
 InstallMethod(\=, "(FR) for an FR element and a Mealy element",
         [IsFRElement, IsMealyElement],
         function(M,N)
     Info(InfoFR, 1, "\\=: converting second argument to FR element");
-    return M=AsSemigroupFRElement(N);
+    return M=ASFRELEMENT@(N,M);
 end);
 
 InstallMethod(\=, "(FR) for a Mealy element and an FR element",
         [IsMealyElement, IsFRElement],
         function(M,N)
     Info(InfoFR, 1, "\\=: converting first argument to FR element");
-    return AsSemigroupFRElement(M)=N;
+    return ASFRELEMENT@(M,N)=N;
 end);
 ############################################################################
 
